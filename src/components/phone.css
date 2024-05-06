@@ -1,0 +1,8 @@
+.phone {
+  text-decoration: none;
+  color: black;
+}
+
+.phone:hover {
+  text-decoration: underline;
+}
