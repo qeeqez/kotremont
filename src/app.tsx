@@ -4,7 +4,7 @@ import './app.css'
 export function App() {
   return (
       <>
-          <h1>Ремонт без забот</h1>
+          <h1>КотРемонт без забот</h1>
           <div>
               <img src={logo} className="logo" alt="KotRemont Logo"/>
           </div>
