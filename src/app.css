@@ -6,14 +6,11 @@
 }
 
 .logo {
-  height: 6em;
+  height: 12em;
   padding: 1.5em;
 }
 .logo:hover {
   filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.preact:hover {
-  filter: drop-shadow(0 0 2em #673ab8aa);
 }
 
 .card {
