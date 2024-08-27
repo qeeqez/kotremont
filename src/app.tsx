@@ -11,7 +11,7 @@ export function App() {
       <img src={logo} className="h-48" alt="KotRemont Logo"/>
       <PhoneBlock className="sticky top-0 z-10"/>
       <TypesOfWorks/>
-      <p className="text-xl font-bold">📍Работаем в Анталии</p>
+      <p className="text-xl font-bold mr-4">📍 Работаем в Анталии</p>
       <OurServicesBlock/>
     </div>
   )
