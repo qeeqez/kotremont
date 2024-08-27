@@ -1,5 +1,4 @@
 import logo from '/logo.svg'
-import './app.css'
 import {PhoneNumberButton} from "./components/PhoneNumberButton.tsx";
 
 export function App() {
