@@ -13,7 +13,6 @@ export default function PhoneNumberBlock() {
         <div>&nbsp;|&nbsp;</div>
         <PhoneNumberButton href="https://t.me/vladimirsosnovsky" text="Telegram"/>
       </div>
-      <p className="text-lg font-bold">📍Работаем в Анталии</p>
     </div>
   )
 }
