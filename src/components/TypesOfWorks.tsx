@@ -1,13 +1,13 @@
 export default function TypesOfWorks() {
   return (
-    <div className="flex flex-row justify-between w-full">
-      <div className="flex flex-col items-start w-44">
+    <div className="flex flex-row justify-between space-x-4">
+      <div className="flex flex-col items-start">
         <p className="font-bold">Ремонт</p>
         <p>🎨 Косметический</p>
         <p>🛠️ Капитальный</p>
         <p>🪛 Помощь по дому</p>
       </div>
-      <div className="flex flex-col items-start w-44">
+      <div className="flex flex-col items-start">
         <p className="font-bold">Делаем</p>
         <p>🏡 квартиры, виллы</p>
         <p>💼 офисы</p>
