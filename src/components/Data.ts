@@ -39,7 +39,7 @@ export const HouseWorkData = [
   "Покраска стен и потолков"
 ]
 
-export const OdorEliminationHeader = "Устранение неприятных запахов, алергенов"
+export const OdorEliminationHeader = "Устранение неприятных запахов, аллергенов"
 export const OdorEliminationData = [
   "Запах табака",
   "Запах от животных",
@@ -55,4 +55,9 @@ export const ClosingRepairData = [
   "Шторы, тюль уменьшение длины"
 ]
 
-
+export const OurAdvantagesHeader = "Наши преимущества"
+export const OurAdvantagesData = [
+  "🛵 Выезд к клиенту, составление сметы",
+  "🧾 Предоставляем чеки на материалы",
+  "📄 Гарантия на выполненные работы до 24 месяцев"
+]
