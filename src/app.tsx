@@ -3,6 +3,8 @@ import Header from "./components/Header.tsx";
 import TypesOfWorks from "./components/TypesOfWorks.tsx";
 import OurServicesBlock from "./components/OurServicesBlock.tsx";
 import PhoneBlock from "./components/PhoneBlock.tsx";
+import ReviewGallery from "./components/review/ReviewGallery.tsx";
+import OurAdvantagesBlock from "./components/OurAdvantagesBlock.tsx";
 
 export function App() {
   return (
@@ -13,6 +15,8 @@ export function App() {
       <TypesOfWorks/>
       <p className="text-xl font-bold mr-4">📍 Работаем в Анталии</p>
       <OurServicesBlock/>
+      <ReviewGallery />
+      <OurAdvantagesBlock/>
     </div>
   )
 }

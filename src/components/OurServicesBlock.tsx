@@ -1,12 +1,10 @@
 import BlockWithHeader from "./BlockWithHeader.tsx";
 import {
-  ClosingRepairData,
-  ClosingRepairHeader,
-  ExteriorWorksData,
-  ExteriorWorksHeader, HouseWorkData,
-  HouseWorkHeader,
-  InteriorWorksData,
-  InteriorWorksHeader, OdorEliminationData, OdorEliminationHeader, OurAdvantagesData, OurAdvantagesHeader
+  ClosingRepairData, ClosingRepairHeader,
+  ExteriorWorksData, ExteriorWorksHeader,
+  HouseWorkData, HouseWorkHeader,
+  InteriorWorksData, InteriorWorksHeader,
+  OdorEliminationData, OdorEliminationHeader
 } from "./Data.ts";
 
 export default function OurServicesBlock() {
@@ -17,7 +15,6 @@ export default function OurServicesBlock() {
       <BlockWithHeader header={HouseWorkHeader} data={HouseWorkData}/>
       <BlockWithHeader header={OdorEliminationHeader} data={OdorEliminationData}/>
       <BlockWithHeader header={ClosingRepairHeader} data={ClosingRepairData}/>
-      <BlockWithHeader header={OurAdvantagesHeader} data={OurAdvantagesData} showDash={false}/>
     </div>
   );
 }
