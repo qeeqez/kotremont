@@ -15,7 +15,7 @@ export function App() {
       <TypesOfWorks/>
       <p className="text-xl font-bold mr-4">📍 Работаем в Анталии</p>
       <OurServicesBlock/>
-      <ReviewGallery />
+      <ReviewGallery/>
       <OurAdvantagesBlock/>
     </div>
   )

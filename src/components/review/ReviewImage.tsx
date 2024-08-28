@@ -4,7 +4,7 @@ export default function ReviewImage({src}: { src: string }) {
       <img
         src={src}
         alt={'Отзыв о работе'}
-        className="shrink-0 w-80 h-40 rounded-lg shadow-xl bg-white"
+        className="shrink-0 object-contain w-60 h-80 rounded-lg shadow-xl backdrop-blur-md"
       />
     </div>
   );
