@@ -19,13 +19,15 @@ export function PhoneNumberButton({href, text, forceText = false, icon, classNam
       aria-label={icon ?? "phone number"}
       className={classNames(
         "flex flex-row items-center justify-center w-full",
-        "h-16 p-6 space-x-2",
-        "font-black text-xl text-nowrap",
+        "space-x-2",
+        "h-14 xxs:h-16 p-4 xs:p-6",
+        "text-base xxs:text-xl",
+        "font-black text-nowrap",
         "hover:underline",
         className
       )}>
-      {icon === "whatsapp" && <WhatsappIcon className="h-6 w-6"/>}
-      {icon === "telegram" && <TelegramIcon className="h-6 w-6"/>}
+      {icon === "whatsapp" && <WhatsappIcon className="h-5 w-5 xxs:h-6 xxs:w-6"/>}
+      {icon === "telegram" && <TelegramIcon className="h-5 w-5 xxs:h-6 xxs:w-6"/>}
       {text &&
           <div className={classNames(
             !forceText && "hidden md:block"
