@@ -16,6 +16,7 @@ export function PhoneNumberButton({href, text, forceText = false, icon, classNam
     <a
       href={href}
       target="_blank"
+      aria-label={icon ?? "phone number"}
       className={classNames(
         "flex flex-row items-center justify-center w-full",
         "h-16 p-6 space-x-2",
