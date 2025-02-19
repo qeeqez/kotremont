@@ -5,7 +5,6 @@ export default function CatClicker() {
   const [playAnimation, setPlayAnimation] = useState(false);
 
   const handleClick = () => {
-    console.log(clickCount);
     setClickCount(prev => prev + 1);
   };
 
@@ -14,8 +13,8 @@ export default function CatClicker() {
       setPlayAnimation(true);
       const timeout = setTimeout(() => {
         setPlayAnimation(false);
+        setClickCount(0);
       }, 1000);
-      setClickCount(0);
       return () => clearTimeout(timeout);
     }
   }, [clickCount]);
