@@ -14,9 +14,9 @@ export function App() {
       <PhoneBlock className="sticky top-0 z-10"/>
       <TypesOfWorks/>
       <p className="text-xl font-bold mr-4">📍 Работаем в Анталии</p>
-      <OurServicesBlock/>
-      <ReviewGallery/>
       <OurAdvantagesBlock/>
+      <ReviewGallery/>
+      <OurServicesBlock/>
     </div>
   )
 }
