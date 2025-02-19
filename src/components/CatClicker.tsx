@@ -9,7 +9,7 @@ export default function CatClicker() {
   };
 
   useEffect(() => {
-    if (clickCount >= 10) {
+    if (clickCount >= 5) {
       setPlayAnimation(true);
       const timeout = setTimeout(() => {
         setPlayAnimation(false);
@@ -22,7 +22,7 @@ export default function CatClicker() {
   return (
     <button
       onClick={handleClick}
-      className="group w-64 h-48 cursor-pointer z-50 hover:scale-105 active:scale-110"
+      className="group w-64 h-48 cursor-pointer z-50 active:scale-110"
       style={{
         transition: 'transform 0.2s ease',
         animation: playAnimation ? 'celebrate 0.8s ease' : 'none',
