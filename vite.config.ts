@@ -16,4 +16,9 @@ export default defineConfig({
       priority: 1.0,
     }),
   ],
+  server: {
+    allowedHosts: [
+      "dev.matterse.com"
+    ]
+  }
 })

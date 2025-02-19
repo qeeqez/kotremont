@@ -17,6 +17,7 @@ export function App() {
       <OurAdvantagesBlock/>
       <ReviewGallery/>
       <OurServicesBlock/>
+      <PhoneBlock className="sticky top-0 z-10"/>
     </div>
   )
 }

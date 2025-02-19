@@ -1,4 +1,4 @@
-export const InteriorWorksHeader = "Внутренние строительные работы"
+export const InteriorWorksHeader = "Внутренние строительные работы";
 export const InteriorWorksData = [
   "Электрика",
   "Сантехника",
@@ -9,11 +9,10 @@ export const InteriorWorksData = [
   "Ламинат и плинтуса",
   "Укладка керамической плитки",
   "Вентиляция (расчет по воздухообмену, монтаж, ремонт)",
-  "Шумоизоляция помещений",
-  "Устранение плесени"
-]
+  "Шумоизоляция помещений"
+];
 
-export const ExteriorWorksHeader = "Наружные строительные работы"
+export const ExteriorWorksHeader = "Наружные строительные работы";
 export const ExteriorWorksData = [
   "Освещение",
   "Водопровод",
@@ -22,9 +21,9 @@ export const ExteriorWorksData = [
   "Укладка рулонного газона",
   "Ремонт кровли",
   "Обустройство участка, зоны отдыха"
-]
+];
 
-export const HouseWorkHeader = "Срочная помощь по дому"
+export const HouseWorkHeader = "Срочная помощь по дому";
 export const HouseWorkData = [
   "Ремонт и замена сантехники",
   "Ремонт электрики",
@@ -37,29 +36,36 @@ export const HouseWorkData = [
   "Поклейка обоев",
   "Шпатлевка",
   "Покраска стен и потолков"
-]
+];
 
-export const OdorEliminationHeader = "Устранение неприятных запахов, аллергенов"
+export const OdorEliminationHeader = "Устранение неприятных запахов, аллергенов";
 export const OdorEliminationData = [
   "Запах табака",
   "Запах от животных",
   "После лежачих больных",
   "После пожара",
-]
+];
 
-export const ClosingRepairHeader = "Ремонт одежды"
+export const ClosingRepairHeader = "Ремонт одежды";
 export const ClosingRepairData = [
   "Юбки, брюки, рубашки, платья, блузы, куртки и пальто",
   "Ремонт изделий из кожи",
   "Подгонка одежды по длине и по фигуре",
   "Шторы, тюль уменьшение длины"
-]
+];
 
-export const OurAdvantagesHeader = "Наши преимущества"
+export const OurAdvantagesHeader = "Наши преимущества";
 export const OurAdvantagesData = [
   "🇷🇺 Русскоговорящие мастера",
   "🛵 Выезд к клиенту, составление сметы",
   "🏗️ Стройматериалы по оптовым ценам",
   "🏦 Наличный и безналичный расчет",
   "📄 Гарантия на выполненные работы до 24 месяцев"
-]
+];
+
+export const ManufacturingAndInstallationHeader = "Изготовление и Установка";
+export const ManufacturingAndInstallationData = [
+  "Кухни по вашим размерам",
+  "Межкомнатные двери",
+  "Душевые кабины"
+];
