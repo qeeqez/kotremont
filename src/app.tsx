@@ -9,7 +9,7 @@ import CatClicker from "./components/CatClicker.tsx";
 export function App() {
   return (
     <div className="flex flex-col w-screen overflow-x-hidden justify-center items-center font-sans py-4 space-y-10">
-      <Header className="pt-16" />
+      <Header className="pt-6 md:pt-16" />
       <CatClicker />
       <PhoneBlock className="sticky top-0 z-10" />
       <TypesOfWorks />
