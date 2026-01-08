@@ -1,10 +1,10 @@
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 
 export default function ReviewHeader() {
   return (
-    <div className={classNames("relative", "snap-center shrink-0 first:pl-8 last:pr-8", "bg-[#f9e11b] shadow-xl")}>
+    <div className={cn("relative", "snap-center shrink-0 first:pl-8 last:pr-8", "bg-[#f9e11b] shadow-xl")}>
       <div
-        className={classNames(
+        className={cn(
           "absolute",
           "bottom-0 left-0 origin-top-left",
           "-rotate-90",

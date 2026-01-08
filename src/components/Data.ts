@@ -67,3 +67,14 @@ export const ManufacturingAndInstallationData = [
   "Москитные сетки на окна",
   "Душевые кабины",
 ];
+
+export const TypesOfWorksData = [
+  {
+    title: "Ремонт",
+    items: ["🎨 Косметический", "🛠️ Капитальный", "🪛 Помощь по дому"],
+  },
+  {
+    title: "Делаем",
+    items: ["🏡 квартиры, виллы", "💼 офисы", "☕️ кафе и рестораны"],
+  },
+];

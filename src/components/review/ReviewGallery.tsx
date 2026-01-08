@@ -2,15 +2,14 @@ import ReviewImage from "./ReviewImage.tsx";
 import ReviewHeader from "./ReviewHeader.tsx";
 
 export default function ReviewGallery() {
+  const images = ["/reviews/01.avif", "/reviews/02.avif", "/reviews/03.avif", "/reviews/04.avif", "/reviews/05.avif", "/reviews/06.avif"];
+
   return (
     <div className="w-full flex gap-6 snap-x snap-mandatory overflow-x-auto pb-10">
       <ReviewHeader />
-      <ReviewImage src="/reviews/01.avif" />
-      <ReviewImage src="/reviews/02.avif" />
-      <ReviewImage src="/reviews/03.avif" />
-      <ReviewImage src="/reviews/04.avif" />
-      <ReviewImage src="/reviews/05.avif" />
-      <ReviewImage src="/reviews/06.avif" />
+      {images.map((src, index) => (
+        <ReviewImage key={index} src={src} />
+      ))}
     </div>
   );
 }
