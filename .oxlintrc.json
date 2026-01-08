@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/oxlint/configuration_schema.json",
+  "rules": {
+    "react": "warn",
+    "typescript": "warn",
+    "react-perf": "warn",
+    "jsx-a11y": "warn"
+  },
+  "plugins": [
+    "react",
+    "react-perf"
+  ],
+  "ignorePatterns": [
+    "*.html",
+    "routeTree.gen.ts"
+  ]
+}

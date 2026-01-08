@@ -4,10 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "dev_host": "vite --host",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "dev": "vite --force",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt",
+    "preview": "vite build && vite preview"
   },
   "dependencies": {
     "preact": "^10.27.1"
@@ -17,6 +19,8 @@
     "@preact/preset-vite": "^2.10.2",
     "@tailwindcss/vite": "^4.1.12",
     "classnames": "^2.5.1",
+    "oxfmt": "^0.23.0",
+    "oxlint": "^1.38.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.12",
     "typescript": "^5.9.2",
