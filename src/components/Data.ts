@@ -59,4 +59,11 @@ export const OurAdvantagesData = [
 ];
 
 export const ManufacturingAndInstallationHeader = "Изготовление и Установка";
-export const ManufacturingAndInstallationData = ["Кухни по вашим размерам", "Межкомнатные двери", "Душевые кабины"];
+export const ManufacturingAndInstallationData = [
+  "Кухни по вашим размерам",
+  "Шкафы в гардеробную комнату",
+  "Межкомнатные двери по вашим размерам",
+  "Остекление балконов",
+  "Москитные сетки на окна",
+  "Душевые кабины",
+];
