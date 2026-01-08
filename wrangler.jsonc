@@ -3,6 +3,8 @@
   "name": "kotremont",
   "compatibility_date": "2026-01-09",
   "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application"
   },
   "routes": [
