@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dashboard",
+  "compatibility_date": "2026-01-09",
+  "pages_build_output_dir": "dist",
+  "assets": {
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "dash.rixl.com",
+      "custom_domain": true
+    }
+  ]
+}
