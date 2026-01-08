@@ -6,12 +6,6 @@
     "react-perf": "warn",
     "jsx-a11y": "warn"
   },
-  "plugins": [
-    "react",
-    "react-perf"
-  ],
-  "ignorePatterns": [
-    "*.html",
-    "routeTree.gen.ts"
-  ]
+  "plugins": ["react", "react-perf"],
+  "ignorePatterns": ["*.html", "routeTree.gen.ts"]
 }

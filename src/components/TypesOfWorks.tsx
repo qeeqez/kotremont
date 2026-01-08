@@ -14,5 +14,5 @@ export default function TypesOfWorks() {
         <p>☕️ кафе и рестораны</p>
       </div>
     </div>
-  )
+  );
 }

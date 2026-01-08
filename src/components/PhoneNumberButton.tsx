@@ -25,14 +25,11 @@ export function PhoneNumberButton({href, text, forceText = false, icon, classNam
         "font-black text-nowrap",
         "hover:underline",
         className
-      )}>
-      {icon === "whatsapp" && <WhatsappIcon className="h-5 w-5 xxs:h-6 xxs:w-6"/>}
-      {icon === "telegram" && <TelegramIcon className="h-5 w-5 xxs:h-6 xxs:w-6"/>}
-      {text &&
-          <div className={classNames(
-            !forceText && "hidden md:block"
-          )}>{text}</div>
-      }
+      )}
+    >
+      {icon === "whatsapp" && <WhatsappIcon className="h-5 w-5 xxs:h-6 xxs:w-6" />}
+      {icon === "telegram" && <TelegramIcon className="h-5 w-5 xxs:h-6 xxs:w-6" />}
+      {text && <div className={classNames(!forceText && "hidden md:block")}>{text}</div>}
     </a>
-  )
+  );
 }

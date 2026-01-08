@@ -9,15 +9,15 @@ import CatClicker from "./components/CatClicker.tsx";
 export function App() {
   return (
     <div className="flex flex-col w-screen overflow-x-hidden justify-center items-center font-sans py-4 space-y-10">
-      <Header className="pt-16"/>
+      <Header className="pt-16" />
       <CatClicker />
-      <PhoneBlock className="sticky top-0 z-10"/>
-      <TypesOfWorks/>
+      <PhoneBlock className="sticky top-0 z-10" />
+      <TypesOfWorks />
       <p className="text-xl font-bold mr-4">📍 Работаем в Анталии</p>
-      <OurAdvantagesBlock/>
-      <ReviewGallery/>
-      <OurServicesBlock/>
-      <PhoneBlock className="sticky top-0 z-10"/>
+      <OurAdvantagesBlock />
+      <ReviewGallery />
+      <OurServicesBlock />
+      <PhoneBlock className="sticky top-0 z-10" />
     </div>
-  )
+  );
 }

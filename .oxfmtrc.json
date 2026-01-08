@@ -10,7 +10,5 @@
   "bracketSpacing": false,
   "bracketSameLine": false,
   "endOfLine": "lf",
-  "ignorePatterns": [
-    "routeTree.gen.ts"
-  ]
+  "ignorePatterns": ["routeTree.gen.ts"]
 }
