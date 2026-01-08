@@ -6,7 +6,7 @@ import {
   HeadContent,
   Scripts,
 } from '@tanstack/react-router'
-import '../index.css'
+import appCss from '../index.css?url'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -27,6 +27,7 @@ export const Route = createRootRoute({
       },
     ],
     links: [
+      { rel: 'stylesheet', href: appCss },
       {
         rel: 'apple-touch-icon',
         sizes: '180x180',
