@@ -19,8 +19,31 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Ремонт квартир в Анталии | KotRemont',
+        title: 'Ремонт квартир, офисов и домов в Анталии | KotRemont',
       },
+      {
+        name: 'description',
+        content: 'Профессиональный ремонт и строительство в Анталии: электрика, сантехника, отделка, малярные работы. Русскоговорящие мастера, гарантия качества.',
+      },
+    ],
+    links: [
+      {
+        rel: 'apple-touch-icon',
+        sizes: '180x180',
+        href: '/apple-touch-icon.png',
+      },
+      {
+        rel: 'icon',
+        type: 'image/png',
+        sizes: '32x32',
+        href: '/icon.png',
+      },
+      {
+        rel: 'manifest',
+        href: '/manifest.json',
+        color: '#f9e11b',
+      },
+      { rel: 'icon', href: '/favicon.ico' },
     ],
   }),
   component: RootComponent,
