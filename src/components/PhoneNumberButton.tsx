@@ -1,7 +1,7 @@
 import classNames from "classnames";
 
-import WhatsappIcon from "../assets/whatsapp.svg?react";
-import TelegramIcon from "../assets/telegram.svg?react";
+import WhatsappIcon from "../assets/whatsapp.svg";
+import TelegramIcon from "../assets/telegram.svg";
 
 interface PhoneNumberButtonProps {
   href: string;
@@ -27,8 +27,8 @@ export function PhoneNumberButton({href, text, forceText = false, icon, classNam
         className
       )}
     >
-      {icon === "whatsapp" && <WhatsappIcon className="h-5 w-5 xxs:h-6 xxs:w-6" />}
-      {icon === "telegram" && <TelegramIcon className="h-5 w-5 xxs:h-6 xxs:w-6" />}
+      {icon === "whatsapp" && <img src={WhatsappIcon} className="h-5 w-5 xxs:h-6 xxs:w-6" alt="Whatsapp" />}
+      {icon === "telegram" && <img src={TelegramIcon} className="h-5 w-5 xxs:h-6 xxs:w-6" alt="Telegram" />}
       {text && <div className={classNames(!forceText && "hidden md:block")}>{text}</div>}
     </a>
   );

@@ -1,21 +1,19 @@
-import {defineConfig} from "vite";
-import preact from "@preact/preset-vite";
-import svgr from "vite-plugin-svgr";
-import sitemap from "vite-plugin-sitemap";
-import tailwindcss from "@tailwindcss/vite";
-import {cloudflare} from "@cloudflare/vite-plugin";
+// vite.config.ts
+import { defineConfig } from 'vite'
+import tsConfigPaths from 'vite-tsconfig-paths'
+import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+import viteReact from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
-// https://vitejs.dev/config/
 export default defineConfig({
+  server: {
+    port: 3000,
+  },
   plugins: [
-    preact(),
-    cloudflare(),
+    tsConfigPaths(),
+    tanstackStart(),
+    // react's vite plugin must come after start's vite plugin
+    viteReact(),
     tailwindcss(),
-    svgr(),
-    sitemap({
-      hostname: "https://kotremont.com/",
-      changefreq: "monthly",
-      priority: 1.0,
-    }),
   ],
-});
+})

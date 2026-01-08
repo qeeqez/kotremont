@@ -1,4 +1,4 @@
-import {useState, useEffect} from "preact/hooks";
+import {useState, useEffect} from "react";
 
 export default function CatClicker() {
   const [clickCount, setClickCount] = useState(0);
@@ -36,9 +36,9 @@ export default function CatClicker() {
         <path
           fill="none"
           stroke="#0f2236"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M181 518c-67-12-118-3-158 33m159-73c-55-33-74-37-150-31m163-12c-15-19-59-80-185-80m629 163c67-12 118-3 158 33m-159-73c55-33 74-37 150-31m-163-12c15-19 59-80 185-80"
         />
         <path
@@ -49,9 +49,9 @@ export default function CatClicker() {
         <path
           fill="#0f2236"
           stroke="#0f2236"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="8"
           d="M410 433s-4-1-13 2c-9 2-7 6-2 17 3 5 7 12 11 16 1 2 3 12-6 19 0 1-17 14-33 14-16 1-23-15-32-9s14 21 31 20c20-2 44-21 44-21s24 19 44 21c17 1 40-14 31-20s-16 10-32 9c-16 0-33-13-33-14-9-7-7-17-6-19 4-4 8-11 11-16 5-11 7-15-2-17-9-3-13-2-13-2"
         />
         <path fill="#fff" d="M399 447c0-5 5-9 11-9s11 4 11 9-5 9-11 9-11-4-11-9Z" />
