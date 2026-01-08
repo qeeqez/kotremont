@@ -1,3 +1,15 @@
+.env
+.prettierrc
+
+# Package managers
+pnpm-workspace.yaml
+pnpm-lock.yaml
+bun.lockb
+
+# Cloudflare
+.wrangler
+.dev.vars*
+
 # Logs
 logs
 *.log
@@ -12,6 +24,7 @@ dist
 dist-ssr
 *.local
 *.tsbuildinfo
+.tanstack
 
 # Editor directories and files
 .vscode/*
@@ -23,3 +36,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Sentry Config File
+.env.sentry-build-plugin
