@@ -17,8 +17,5 @@ export default defineConfig({
       changefreq: "monthly",
       priority: 1.0,
     }),
-  ],
-  server: {
-    allowedHosts: ["dev.matterse.com"],
-  },
+  ]
 });
