@@ -8,6 +8,7 @@ export const content = {
       whatsapp: "https://wa.me/905314577870",
       telegram: "https://t.me/vladimirsosnovsky",
       instagram: "https://www.instagram.com/kotremontantalya",
+      email: "info@kotremont.com",
     },
   },
   home: {
