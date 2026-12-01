@@ -61,7 +61,7 @@ function Hero() {
       <div className="hero">
         <div className="hero-copy">
           <p className="hero-location">
-            <MapPin size={18} aria-hidden="true" /> {brand.city}, {brand.country}
+            <MapPin size={18} aria-hidden="true" /> {m.home_hero_location({city: brand.city, country: brand.country})}
           </p>
           <h1>
             {m.home_hero_title_prefix()} <span>{m.home_hero_title_accent()}</span>

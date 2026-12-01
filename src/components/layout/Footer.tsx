@@ -42,7 +42,7 @@ export function Footer() {
           <div className="footer-brand">
             <BrandLink />
             <p>
-              <MapPin size={17} aria-hidden="true" /> {brand.city}, {brand.country}
+              <MapPin size={17} aria-hidden="true" /> {m.footer_location({city: brand.city, country: brand.country})}
             </p>
           </div>
           <nav className="footer-links" aria-label={m.footer_nav_label()}>

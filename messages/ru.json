@@ -16,6 +16,7 @@
   "header_nav_label": "Основная навигация",
   "footer_nav_label": "Навигация в подвале",
   "footer_end": "© Кот Ремонт",
+  "footer_location": "{city}, {country}",
   "footer_language_label": "Язык",
   "language_name_ru": "Русский",
   "breadcrumbs_label": "Путь к странице",
