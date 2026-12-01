@@ -706,6 +706,7 @@ a.language-option:hover {
   background: color-mix(in srgb, var(--dark-paper) 8%, transparent);
 }
 .language-current {
+  grid-column: 1 / -1;
   background: color-mix(in srgb, var(--dark-paper) 12%, transparent);
 }
 .language-native {
