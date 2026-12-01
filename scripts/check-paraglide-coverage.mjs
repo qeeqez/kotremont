@@ -14,14 +14,15 @@ import {join, relative} from "node:path";
 const root = new URL("..", import.meta.url).pathname;
 const srcDir = join(root, "src");
 
-// 404.html and manifest.json are served as-is without JS; per-locale
-// variants are future work for when a second locale is added.
+// public/404.html is generated from messages/ru.json and og-image-ru.svg is
+// localized artwork with baked-in text (future locales redesign the asset).
 const allowlistedFiles = new Set([
   "public/404.html",
-  "public/manifest.json",
-  "public/og-image.svg",
+  "public/og-image-ru.svg",
   "openspec/changes/archive/2026-12-01-rebuild-company-website/design.md",
 ]);
+
+const fallback404Marker = "scripts/generate-fallback-404.mjs";
 
 function walk(dir) {
   return readdirSync(dir).flatMap((entry) => {
@@ -58,15 +59,21 @@ for (const path of walk(root)) {
   if (/[\p{Script=Cyrillic}]/u.test(content)) failures.push(`${rel}: Cyrillic outside allowlist`);
 }
 
-// 3: catalog keys vs m.* usage must match exactly.
+// The edge fallback must stay generated from the catalog, never hand-edited.
+const fallback404 = readFileSync(join(root, "public/404.html"), "utf8");
+if (!fallback404.includes(fallback404Marker)) failures.push("public/404.html: regenerate with vpr generate:fallback-404");
+
+// 3: catalog keys vs message calls must match exactly (static generators read
+// the catalog through property access instead of m.*).
 const catalog = JSON.parse(readFileSync(join(root, "messages/ru.json"), "utf8"));
 const keys = Object.keys(catalog).filter((key) => key !== "$schema");
 const used = new Set();
-for (const path of walk(srcDir)) {
+for (const path of [...walk(srcDir), ...walk(join(root, "scripts"))]) {
   if (path.includes(`${"/"}paraglide${"/"}`)) continue;
-  if (!/\.(tsx?)$/.test(path)) continue;
+  if (!/\.(tsx?|mjs)$/.test(path)) continue;
   const content = readFileSync(path, "utf8");
   for (const match of content.matchAll(/\bm\.([A-Za-z0-9_]+)/g)) used.add(match[1]);
+  for (const match of content.matchAll(/\bmessages\.([A-Za-z0-9_]+)\b(?!["'])/g)) used.add(match[1]);
 }
 for (const key of keys) if (!used.has(key)) failures.push(`messages/ru.json: unused key "${key}"`);
 for (const name of used) if (!keys.includes(name)) failures.push(`messages/ru.json: missing key "${name}"`);
