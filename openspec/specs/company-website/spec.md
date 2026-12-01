@@ -169,3 +169,12 @@ Homepage service descriptions and informational copy SHALL support native text s
 - **WHEN** a visitor drags across a service description or other informational copy
 - **THEN** the text can be visibly selected without initiating navigation
 - **AND** the visitor can use the labeled service title or repair type link to open its corresponding content
+
+### Requirement: Identify the site when saved to a device
+
+The website SHALL publish a Russian-language web app manifest with a stable root identity and recognizable branded icons, including an icon suitable for platform masking.
+
+#### Scenario: A browser reads the manifest
+
+- **WHEN** a browser loads the manifest linked by the site
+- **THEN** it can resolve the root launch URL, declared icon files, and shortcuts to the service catalog and contacts
