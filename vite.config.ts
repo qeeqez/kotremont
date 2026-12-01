@@ -89,8 +89,6 @@ export default defineConfig({
       prerender: {
         enabled: true,
         crawlLinks: true,
-        autoStaticPathsDiscovery: true,
-        concurrency: 16,
       },
     }),
     richSvg({
