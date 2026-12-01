@@ -3,7 +3,10 @@ import {m} from "@/paraglide/messages.js";
 import {baseLocale, getLocale, locales, localizeHref} from "@/paraglide/runtime.js";
 
 export const siteUrl = "https://kotremont.com";
-export const socialImageUrl = `${siteUrl}/og-image.png`;
+
+export function getSocialImageUrl() {
+  return `${siteUrl}/og-image-${getLocale()}.png`;
+}
 
 const ogLocaleByLocale: Record<string, string> = {ru: "ru_RU"};
 const inLanguageByLocale: Record<string, string> = {ru: "ru-RU"};
@@ -43,14 +46,14 @@ export function createSeoMetadata({title, description, path}: SeoMetadataOptions
       {property: "og:title", content: title},
       {property: "og:description", content: description},
       {property: "og:url", content: localizedUrl},
-      {property: "og:image", content: socialImageUrl},
+      {property: "og:image", content: getSocialImageUrl()},
       {property: "og:image:width", content: "1200"},
       {property: "og:image:height", content: "630"},
       {property: "og:image:alt", content: m.seo_og_image_alt()},
       {name: "twitter:card", content: "summary_large_image"},
       {name: "twitter:title", content: title},
       {name: "twitter:description", content: description},
-      {name: "twitter:image", content: socialImageUrl},
+      {name: "twitter:image", content: getSocialImageUrl()},
     ],
     links: [
       {rel: "canonical", href: canonicalUrl},
@@ -83,7 +86,7 @@ export function getBusinessStructuredData() {
         alternateName: "KotRemont",
         url: siteUrl,
         description: m.seo_home_description(),
-        image: socialImageUrl,
+        image: getSocialImageUrl(),
         logo: `${siteUrl}/logo.svg`,
         telephone: businessPhone,
         areaServed: {
