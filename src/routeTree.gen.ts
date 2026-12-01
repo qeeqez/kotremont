@@ -39,6 +39,7 @@ import { Route as SitemapTkDotxmlRouteImport } from './routes/sitemap-tk[.]xml'
 import { Route as SitemapTrDotxmlRouteImport } from './routes/sitemap-tr[.]xml'
 import { Route as SitemapUkDotxmlRouteImport } from './routes/sitemap-uk[.]xml'
 import { Route as SitemapUzDotxmlRouteImport } from './routes/sitemap-uz[.]xml'
+import { Route as SitemapZhDotxmlRouteImport } from './routes/sitemap-zh[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesCategoryRouteImport } from './routes/services_.$category'
 
@@ -192,6 +193,11 @@ const SitemapUzDotxmlRoute = SitemapUzDotxmlRouteImport.update({
   path: '/sitemap-uz.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapZhDotxmlRoute = SitemapZhDotxmlRouteImport.update({
+  id: '/sitemap-zh.xml',
+  path: '/sitemap-zh.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -234,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/sitemap-tr.xml': typeof SitemapTrDotxmlRoute
   '/sitemap-uk.xml': typeof SitemapUkDotxmlRoute
   '/sitemap-uz.xml': typeof SitemapUzDotxmlRoute
+  '/sitemap-zh.xml': typeof SitemapZhDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/services/$category': typeof ServicesCategoryRoute
 }
@@ -268,6 +275,7 @@ export interface FileRoutesByTo {
   '/sitemap-tr.xml': typeof SitemapTrDotxmlRoute
   '/sitemap-uk.xml': typeof SitemapUkDotxmlRoute
   '/sitemap-uz.xml': typeof SitemapUzDotxmlRoute
+  '/sitemap-zh.xml': typeof SitemapZhDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/services/$category': typeof ServicesCategoryRoute
 }
@@ -303,6 +311,7 @@ export interface FileRoutesById {
   '/sitemap-tr.xml': typeof SitemapTrDotxmlRoute
   '/sitemap-uk.xml': typeof SitemapUkDotxmlRoute
   '/sitemap-uz.xml': typeof SitemapUzDotxmlRoute
+  '/sitemap-zh.xml': typeof SitemapZhDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/services_/$category': typeof ServicesCategoryRoute
 }
@@ -339,6 +348,7 @@ export interface FileRouteTypes {
     | '/sitemap-tr.xml'
     | '/sitemap-uk.xml'
     | '/sitemap-uz.xml'
+    | '/sitemap-zh.xml'
     | '/sitemap.xml'
     | '/services/$category'
   fileRoutesByTo: FileRoutesByTo
@@ -373,6 +383,7 @@ export interface FileRouteTypes {
     | '/sitemap-tr.xml'
     | '/sitemap-uk.xml'
     | '/sitemap-uz.xml'
+    | '/sitemap-zh.xml'
     | '/sitemap.xml'
     | '/services/$category'
   id:
@@ -407,6 +418,7 @@ export interface FileRouteTypes {
     | '/sitemap-tr.xml'
     | '/sitemap-uk.xml'
     | '/sitemap-uz.xml'
+    | '/sitemap-zh.xml'
     | '/sitemap.xml'
     | '/services_/$category'
   fileRoutesById: FileRoutesById
@@ -442,6 +454,7 @@ export interface RootRouteChildren {
   SitemapTrDotxmlRoute: typeof SitemapTrDotxmlRoute
   SitemapUkDotxmlRoute: typeof SitemapUkDotxmlRoute
   SitemapUzDotxmlRoute: typeof SitemapUzDotxmlRoute
+  SitemapZhDotxmlRoute: typeof SitemapZhDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ServicesCategoryRoute: typeof ServicesCategoryRoute
 }
@@ -658,6 +671,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapUzDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap-zh.xml': {
+      id: '/sitemap-zh.xml'
+      path: '/sitemap-zh.xml'
+      fullPath: '/sitemap-zh.xml'
+      preLoaderRoute: typeof SitemapZhDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -706,6 +726,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapTrDotxmlRoute: SitemapTrDotxmlRoute,
   SitemapUkDotxmlRoute: SitemapUkDotxmlRoute,
   SitemapUzDotxmlRoute: SitemapUzDotxmlRoute,
+  SitemapZhDotxmlRoute: SitemapZhDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ServicesCategoryRoute: ServicesCategoryRoute,
 }
