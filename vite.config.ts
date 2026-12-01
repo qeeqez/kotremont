@@ -1,5 +1,6 @@
 // vite.config.ts
 import {defineConfig, lazyPlugins} from "vite-plus";
+import {devtools} from "@tanstack/devtools-vite";
 import {tanstackStart} from "@tanstack/react-start/plugin/vite";
 import richSvg from "vite-plugin-react-rich-svg";
 import viteReact from "@vitejs/plugin-react";
@@ -83,6 +84,7 @@ export default defineConfig({
     ],
   },
   plugins: lazyPlugins(() => [
+    devtools(),
     tanstackStart({
       sitemap: {
         enabled: true,
