@@ -34,4 +34,11 @@ export const languageEnglishNames: Record<string, string> = {
   de: "German",
   be: "Belarusian",
   ka: "Georgian",
+  tk: "Turkmen",
+  lt: "Lithuanian",
+  no: "Norwegian",
+  sv: "Swedish",
+  da: "Danish",
+  fi: "Finnish",
+  nl: "Dutch",
 };
