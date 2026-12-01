@@ -1,3 +1,4 @@
+import {paraglideVitePlugin} from "@inlang/paraglide-js";
 // vite.config.ts
 import {readFileSync, writeFileSync} from "node:fs";
 import {resolve} from "node:path";
@@ -91,6 +92,11 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   plugins: lazyPlugins(() => [
+    paraglideVitePlugin({
+      project: "./project.inlang",
+      outdir: "./src/paraglide",
+      strategy: ["url", "cookie", "preferredLanguage", "baseLocale"],
+    }),
     devtools(),
     tanstackStart({
       pages: [

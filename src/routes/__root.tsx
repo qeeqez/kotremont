@@ -4,6 +4,7 @@ import {Outlet, createRootRoute, HeadContent, Scripts} from "@tanstack/react-rou
 import {TanStackDevtools} from "@tanstack/react-devtools";
 import {TanStackRouterDevtoolsPanel} from "@tanstack/react-router-devtools";
 import {businessStructuredData} from "@/lib/seo";
+import {getLocale} from "../paraglide/runtime.js";
 import appCss from "../index.css?url";
 
 import {Layout} from "../components/Layout";
@@ -68,7 +69,7 @@ function RootComponent() {
 
 function RootDocument({children}: Readonly<{children: ReactNode}>) {
   return (
-    <html lang="ru">
+    <html lang={getLocale()}>
       <head>
         <HeadContent />
       </head>
