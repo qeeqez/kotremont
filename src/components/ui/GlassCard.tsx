@@ -1,4 +1,4 @@
-import {cn} from "@/lib/cn";
+import {cn} from "cn";
 import React from "react";
 
 interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {

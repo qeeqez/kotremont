@@ -2,7 +2,7 @@ import {ContactButton} from "@/components/ui/ContactButton.tsx";
 import {content} from "@/config/content.ts";
 import Whatsapp from "@/assets/whatsapp.svg?component";
 import Telegram from "@/assets/telegram.svg?component";
-import {cn} from "@/lib/cn";
+import {cn} from "cn";
 
 export function ContactPill({className}: {className?: string}) {
   return (

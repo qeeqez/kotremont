@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import {cn} from "@/lib/cn";
+import {cn} from "cn";
 
 function Card({className, variant = "default", ...props}: React.ComponentProps<"div"> & {variant?: "default" | "flat"}) {
   return (

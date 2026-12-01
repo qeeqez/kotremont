@@ -1,5 +1,5 @@
 import {navigation} from "@/config/navigation";
-import {cn} from "@/lib/cn";
+import {cn} from "cn";
 
 export function DesktopNav({className}: {className?: string}) {
   return (
