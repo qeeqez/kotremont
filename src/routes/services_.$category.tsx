@@ -2,6 +2,7 @@ import {ArrowDown, ArrowRight, ChevronDown} from "lucide-react";
 import {Link, createFileRoute, notFound} from "@tanstack/react-router";
 import {PageIntro} from "@/components/PageIntro";
 import {WhatsAppLink} from "@/components/ContactActions";
+import {ContentImage} from "@/components/ContentImage";
 import {services, type Service} from "@/config/services";
 import {createSeoMetadata} from "@/lib/seo";
 
@@ -77,7 +78,15 @@ function RelatedServices({related}: {related: Service["related"]}) {
 
 function ServiceIllustration({image, loading}: {image: {src: string; alt: string}; loading?: "lazy"}) {
   return (
-    <img className="service-illustration" src={image.src} alt={image.alt} width="1080" height="810" decoding="async" loading={loading} />
+    <ContentImage
+      className="service-illustration"
+      src={image.src}
+      alt={image.alt}
+      width="1080"
+      height="810"
+      decoding="async"
+      loading={loading}
+    />
   );
 }
 

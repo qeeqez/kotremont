@@ -1,5 +1,6 @@
 import {Expand, X} from "lucide-react";
 import {useRef, useState, type RefObject} from "react";
+import {ContentImage} from "@/components/ContentImage";
 import {reviewAnchor, type Review, type ReviewImage} from "@/config/reviews";
 
 type OpenReview = (image: ReviewImage, trigger: HTMLButtonElement) => void;
@@ -52,7 +53,7 @@ function ReviewEntry({review, position, open}: {review: Review; position: number
           aria-label={imageLabel}
           onClick={({currentTarget}) => open(image, currentTarget)}
         >
-          <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
+          <ContentImage src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
           <span>
             Открыть скриншот <Expand size={16} aria-hidden="true" />
           </span>
@@ -73,7 +74,7 @@ function ReviewPreview({dialog, image}: {dialog: RefObject<HTMLDialogElement | n
           </button>
         </form>
       </div>
-      {image && <img src={image.src} alt={image.alt} width={image.width} height={image.height} />}
+      {image && <ContentImage src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />}
     </dialog>
   );
 }

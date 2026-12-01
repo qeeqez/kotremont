@@ -8,7 +8,9 @@ import tailwindcss from "@tailwindcss/vite";
 import {repairScopeAnchors} from "./src/config/content";
 import {featuredReviews, reviewAnchor, reviews} from "./src/config/reviews";
 
-const reviewAssetPaths = reviews.flatMap(({image}) => (image?.src.startsWith("/reviews/") ? [image.src] : []));
+const reviewAssetPaths = reviews.flatMap(({image}) =>
+  image?.src.startsWith("/reviews/") ? [image.src, image.src.replace(/\.avif$/, ".webp")] : []
+);
 const reviewAnchorPaths = featuredReviews.map(({id}) => "/reviews#" + reviewAnchor(id));
 const repairScopePaths = Object.values(repairScopeAnchors).map((anchor) => "/services#" + anchor);
 

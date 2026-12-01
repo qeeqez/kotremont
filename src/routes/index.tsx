@@ -1,6 +1,7 @@
 import {ArrowRight, ArrowUpRight, MapPin} from "lucide-react";
 import {Link, createFileRoute} from "@tanstack/react-router";
 import {Advantages} from "@/components/CompanyDetails";
+import {ContentImage} from "@/components/ContentImage";
 import {ContactBanner, WhatsAppLink} from "@/components/ContactActions";
 import {ServiceDirectory} from "@/components/ServiceDirectory";
 import {brand, contact, repairScopeAnchors} from "@/config/content";
@@ -82,8 +83,9 @@ function Hero() {
           </div>
         </div>
         <div className="hero-figure">
-          <img
+          <ContentImage
             src="/services-media/renovation-hero.webp"
+            avifSrcSet="/services-media/renovation-hero-small.avif 640w, /services-media/renovation-hero.avif 1080w"
             srcSet="/services-media/renovation-hero-small.webp 640w, /services-media/renovation-hero.webp 1080w"
             sizes="(max-width: 820px) 90vw, (max-width: 1380px) 42vw, 560px"
             alt="Светлая гостиная после ремонта с выходом на балкон, ровными стенами и светлым полом"

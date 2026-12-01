@@ -838,8 +838,11 @@ html:has(.review-dialog[open]) {
 .page-intro-visual {
   min-width: 0;
 }
-.service-illustration {
+.service-illustration,
+.service-illustration img {
   display: block;
+}
+.service-illustration img {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
