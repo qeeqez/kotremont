@@ -4,7 +4,7 @@ import {Outlet, createRootRoute, HeadContent, Scripts} from "@tanstack/react-rou
 import {TanStackDevtools} from "@tanstack/react-devtools";
 import {TanStackRouterDevtoolsPanel} from "@tanstack/react-router-devtools";
 import {getBusinessStructuredData} from "@/lib/seo";
-import {getLocale, localizeHref} from "../paraglide/runtime.js";
+import {getLocale, getTextDirection, localizeHref} from "../paraglide/runtime.js";
 import appCss from "../index.css?url";
 
 import {Layout} from "../components/Layout";
@@ -69,7 +69,7 @@ function RootComponent() {
 
 function RootDocument({children}: Readonly<{children: ReactNode}>) {
   return (
-    <html lang={getLocale()}>
+    <html lang={getLocale()} dir={getTextDirection()}>
       <head>
         <HeadContent />
       </head>

@@ -8,8 +8,40 @@ export function getSocialImageUrl() {
   return `${siteUrl}/og-image-${getLocale()}.png`;
 }
 
-const ogLocaleByLocale: Record<string, string> = {ru: "ru_RU"};
-const inLanguageByLocale: Record<string, string> = {ru: "ru-RU"};
+const ogLocaleByLocale: Record<string, string> = {
+  ru: "ru_RU",
+  tr: "tr_TR",
+  en: "en_US",
+  uk: "uk_UA",
+  kk: "kk_KZ",
+  ky: "ky_KG",
+  hy: "hy_AM",
+  az: "az_AZ",
+  uz: "uz_UZ",
+  tg: "tg_TJ",
+  ar: "ar_AR",
+  fa: "fa_IR",
+  de: "de_DE",
+  be: "be_BY",
+  ka: "ka_GE",
+};
+const inLanguageByLocale: Record<string, string> = {
+  ru: "ru-RU",
+  tr: "tr-TR",
+  en: "en-US",
+  uk: "uk-UA",
+  kk: "kk-KZ",
+  ky: "ky-KG",
+  hy: "hy-AM",
+  az: "az-AZ",
+  uz: "uz-UZ",
+  tg: "tg-TJ",
+  ar: "ar-AR",
+  fa: "fa-IR",
+  de: "de-DE",
+  be: "be-BY",
+  ka: "ka-GE",
+};
 
 function absoluteUrl(path: string) {
   return new URL(path, siteUrl).toString();
