@@ -109,6 +109,11 @@ Each service category SHALL group its original work list under meaningful headin
 - **WHEN** a visitor compares categories on the homepage or services page
 - **THEN** each category displays a relevant illustration of a finished space or outcome alongside its link and description
 
+#### Scenario: A visitor needs help with a household odor
+
+- **WHEN** a visitor opens the odor-removal page
+- **THEN** tobacco and pet odors each have a dedicated work group with guidance on what to describe when asking for an estimate
+
 ### Requirement: Guide visitors from choosing a service to sending an inquiry
 
 The catalog, company, and contact pages SHALL help visitors choose a category, understand verified company terms, and prepare an inquiry.
