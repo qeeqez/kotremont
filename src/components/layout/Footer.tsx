@@ -51,6 +51,7 @@ function LanguageSwitcher() {
   function open() {
     setQuery("");
     dialog.current?.showModal();
+    dialog.current?.querySelector(".language-current")?.scrollIntoView({block: "center"});
     searchField.current?.focus({preventScroll: true});
   }
 

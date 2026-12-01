@@ -661,9 +661,12 @@ main:focus {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+  max-height: 27rem;
   margin-top: 16px;
   padding: 0;
+  overflow-y: auto;
   list-style: none;
+  scrollbar-gutter: stable;
 }
 .language-option {
   display: grid;
