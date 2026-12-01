@@ -1,4 +1,4 @@
-import {cn} from "@/lib/utils";
+import {cn} from "@/lib/cn";
 import React from "react";
 
 interface GradientButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -17,7 +17,7 @@ export const GradientButton = React.forwardRef<HTMLButtonElement, GradientButton
     const variantStyles = {
       primary: [
         "bg-brand-navy text-white hover:bg-brand-navy/90 hover:shadow-glow",
-        "after:absolute after:inset-0 after:bg-gradient-to-r after:from-transparent after:via-white/10 after:to-transparent after:-translate-x-full after:animate-shimmer",
+        "after:absolute after:inset-0 after:bg-linear-to-r after:from-transparent after:via-white/10 after:to-transparent after:-translate-x-full after:animate-shimmer",
       ],
       secondary: "bg-white text-brand-navy border border-border hover:bg-background hover:border-border shadow-sm",
       outline: "bg-transparent text-brand-navy border border-brand-navy/20 hover:border-brand-navy/50 hover:bg-brand-navy/5",

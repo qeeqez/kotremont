@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {cn} from "@/lib/utils";
+import {cn} from "@/lib/cn";
 import {Logo} from "@/components/ui/Logo";
 import {DesktopNav} from "@/components/layout/header/DesktopNav";
 import {MobileNav} from "@/components/layout/header/MobileNav";

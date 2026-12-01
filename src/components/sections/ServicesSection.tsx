@@ -45,7 +45,7 @@ function FeaturedServiceCard({image, alt, title, description, className}: (typeo
         alt={alt}
         className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
       />
-      <div className="absolute bottom-0 left-0 p-8 z-20 w-full bg-gradient-to-t from-surface-dark/90 to-transparent">
+      <div className="absolute bottom-0 left-0 p-8 z-20 w-full bg-linear-to-t from-surface-dark/90 to-transparent">
         <div className="flex items-center gap-3 mb-2">
           <div className="p-2 bg-primary rounded-lg text-white">
             <CheckSquare className="w-6 h-6" />

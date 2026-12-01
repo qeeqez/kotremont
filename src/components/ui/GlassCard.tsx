@@ -1,4 +1,4 @@
-import {cn} from "@/lib/utils";
+import {cn} from "@/lib/cn";
 import React from "react";
 
 interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -19,7 +19,7 @@ export const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
           // Base styles per variant
           variant === "frosted" && ["bg-white/60 backdrop-blur-xl", "border border-white/40", "shadow-glass"],
           variant === "bloated" && [
-            "bg-gradient-to-br from-white/90 to-white/50 backdrop-blur-2xl",
+            "bg-linear-to-br from-white/90 to-white/50 backdrop-blur-2xl",
             "border border-white/60",
             "shadow-xl shadow-black/5",
           ],

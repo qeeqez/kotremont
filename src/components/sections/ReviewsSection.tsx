@@ -57,7 +57,7 @@ function ReviewCard({review}: {review: Review}) {
     <article className="backdrop-blur-md bg-white/70 dark:bg-background-dark/70 border border-white/50 dark:border-border-dark p-8 rounded-3xl shadow-glass flex flex-col h-full hover:transform hover:-translate-y-1 transition-all duration-300">
       <div className="flex items-center gap-4 mb-6">
         <div
-          className={`w-12 h-12 rounded-full bg-gradient-to-br ${review.color} flex items-center justify-center text-white font-bold text-lg shadow-lg`}
+          className={`w-12 h-12 rounded-full bg-linear-to-br ${review.color} flex items-center justify-center text-white font-bold text-lg shadow-lg`}
         >
           {review.initial}
         </div>

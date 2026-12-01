@@ -24,7 +24,7 @@ function HeroCopy() {
       </div>
       <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-surface-dark dark:text-white leading-[1.15] mb-6">
         Ремонт без хлопот <br />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">в Вашей квартире</span>
+        <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-accent">в Вашей квартире</span>
       </h1>
       <p className="text-lg text-border-dark dark:text-muted mb-8 max-w-lg leading-relaxed">
         Русскоговорящая команда профессионалов. Выполняем ремонт любой сложности с гарантией 24 месяца и соблюдением сроков.
@@ -77,8 +77,8 @@ function HeroHighlights() {
 function HeroVisual() {
   return (
     <div className="relative order-1 lg:order-2 h-[400px] lg:h-[600px] w-full">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full scale-125 bg-gradient-to-tr from-primary/30 to-accent/20 rounded-full blur-3xl animate-pulse -z-10" />
-      <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-3xl transform rotate-3 scale-95 opacity-50 dark:opacity-20" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full scale-125 bg-linear-to-tr from-primary/30 to-accent/20 rounded-full blur-3xl animate-pulse -z-10" />
+      <div className="absolute inset-0 bg-linear-to-tr from-primary/20 to-transparent rounded-3xl transform rotate-3 scale-95 opacity-50 dark:opacity-20" />
       <div className="relative h-full w-full rounded-3xl overflow-hidden shadow-2xl border border-white/20 dark:border-border-dark group">
         <img
           src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2700&auto=format&fit=crop"
