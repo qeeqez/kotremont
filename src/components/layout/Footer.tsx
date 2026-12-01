@@ -6,7 +6,7 @@ import {brand, contact} from "@/config/content";
 import {getNavigation} from "@/config/navigation";
 import {languageEnglishNames} from "@/config/identifiers";
 import {m} from "@/paraglide/messages.js";
-import {getLocale, locales, localizeHref} from "@/paraglide/runtime.js";
+import {getLocale, getTextDirection, locales, localizeHref} from "@/paraglide/runtime.js";
 
 function languageName(locale: (typeof locales)[number]) {
   const names = {
@@ -91,7 +91,7 @@ function LanguageList({query, current, href}: {query: string; current: (typeof l
         locale === current ? (
           <li key={locale}>
             <span className="language-option language-current" aria-current="true" lang={locale}>
-              <span className="language-native" dir="auto">
+              <span className="language-native" dir={getTextDirection()}>
                 {languageName(locale)}
               </span>
               <span className="language-english">{languageEnglishNames[locale]}</span>
@@ -101,7 +101,7 @@ function LanguageList({query, current, href}: {query: string; current: (typeof l
         ) : (
           <li key={locale}>
             <a className="language-option" href={localizeHref(href, {locale})} hrefLang={locale} lang={locale}>
-              <span className="language-native" dir="auto">
+              <span className="language-native" dir={getTextDirection()}>
                 {languageName(locale)}
               </span>
               <span className="language-english">{languageEnglishNames[locale]}</span>
