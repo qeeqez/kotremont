@@ -3,14 +3,14 @@ import {Wrench, Hammer, CheckSquare, ArrowRight} from "lucide-react";
 const featuredServices = [
   {
     image: "https://images.unsplash.com/photo-1574359411659-15573a21bc2c?q=80&w=2670&auto=format&fit=crop",
-    alt: "Interior Works",
+    alt: "Интерьер жилого помещения после ремонта",
     title: "Ремонт под ключ",
     description: "Полный цикл работ: от демонтажа до финальной уборки. Дизайн-проект в подарок.",
     className: "md:col-span-2",
   },
   {
     image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2670&auto=format&fit=crop",
-    alt: "Glazing Works",
+    alt: "Современный интерьер с большими окнами",
     title: "Остекление и Балконы",
     description: "Безрамное остекление, системы Albert Genau, утепление и отделка лоджий.",
     className: "md:col-span-2",

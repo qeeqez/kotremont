@@ -82,7 +82,7 @@ function HeroVisual() {
       <div className="relative h-full w-full rounded-3xl overflow-hidden shadow-2xl border border-white/20 dark:border-border-dark group">
         <img
           src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2700&auto=format&fit=crop"
-          alt="Modern Interior Renovation"
+          alt="Современный интерьер квартиры с панорамными окнами"
           className="object-cover w-full h-full transform transition-transform duration-700 group-hover:scale-105"
         />
         <ProjectStatus />
