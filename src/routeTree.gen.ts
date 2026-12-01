@@ -15,6 +15,8 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapRuDotxmlRouteImport } from './routes/sitemap-ru[.]xml'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesCategoryRouteImport } from './routes/services_.$category'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +49,16 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapRuDotxmlRoute = SitemapRuDotxmlRouteImport.update({
+  id: '/sitemap-ru.xml',
+  path: '/sitemap-ru.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesCategoryRoute = ServicesCategoryRouteImport.update({
   id: '/services_/$category',
   path: '/services/$category',
@@ -60,6 +72,8 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/sitemap-ru.xml': typeof SitemapRuDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/services/$category': typeof ServicesCategoryRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +83,8 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/sitemap-ru.xml': typeof SitemapRuDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/services/$category': typeof ServicesCategoryRoute
 }
 export interface FileRoutesById {
@@ -79,6 +95,8 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/sitemap-ru.xml': typeof SitemapRuDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/services_/$category': typeof ServicesCategoryRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +108,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/reviews'
     | '/services'
+    | '/sitemap-ru.xml'
+    | '/sitemap.xml'
     | '/services/$category'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +119,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/reviews'
     | '/services'
+    | '/sitemap-ru.xml'
+    | '/sitemap.xml'
     | '/services/$category'
   id:
     | '__root__'
@@ -108,6 +130,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/reviews'
     | '/services'
+    | '/sitemap-ru.xml'
+    | '/sitemap.xml'
     | '/services_/$category'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +142,8 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ReviewsRoute: typeof ReviewsRoute
   ServicesRoute: typeof ServicesRoute
+  SitemapRuDotxmlRoute: typeof SitemapRuDotxmlRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ServicesCategoryRoute: typeof ServicesCategoryRoute
 }
 
@@ -165,6 +191,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap-ru.xml': {
+      id: '/sitemap-ru.xml'
+      path: '/sitemap-ru.xml'
+      fullPath: '/sitemap-ru.xml'
+      preLoaderRoute: typeof SitemapRuDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services_/$category': {
       id: '/services_/$category'
       path: '/services/$category'
@@ -182,6 +222,8 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ReviewsRoute: ReviewsRoute,
   ServicesRoute: ServicesRoute,
+  SitemapRuDotxmlRoute: SitemapRuDotxmlRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ServicesCategoryRoute: ServicesCategoryRoute,
 }
 export const routeTree = rootRouteImport
