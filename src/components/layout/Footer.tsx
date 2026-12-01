@@ -148,8 +148,10 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <LanguageSwitcher />
-        <div className="footer-end">{m.footer_end()}</div>
+        <div className="footer-end">
+          <span>{m.footer_end()}</span>
+          <LanguageSwitcher />
+        </div>
       </div>
     </footer>
   );

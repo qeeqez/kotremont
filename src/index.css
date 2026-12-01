@@ -560,8 +560,13 @@ main:focus {
   color: var(--dark-accent);
 }
 .footer-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
   border-top: 1px solid var(--dark-line);
-  padding-block: 16px 20px;
+  padding-block: 14px 18px;
   font-size: 0.76rem;
   color: var(--dark-muted);
 }
@@ -569,8 +574,8 @@ main:focus {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 8px 14px;
+  min-height: 40px;
+  padding: 6px 12px;
   border: 1px solid var(--dark-line);
   border-radius: 8px;
   background: transparent;
