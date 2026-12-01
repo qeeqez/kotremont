@@ -110,7 +110,7 @@ export default defineConfig({
       },
     }) as Plugin,
     // react's vite plugin must come after start's vite plugin
-    viteReact(),
+    viteReact({compiler: true}),
     tailwindcss(),
   ]),
 });
