@@ -1,8 +1,38 @@
 import {ArrowUpRight, MapPin} from "lucide-react";
-import {Link} from "@tanstack/react-router";
+import {Link, useRouterState} from "@tanstack/react-router";
 import {BrandLink} from "@/components/layout/Header";
 import {brand, contact} from "@/config/content";
-import {navigation} from "@/config/navigation";
+import {getNavigation} from "@/config/navigation";
+import {m} from "@/paraglide/messages.js";
+import {getLocale, locales, localizeHref} from "@/paraglide/runtime.js";
+
+function languageName(locale: (typeof locales)[number]) {
+  if (locale === "ru") return m.language_name_ru();
+  return locale;
+}
+
+function LanguageSwitcher() {
+  const pathname = useRouterState({select: (state) => state.location.pathname});
+  const current = getLocale();
+  return (
+    <nav className="footer-languages" aria-label={m.footer_language_label()}>
+      {locales.map((locale) => {
+        if (locale === current) {
+          return (
+            <span key={locale} aria-current="true">
+              {languageName(locale)}
+            </span>
+          );
+        }
+        return (
+          <Link key={locale} to={localizeHref(pathname, {locale})} aria-label={languageName(locale)}>
+            {languageName(locale)}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
 
 export function Footer() {
   return (
@@ -15,8 +45,8 @@ export function Footer() {
               <MapPin size={17} aria-hidden="true" /> {brand.city}, {brand.country}
             </p>
           </div>
-          <nav className="footer-links" aria-label="Навигация в подвале">
-            {navigation.map(({to, label}) => (
+          <nav className="footer-links" aria-label={m.footer_nav_label()}>
+            {getNavigation().map(({to, label}) => (
               <Link key={to} to={to} activeOptions={{exact: to === "/"}}>
                 {label}
               </Link>
@@ -39,7 +69,8 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="footer-end">© Кот Ремонт</div>
+        <LanguageSwitcher />
+        <div className="footer-end">{m.footer_end()}</div>
       </div>
     </footer>
   );

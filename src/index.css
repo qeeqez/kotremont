@@ -565,6 +565,28 @@ main:focus {
   font-size: 0.76rem;
   color: var(--dark-muted);
 }
+.footer-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  border-top: 1px solid var(--dark-line);
+  padding-block: 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.footer-languages a {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  color: var(--dark-muted);
+}
+.footer-languages span[aria-current="true"] {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  color: var(--dark-paper);
+}
 
 .page-intro {
   border-bottom: 1px solid var(--line);
