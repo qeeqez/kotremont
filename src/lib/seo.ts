@@ -109,10 +109,10 @@ export function createSeoMetadata({title, description, path}: SeoMetadataOptions
       {rel: "canonical", href: canonicalUrl},
       ...locales.map((alternate) => ({
         rel: "alternate",
-        hreflang: alternate,
+        hrefLang: alternate,
         href: absoluteUrl(localizedPath(path, alternate)),
       })),
-      {rel: "alternate", hreflang: "x-default", href: canonicalUrl},
+      {rel: "alternate", hrefLang: "x-default", href: canonicalUrl},
     ],
   };
 }
