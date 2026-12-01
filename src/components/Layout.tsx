@@ -1,18 +1,18 @@
-import {Header} from "@/components/layout/Header";
+import type {ReactNode} from "react";
 import {Footer} from "@/components/layout/Footer";
-import {BackgroundDecorations} from "@/components/layout/BackgroundDecorations";
+import {Header} from "@/components/layout/Header";
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-
-export const Layout: React.FC<LayoutProps> = ({children}) => {
+export function Layout({children}: {children: ReactNode}) {
   return (
-    <div className="relative min-h-screen overflow-x-hidden font-sans text-surface-dark dark:text-muted transition-colors duration-300">
-      <BackgroundDecorations />
+    <div className="site">
+      <a className="skip-link" href="#main">
+        Перейти к содержимому
+      </a>
       <Header />
-      <main className="relative z-10 pt-0">{children}</main>
+      <main id="main" tabIndex={-1}>
+        {children}
+      </main>
       <Footer />
     </div>
   );
-};
+}

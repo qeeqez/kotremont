@@ -1,6 +1,6 @@
 {
-  "short_name": "KOTREMONT",
-  "name": "KOTREMONT в Анталии",
+  "short_name": "Кот Ремонт",
+  "name": "Кот Ремонт в Анталии",
   "icons": [
     {
       "src": "icon.png",
@@ -10,6 +10,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#f9e11b",
-  "background_color": "#fff"
+  "theme_color": "#fbfaf7",
+  "background_color": "#fbfaf7"
 }

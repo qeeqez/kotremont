@@ -54,4 +54,5 @@ out/
 
 # Review files quote private sources (agent-review skill)
 reviews/
+!/public/reviews/
 project.inlang/cache

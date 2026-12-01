@@ -5,6 +5,12 @@ import {tanstackStart} from "@tanstack/react-start/plugin/vite";
 import richSvg from "vite-plugin-react-rich-svg";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import {repairScopeAnchors} from "./src/config/content";
+import {featuredReviews, reviewAnchor, reviews} from "./src/config/reviews";
+
+const reviewAssetPaths = reviews.flatMap(({image}) => (image?.src.startsWith("/reviews/") ? [image.src] : []));
+const reviewAnchorPaths = featuredReviews.map(({id}) => "/reviews#" + reviewAnchor(id));
+const repairScopePaths = Object.values(repairScopeAnchors).map((anchor) => "/services#" + anchor);
 
 export default defineConfig({
   fmt: {
@@ -82,6 +88,14 @@ export default defineConfig({
   plugins: lazyPlugins(() => [
     devtools(),
     tanstackStart({
+      pages: [
+        {path: "/"},
+        ...[...reviewAssetPaths, ...reviewAnchorPaths, ...repairScopePaths].map((path) => ({
+          path,
+          prerender: {enabled: false},
+          sitemap: {exclude: true},
+        })),
+      ],
       sitemap: {
         enabled: true,
         host: "https://kotremont.com",

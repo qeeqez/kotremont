@@ -1,0 +1,24 @@
+import {ArrowRight} from "lucide-react";
+import {Link} from "@tanstack/react-router";
+import {services} from "@/config/services";
+
+export function ServiceDirectory() {
+  return (
+    <ul className="service-directory">
+      {services.map(({slug, shortTitle, description, illustration}) => (
+        <li className="service-row" key={slug}>
+          <img src={illustration.thumbnail} alt="" width="360" height="270" loading="lazy" decoding="async" />
+          <div>
+            <h3>
+              <Link className="service-link" to="/services/$category" params={{category: slug}}>
+                <span>{shortTitle}</span>
+                <ArrowRight size={21} aria-hidden="true" />
+              </Link>
+            </h3>
+            <p>{description}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}

@@ -1,4 +1,4 @@
-import {content} from "@/config/content";
+import {brand, contact} from "@/config/content";
 
 export const siteUrl = "https://kotremont.com";
 export const socialImageUrl = `${siteUrl}/og-image.png`;
@@ -16,7 +16,7 @@ export function createSeoMetadata({title, description, path}: SeoMetadataOptions
     meta: [
       {title},
       {name: "description", content: description},
-      {property: "og:site_name", content: "Кот Ремонт"},
+      {property: "og:site_name", content: brand.name},
       {property: "og:type", content: "website"},
       {property: "og:locale", content: "ru_RU"},
       {property: "og:title", content: title},
@@ -25,7 +25,7 @@ export function createSeoMetadata({title, description, path}: SeoMetadataOptions
       {property: "og:image", content: socialImageUrl},
       {property: "og:image:width", content: "1200"},
       {property: "og:image:height", content: "630"},
-      {property: "og:image:alt", content: "Кот Ремонт — ремонт квартир и домов в Анталии"},
+      {property: "og:image:alt", content: "Кот Ремонт — ремонт без хлопот в Анталии, Турция"},
       {name: "twitter:card", content: "summary_large_image"},
       {name: "twitter:title", content: title},
       {name: "twitter:description", content: description},
@@ -36,15 +36,15 @@ export function createSeoMetadata({title, description, path}: SeoMetadataOptions
 }
 
 const homeDescription =
-  "Ремонт квартир, домов и офисов в Анталии: отделка, электрика, сантехника и остекление. Русскоговорящая команда, гарантия до 24 месяцев.";
+  "«Кот Ремонт» в Анталии (Турция). Косметический и капитальный ремонт квартир, вилл и коммерческих помещений. Русскоговорящие мастера, выезд и смета.";
 
 export const homeSeo = createSeoMetadata({
-  title: "Ремонт квартир и домов в Анталии — Кот Ремонт",
+  title: "Ремонт квартир и вилл в Анталии, Турция — Кот Ремонт",
   description: homeDescription,
   path: "/",
 });
 
-const businessPhone = content.brand.contact.phone.replace(/[^\d+]/g, "");
+const businessPhone = contact.telephone.slice(4);
 const businessId = `${siteUrl}/#business`;
 
 export const businessStructuredData = {
@@ -53,33 +53,33 @@ export const businessStructuredData = {
     {
       "@type": "HomeAndConstructionBusiness",
       "@id": businessId,
-      name: content.brand.name,
+      name: brand.name,
       alternateName: "KotRemont",
       url: siteUrl,
       description: homeDescription,
       image: socialImageUrl,
       logo: `${siteUrl}/logo.svg`,
       telephone: businessPhone,
-      email: content.brand.contact.email,
       areaServed: {
         "@type": "City",
-        name: "Antalya",
-        containedInPlace: {"@type": "Country", name: "Turkey"},
+        name: brand.city,
+        alternateName: "Antalya",
+        containedInPlace: {"@type": "Country", name: brand.country, alternateName: ["Türkiye", "Turkey"]},
       },
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
         telephone: businessPhone,
-        email: content.brand.contact.email,
+        url: contact.whatsapp,
         availableLanguage: "Russian",
       },
-      sameAs: [content.brand.contact.instagram, content.brand.contact.telegram],
+      sameAs: [contact.instagram, contact.telegram],
     },
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
-      name: content.brand.name,
+      name: brand.name,
       inLanguage: "ru-RU",
       publisher: {"@id": businessId},
     },

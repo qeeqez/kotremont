@@ -1,48 +1,46 @@
-import {useEffect, useState} from "react";
-import {cn} from "cn";
-import {Logo} from "@/components/ui/Logo";
-import {DesktopNav} from "@/components/layout/header/DesktopNav";
-import {MobileNav} from "@/components/layout/header/MobileNav";
-import {ContactPill} from "@/components/ui/ContactPill.tsx";
-import {Button} from "@/components/ui/button.tsx";
-import {Menu, X} from "lucide-react";
+import {Phone} from "lucide-react";
+import {Link} from "@tanstack/react-router";
+import {contactChannels} from "@/components/ContactActions";
+import {brand, contact} from "@/config/content";
+import {navigation} from "@/config/navigation";
 
-export const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
+export function BrandLink() {
   return (
-    <header
-      className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-300 border-b",
-        isScrolled
-          ? "bg-white/90 dark:bg-surface-dark/90 backdrop-blur-md border-border-light dark:border-border-dark py-2 shadow-sm"
-          : "bg-transparent border-transparent py-4"
-      )}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <Logo />
-          <DesktopNav className="hidden md:flex" />
-          <div className="flex items-center gap-2">
-            <ContactPill />
-            <div className="md:hidden">
-              <Button variant="round" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
-                {isMobileMenuOpen ? <X /> : <Menu />}
-              </Button>
-            </div>
+    <Link className="brand" to="/">
+      <span className="brand-mark">
+        <img src="/logo.svg" width="48" height="36" alt="" />
+      </span>
+      <span>{brand.name}</span>
+    </Link>
+  );
+}
+
+export function Header() {
+  return (
+    <header className="site-header">
+      <div className="site-width header-grid">
+        <BrandLink />
+        <div className="header-contact" role="group" aria-label="Связаться с нами">
+          <a className="header-phone" href={contact.telephone} aria-label={"Позвонить " + contact.phone}>
+            <Phone size={18} aria-hidden="true" />
+            <span>{contact.phone}</span>
+          </a>
+          <div className="header-messengers">
+            {contactChannels.map(({label, href, icon}) => (
+              <a href={href} key={label} aria-label={"Написать в " + label} title={label}>
+                <img src={icon} width="20" height="20" alt="" />
+              </a>
+            ))}
           </div>
         </div>
+        <nav className="primary-nav" aria-label="Основная навигация">
+          {navigation.map(({to, label}) => (
+            <Link key={to} to={to} activeOptions={{exact: to === "/"}}>
+              {label}
+            </Link>
+          ))}
+        </nav>
       </div>
-      <MobileNav isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
     </header>
   );
-};
+}

@@ -1,30 +1,46 @@
+import {ArrowUpRight, MapPin} from "lucide-react";
+import {Link} from "@tanstack/react-router";
+import {BrandLink} from "@/components/layout/Header";
+import {brand, contact} from "@/config/content";
 import {navigation} from "@/config/navigation";
-import {FooterColumn} from "@/components/layout/footer/FooterColumn";
-import {FooterContact} from "@/components/layout/footer/FooterContact";
-import {FooterBrand} from "@/components/layout/footer/FooterBrand";
 
-export const Footer = () => {
+export function Footer() {
   return (
-    <footer className="bg-white dark:bg-surface-dark border-t border-muted dark:border-surface-dark pt-16 pb-8 relative z-10 w-full">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          <FooterBrand />
-          <FooterColumn title="Компания" links={navigation.footer.company} />
-          <FooterColumn title="Услуги" links={navigation.footer.services} />
-          <FooterContact />
-        </div>
-
-        <div className="border-t border-muted dark:border-surface-dark pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">© 2026 Kot Remont. Все права защищены.</p>
-          <div className="flex gap-6 text-sm text-muted-foreground">
-            {navigation.footer.legal.map((link) => (
-              <a key={link.label} href={link.href} className="hover:text-surface-dark dark:hover:text-white transition-colors">
-                {link.label}
-              </a>
+    <footer className="site-footer">
+      <div className="site-width">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <BrandLink />
+            <p>
+              <MapPin size={17} aria-hidden="true" /> {brand.city}, {brand.country}
+            </p>
+          </div>
+          <nav className="footer-links" aria-label="Навигация в подвале">
+            {navigation.map(({to, label}) => (
+              <Link key={to} to={to} activeOptions={{exact: to === "/"}}>
+                {label}
+              </Link>
             ))}
+          </nav>
+          <div className="footer-contact">
+            <a className="footer-phone" href={contact.telephone}>
+              {contact.phone}
+            </a>
+            <div className="footer-socials">
+              <a href={contact.whatsapp}>
+                WhatsApp <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a href={contact.telegram}>
+                Telegram <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a href={contact.instagram}>
+                Instagram <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
+        <div className="footer-end">© Кот Ремонт</div>
       </div>
     </footer>
   );
-};
+}

@@ -1,19 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0f2236" />
-  <circle cx="1030" cy="80" r="310" fill="#ffffff" opacity="0.035" />
-  <circle cx="1080" cy="590" r="250" fill="#ffffff" opacity="0.035" />
-  <path d="M0 495C235 445 390 535 620 490s406-118 580-70v210H0z" fill="#0b1a2a" opacity="0.45" />
-  <rect x="82" y="78" width="220" height="54" rx="27" fill="#f9e11b" />
-  <text x="192" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1" fill="#0f2236">КОТ РЕМОНТ</text>
-  <text x="82" y="255" font-family="Arial, sans-serif" font-size="78" font-weight="700" fill="#ffffff">Ремонт квартир</text>
-  <text x="82" y="348" font-family="Arial, sans-serif" font-size="78" font-weight="700" fill="#f9e11b">без хлопот</text>
-  <text x="86" y="420" font-family="Arial, sans-serif" font-size="30" fill="#e8eef3">Дома · квартиры · офисы</text>
-  <text x="86" y="470" font-family="Arial, sans-serif" font-size="24" fill="#c4d2de">Русскоговорящая команда · гарантия 24 месяца</text>
-  <g transform="translate(750 170)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M28 154 205 25l177 129" stroke="#f59e0b" stroke-width="25" />
-    <path d="M77 144v222h255V144" stroke="#ffffff" stroke-opacity="0.94" stroke-width="18" />
-    <path d="M119 195h72v74h-72zM218 195h72v74h-72z" stroke="#f9e11b" stroke-width="13" />
-    <path d="M177 366v-72a28 28 0 0 1 56 0v72" stroke="#ffffff" stroke-width="16" />
-    <path d="M45 398h320" stroke="#f9e11b" stroke-opacity="0.9" stroke-width="13" />
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Кот Ремонт — ремонт без хлопот в Анталии, Турция</title>
+  <defs>
+    <linearGradient id="graphite-surface" x1="0%" y1="85%" x2="100%" y2="10%">
+      <stop stop-color="#24211e" />
+      <stop offset="1" stop-color="#44372c" />
+    </linearGradient>
+  </defs>
+  <path d="M0 0h1200v630H0z" fill="url(#graphite-surface)" />
+  <path d="M76 552h1048" fill="none" stroke="#a99883" stroke-opacity=".55" />
+  <rect x="900" y="214" width="224" height="176" rx="8" fill="#f0ece4" />
+  <image x="924" y="235" width="176" height="132" href="logo.svg" xlink:href="logo.svg" />
+  <g font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="800">
+    <text x="76" y="116" fill="#fff9ee">Кот Ремонт</text>
+    <text x="1124" y="504" text-anchor="end" fill="#d8cdbb">Анталия, Турция</text>
   </g>
+  <g font-family="Golos Text, Manrope, Arial, sans-serif" font-size="106" font-weight="700" letter-spacing="-4.5" fill="#fff9ee">
+    <text x="71" y="278">Ремонт</text>
+    <text x="71" y="390">без хлопот</text>
+  </g>
+  <path d="M76 552h82" fill="none" stroke="#ffd24a" stroke-width="3" />
 </svg>
