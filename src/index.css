@@ -591,6 +591,12 @@ main:focus {
 .footer-language-button svg {
   color: var(--dark-accent);
 }
+html:has(.language-dialog) {
+  scrollbar-gutter: stable;
+}
+html:has(.language-dialog[open]) {
+  overflow: hidden;
+}
 .language-dialog {
   width: min(720px, calc(100% - 24px));
   max-width: none;
