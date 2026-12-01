@@ -84,6 +84,10 @@ export default defineConfig({
   },
   plugins: lazyPlugins(() => [
     tanstackStart({
+      sitemap: {
+        enabled: true,
+        host: "https://kotremont.com",
+      },
       prerender: {
         enabled: true,
         crawlLinks: true,

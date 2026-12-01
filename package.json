@@ -34,7 +34,6 @@
     "typescript": "^7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plugin-react-rich-svg": "^1.4.1",
-    "vite-plugin-sitemap": "^0.11.0",
     "vite-plugin-svgr": "^5.2.0",
     "vite-plus": "1.8.0",
     "wrangler": "^4.170.0"
