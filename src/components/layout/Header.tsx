@@ -1,8 +1,9 @@
 import {Phone} from "lucide-react";
 import {Link} from "@tanstack/react-router";
-import {contactChannels} from "@/components/ContactActions";
+import {getContactChannels} from "@/components/ContactActions";
 import {brand, contact} from "@/config/content";
-import {navigation} from "@/config/navigation";
+import {getNavigation} from "@/config/navigation";
+import {m} from "@/paraglide/messages.js";
 
 export function BrandLink() {
   return (
@@ -20,21 +21,21 @@ export function Header() {
     <header className="site-header">
       <div className="site-width header-grid">
         <BrandLink />
-        <div className="header-contact" role="group" aria-label="Связаться с нами">
-          <a className="header-phone" href={contact.telephone} aria-label={"Позвонить " + contact.phone}>
+        <div className="header-contact" role="group" aria-label={m.header_contact_group()}>
+          <a className="header-phone" href={contact.telephone} aria-label={m.header_call_aria({phone: contact.phone})}>
             <Phone size={18} aria-hidden="true" />
             <span>{contact.phone}</span>
           </a>
           <div className="header-messengers">
-            {contactChannels.map(({label, href, icon}) => (
-              <a href={href} key={label} aria-label={"Написать в " + label} title={label}>
+            {getContactChannels().map(({label, href, icon}) => (
+              <a href={href} key={label} aria-label={m.header_write_aria({label})} title={label}>
                 <img src={icon} width="20" height="20" alt="" />
               </a>
             ))}
           </div>
         </div>
-        <nav className="primary-nav" aria-label="Основная навигация">
-          {navigation.map(({to, label}) => (
+        <nav className="primary-nav" aria-label={m.header_nav_label()}>
+          {getNavigation().map(({to, label}) => (
             <Link key={to} to={to} activeOptions={{exact: to === "/"}}>
               {label}
             </Link>
