@@ -25,6 +25,13 @@ function languageName(locale: (typeof locales)[number]) {
     de: () => m.language_name_de(),
     be: () => m.language_name_be(),
     ka: () => m.language_name_ka(),
+    tk: () => m.language_name_tk(),
+    lt: () => m.language_name_lt(),
+    no: () => m.language_name_no(),
+    sv: () => m.language_name_sv(),
+    da: () => m.language_name_da(),
+    fi: () => m.language_name_fi(),
+    nl: () => m.language_name_nl(),
   } as const;
   return names[locale]?.() ?? locale;
 }

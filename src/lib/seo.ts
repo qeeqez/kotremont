@@ -24,6 +24,13 @@ const ogLocaleByLocale: Record<string, string> = {
   de: "de_DE",
   be: "be_BY",
   ka: "ka_GE",
+  tk: "tk_TR",
+  lt: "lt_LT",
+  no: "no_NO",
+  sv: "sv_SE",
+  da: "da_DK",
+  fi: "fi_FI",
+  nl: "nl_NL",
 };
 const inLanguageByLocale: Record<string, string> = {
   ru: "ru-RU",
@@ -41,6 +48,13 @@ const inLanguageByLocale: Record<string, string> = {
   de: "de-DE",
   be: "be-BY",
   ka: "ka-GE",
+  tk: "tk-TR",
+  lt: "lt-LT",
+  no: "no-NO",
+  sv: "sv-SE",
+  da: "da-DK",
+  fi: "fi-FI",
+  nl: "nl-NL",
 };
 
 function absoluteUrl(path: string) {
