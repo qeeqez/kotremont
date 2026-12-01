@@ -682,6 +682,9 @@ main:focus {
   scrollbar-width: thin;
   scrollbar-color: var(--dark-muted) transparent;
 }
+.language-grid > li.language-current-cell {
+  grid-column: 1 / -1;
+}
 .language-grid::-webkit-scrollbar {
   width: 8px;
 }
@@ -706,7 +709,6 @@ a.language-option:hover {
   background: color-mix(in srgb, var(--dark-paper) 8%, transparent);
 }
 .language-current {
-  grid-column: 1 / -1;
   background: color-mix(in srgb, var(--dark-paper) 12%, transparent);
 }
 .language-native {

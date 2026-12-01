@@ -99,7 +99,7 @@ function LanguageList({query, current, href}: {query: string; current: (typeof l
     <ul className="language-grid">
       {visible.map((locale) =>
         locale === current ? (
-          <li key={locale}>
+          <li key={locale} className="language-current-cell">
             <span className="language-option language-current" aria-current="true" lang={locale}>
               <span className="language-native" dir={getTextDirection()}>
                 {languageName(locale)}
