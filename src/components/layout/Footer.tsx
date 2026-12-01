@@ -7,8 +7,23 @@ import {m} from "@/paraglide/messages.js";
 import {getLocale, locales, localizeHref} from "@/paraglide/runtime.js";
 
 function languageName(locale: (typeof locales)[number]) {
-  if (locale === "ru") return m.language_name_ru();
-  return locale;
+  const names = {
+    ru: () => m.language_name_ru(),
+    tr: () => m.language_name_tr(),
+    en: () => m.language_name_en(),
+    uk: () => m.language_name_uk(),
+    kk: () => m.language_name_kk(),
+    ky: () => m.language_name_ky(),
+    hy: () => m.language_name_hy(),
+    az: () => m.language_name_az(),
+    uz: () => m.language_name_uz(),
+    tg: () => m.language_name_tg(),
+    ar: () => m.language_name_ar(),
+    fa: () => m.language_name_fa(),
+    de: () => m.language_name_de(),
+    be: () => m.language_name_be(),
+  } as const;
+  return names[locale]?.() ?? locale;
 }
 
 function LanguageSwitcher() {
