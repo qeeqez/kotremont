@@ -8,7 +8,8 @@
     "build": "vp build",
     "preview": "vp preview",
     "prepare": "[ -n \"$CI\" ] || lefthook install --reset-hooks-path",
-    "check:i18n": "inlang check --project ./project.inlang"
+    "check:i18n": "inlang check --project ./project.inlang",
+    "check:i18n:coverage": "node scripts/check-paraglide-coverage.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.0",
