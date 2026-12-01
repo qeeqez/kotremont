@@ -1,14 +1,15 @@
-import { Hammer } from "lucide-react";
+
+import { Link } from "@tanstack/react-router";
 
 export const Logo = () => {
   return (
-    <div className="flex items-center gap-3 group">
-      <div className="h-10 w-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
-        <Hammer className="h-6 w-6" />
+    <Link to="/" className="flex items-center gap-3 group">
+      <div className="size-12 relative flex items-center justify-center group-hover:scale-105 transition-transform">
+         <img src="/logo.svg" alt="Kot Remont Logo" className="h-full w-full object-contain" />
       </div>
       <span className="text-xl font-bold tracking-tight text-gray-900 dark:text-white hidden sm:block">
         Kot <span className="text-primary">Remont</span>
       </span>
-    </div>
+    </Link>
   );
 };
