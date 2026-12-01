@@ -8,15 +8,11 @@ import {tanstackStart} from "@tanstack/react-start/plugin/vite";
 import richSvg from "vite-plugin-react-rich-svg";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import {repairScopeAnchors} from "./src/config/content";
-import {getFeaturedReviews, getReviews, reviewAnchor} from "./src/config/reviews";
+import {featuredReviewIds, repairScopeAnchors, reviewAnchor, reviewIds} from "./src/config/identifiers";
 import {generateLlmMarkdown} from "./scripts/generate-llms.mjs";
 
-const allReviews = getReviews();
-const reviewAssetPaths = allReviews.flatMap(({image}) =>
-  image?.src.startsWith("/reviews/") ? [image.src, image.src.replace(/\.avif$/, ".webp")] : []
-);
-const reviewAnchorPaths = getFeaturedReviews().map(({id}) => "/reviews#" + reviewAnchor(id));
+const reviewAssetPaths = reviewIds.flatMap((id) => ["/reviews/" + id + ".avif", "/reviews/" + id + ".webp"]);
+const reviewAnchorPaths = featuredReviewIds.map((id) => "/reviews#" + reviewAnchor(id));
 const repairScopePaths = Object.values(repairScopeAnchors).map((anchor) => "/services#" + anchor);
 
 export default defineConfig({

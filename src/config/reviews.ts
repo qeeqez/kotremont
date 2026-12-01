@@ -1,4 +1,7 @@
 import {m} from "../paraglide/messages.js";
+import {featuredReviewIds, reviewAnchor, reviewIds} from "./identifiers";
+
+export {reviewAnchor};
 
 export type ReviewImage = {
   src: string;
@@ -13,6 +16,15 @@ export type Review = {
   author?: string;
 } & ({text: string; image?: ReviewImage} | {text?: never; image: ReviewImage});
 
+const reviewCopy: Record<string, {subject: () => string; text: () => string}> = {
+  "01": {subject: () => m.review_01_subject(), text: () => m.review_01_text()},
+  "02": {subject: () => m.review_02_subject(), text: () => m.review_02_text()},
+  "03": {subject: () => m.review_03_subject(), text: () => m.review_03_text()},
+  "04": {subject: () => m.review_04_subject(), text: () => m.review_04_text()},
+  "05": {subject: () => m.review_05_subject(), text: () => m.review_05_text()},
+  "06": {subject: () => m.review_06_subject(), text: () => m.review_06_text()},
+};
+
 function reviewImage(id: string): ReviewImage {
   return {
     src: "/reviews/" + id + ".avif",
@@ -23,20 +35,12 @@ function reviewImage(id: string): ReviewImage {
 }
 
 export function getReviews(): readonly Review[] {
-  return [
-    {id: "01", subject: m.review_01_subject(), text: m.review_01_text(), image: reviewImage("01")},
-    {id: "02", subject: m.review_02_subject(), text: m.review_02_text(), image: reviewImage("02")},
-    {id: "03", subject: m.review_03_subject(), text: m.review_03_text(), image: reviewImage("03")},
-    {id: "04", subject: m.review_04_subject(), text: m.review_04_text(), image: reviewImage("04")},
-    {id: "05", subject: m.review_05_subject(), text: m.review_05_text(), image: reviewImage("05")},
-    {id: "06", subject: m.review_06_subject(), text: m.review_06_text(), image: reviewImage("06")},
-  ];
+  return reviewIds.map((id) => {
+    const copy = reviewCopy[id];
+    return {id, subject: copy.subject(), text: copy.text(), image: reviewImage(id)};
+  });
 }
 
 export function getFeaturedReviews(): readonly Review[] {
-  return getReviews().filter(({id, text}) => (id === "03" || id === "05") && text);
-}
-
-export function reviewAnchor(id: Review["id"]) {
-  return "review-" + id;
+  return getReviews().filter(({id, text}) => (featuredReviewIds as readonly string[]).includes(id) && text);
 }

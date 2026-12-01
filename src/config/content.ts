@@ -1,5 +1,7 @@
 import {m} from "../paraglide/messages.js";
 
+export {repairScopeAnchors} from "./identifiers";
+
 export const brand = {
   get name() {
     return m.brand_name();
@@ -22,11 +24,6 @@ export const contact = {
   telegram: "https://t.me/vladimirsosnovsky",
   instagram: "https://www.instagram.com/kotremontantalya/",
 };
-
-export const repairScopeAnchors = {
-  cosmetic: "cosmetic-repair",
-  capital: "capital-repair",
-} as const;
 
 export function getCompanyTerms() {
   return [
