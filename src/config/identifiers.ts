@@ -15,3 +15,23 @@ export const repairScopeAnchors = {
 } as const;
 
 export const serviceSlugs = ["interior", "exterior", "fabrication", "handyman", "odor-removal"] as const;
+
+// English display names for the language dialog. Always English, never
+// translated — the dialog sorts and filters by these.
+export const languageEnglishNames: Record<string, string> = {
+  ru: "Russian",
+  tr: "Turkish",
+  en: "English",
+  uk: "Ukrainian",
+  kk: "Kazakh",
+  ky: "Kyrgyz",
+  hy: "Armenian",
+  az: "Azerbaijani",
+  uz: "Uzbek",
+  tg: "Tajik",
+  ar: "Arabic",
+  fa: "Persian",
+  de: "German",
+  be: "Belarusian",
+  ka: "Georgian",
+};
