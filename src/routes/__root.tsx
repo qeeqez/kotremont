@@ -17,14 +17,6 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1",
       },
-      {
-        title: "Ремонт квартир, офисов и домов в Анталии | KotRemont",
-      },
-      {
-        name: "description",
-        content:
-          "Профессиональный ремонт и строительство в Анталии: электрика, сантехника, отделка, малярные работы. Русскоговорящие мастера, гарантия качества.",
-      },
     ],
     links: [
       {rel: "stylesheet", href: appCss},
