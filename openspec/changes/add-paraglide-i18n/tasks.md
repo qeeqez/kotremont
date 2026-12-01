@@ -16,3 +16,10 @@
 - [x] 3.1 Add `src/lib/sitemap.ts` (locale-aware URL list from services config) and server routes `sitemap[.]xml.ts` (index) + `sitemap-ru[.]xml.ts` (urlset with hreflang alternates); keep `robots.txt` pointing at `/sitemap.xml`.
 - [x] 3.2 Add footer language switcher using `locales` + `localizeHref(current pathname)` with `aria-current` for active locale.
 - [x] 3.3 Verify: `vp build` succeeds, prerendered HTML has correct `lang`/canonical/hreflang, `/sitemap.xml` + `/sitemap-ru.xml` return valid XML, no hydration/flicker, footer switcher links resolve.
+
+## 4. Translation rollout (15 locales)
+
+- [x] 4.1 Register `tr, en, uk, kk, ky, hy, az, uz, tg, ar, fa, de, be, ka` in settings; add native `language_name_*` keys.
+- [x] 4.2 Translate all 377 catalog keys per locale (7 subagents, self-reviewed, placeholders/order preserved).
+- [x] 4.3 Consolidate: per-locale sitemap routes, OG locale maps + `og-image-{locale}.png`, locale-aware manifest route, `dir` from `getTextDirection()`.
+- [x] 4.4 Verify per locale: `lang`/`dir`, canonical → Russian URL, full hreflang set, `og:locale`/`og:image`, `inLanguage`, sitemap index (15) + locale sitemaps, manifest; `inlang check` with zero missing.
