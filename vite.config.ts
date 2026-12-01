@@ -78,10 +78,6 @@ export default defineConfig({
   },
   resolve: {
     tsconfigPaths: true,
-    alias: [
-      {find: "clsx", replacement: "cn"},
-      {find: "tailwind-merge", replacement: "cn"},
-    ],
   },
   plugins: lazyPlugins(() => [
     devtools(),
