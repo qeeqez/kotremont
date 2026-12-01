@@ -4,12 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vp dev --force",
-    "build": "tsc -b && vp build",
-    "lint": "vp lint .",
-    "lint:fix": "vp lint --fix .",
-    "format": "vp fmt",
-    "preview": "vp build && vp preview"
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "prepare": "[ -n \"$CI\" ] || lefthook install --reset-hooks-path"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.0",
