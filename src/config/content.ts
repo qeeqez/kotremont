@@ -1,8 +1,18 @@
+import {m} from "../paraglide/messages.js";
+
 export const brand = {
-  name: "Кот Ремонт",
-  city: "Анталия",
-  country: "Турция",
-  slogan: "Вы озвучиваете проблему, мы её решаем!",
+  get name() {
+    return m.brand_name();
+  },
+  get city() {
+    return m.brand_city();
+  },
+  get country() {
+    return m.brand_country();
+  },
+  get slogan() {
+    return m.brand_slogan();
+  },
 };
 
 export const contact = {
@@ -18,25 +28,12 @@ export const repairScopeAnchors = {
   capital: "capital-repair",
 } as const;
 
-export const companyTerms = [
-  {
-    title: "Русскоговорящие мастера",
-    description: "Задачу, детали работ и вопросы по смете можно обсудить на русском.",
-  },
-  {
-    title: "Выезд к клиенту и составление сметы",
-    description: "Чтобы обсудить выезд, назовите район Анталии и расскажите, что нужно посмотреть на объекте.",
-  },
-  {
-    title: "Стройматериалы по оптовым ценам",
-    description: "При обсуждении сметы уточните, какие материалы нужны и что у вас уже куплено.",
-  },
-  {
-    title: "Наличный и безналичный расчёт",
-    description: "Удобный способ оплаты можно обсудить заранее.",
-  },
-  {
-    title: "Гарантия на выполненные работы до 24 месяцев",
-    description: "Условия гарантии для вашей задачи можно уточнить при обсуждении работ.",
-  },
-];
+export function getCompanyTerms() {
+  return [
+    {title: m.company_term_russian_title(), description: m.company_term_russian_text()},
+    {title: m.company_term_visit_title(), description: m.company_term_visit_text()},
+    {title: m.company_term_materials_title(), description: m.company_term_materials_text()},
+    {title: m.company_term_payment_title(), description: m.company_term_payment_text()},
+    {title: m.company_term_warranty_title(), description: m.company_term_warranty_text()},
+  ];
+}

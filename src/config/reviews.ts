@@ -1,3 +1,5 @@
+import {m} from "../paraglide/messages.js";
+
 export type ReviewImage = {
   src: string;
   alt: string;
@@ -11,50 +13,29 @@ export type Review = {
   author?: string;
 } & ({text: string; image?: ReviewImage} | {text?: never; image: ReviewImage});
 
-export const reviews: readonly Review[] = [
-  {
-    id: "01",
-    subject: "Устранение плесени",
-    text: "В этот же вечер плесень была удалена без следов и порчи поверхности (перекрашивать ничего не пришлось, что огромный плюс)",
-  },
-  {
-    id: "02",
-    subject: "Чистка бойлера",
-    text: "Первый раз почистили бойлер за полтора года проживания",
-  },
-  {
-    id: "03",
-    subject: "Плесень и запахи",
-    text: "Крайне рекомендую! Ушла и плесень и запахи! Отлично",
-  },
-  {
-    id: "04",
-    subject: "Помощь по квартире",
-    text: "По всем вопросам по квартире обращаемся к нему\nМастер на все руки\nРекомендуем!",
-  },
-  {
-    id: "05",
-    subject: "Ремонт мебели",
-    text: "Сходил со мной купить недостающие элементы, починил кровать и шкаф и многое другое!",
-  },
-  {
-    id: "06",
-    subject: "О работе мастера",
-    text: "Большое спасибо за помощь 🙏\nВыходной день, быстрый ответ, отличная работа!\nСпасибо!",
-  },
-].map(({id, subject, text}) => ({
-  id,
-  subject,
-  text,
-  image: {
+function reviewImage(id: string): ReviewImage {
+  return {
     src: "/reviews/" + id + ".avif",
-    alt: "Скриншот переписки с отзывом о ремонтных работах",
+    alt: m.review_image_alt(),
     width: 1200,
     height: 1600,
-  },
-}));
+  };
+}
 
-export const featuredReviews = reviews.filter(({id, text}) => (id === "03" || id === "05") && text);
+export function getReviews(): readonly Review[] {
+  return [
+    {id: "01", subject: m.review_01_subject(), text: m.review_01_text(), image: reviewImage("01")},
+    {id: "02", subject: m.review_02_subject(), text: m.review_02_text(), image: reviewImage("02")},
+    {id: "03", subject: m.review_03_subject(), text: m.review_03_text(), image: reviewImage("03")},
+    {id: "04", subject: m.review_04_subject(), text: m.review_04_text(), image: reviewImage("04")},
+    {id: "05", subject: m.review_05_subject(), text: m.review_05_text(), image: reviewImage("05")},
+    {id: "06", subject: m.review_06_subject(), text: m.review_06_text(), image: reviewImage("06")},
+  ];
+}
+
+export function getFeaturedReviews(): readonly Review[] {
+  return getReviews().filter(({id, text}) => (id === "03" || id === "05") && text);
+}
 
 export function reviewAnchor(id: Review["id"]) {
   return "review-" + id;

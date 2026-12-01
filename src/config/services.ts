@@ -1,5 +1,6 @@
-import {servicePageContent} from "@/config/service-page-content";
-import {serviceWorkGroups} from "@/config/service-work-groups";
+import {m} from "../paraglide/messages.js";
+import {getServicePageContent} from "./service-page-content";
+import {getServiceWorkGroups} from "./service-work-groups";
 
 export type Service = {
   slug: string;
@@ -16,142 +17,103 @@ export type Service = {
   questions: readonly {question: string; answer: string}[];
 };
 
-export const services: readonly Service[] = [
-  {
+function interiorService(page: ReturnType<typeof getServicePageContent>, groups: ReturnType<typeof getServiceWorkGroups>) {
+  return {
     slug: "interior",
-    title: "Внутренняя отделка и ремонт помещений",
-    shortTitle: "Внутренние работы",
-    description: "Отделка квартир и вилл в Анталии: покраска, обои, укладка плитки и ламината, электрика, сантехника и вентиляция.",
-    intro:
-      "Квартиры, виллы, офисы и кафе в Анталии. Можно заказать покраску стен, укладку плитки в ванной, замену ламината или обсудить электрику, сантехнику и вентиляцию вместе с отделкой.",
-    ...servicePageContent.interior,
-    groups: serviceWorkGroups.interior,
-    quote: [
-      "Район Анталии, тип объекта и помещения, где нужен ремонт.",
-      "Что нужно сохранить, заменить или добавить и какие работы уже выполнены.",
-      "Фото комнат, примерная площадь и план, если он есть.",
-    ],
+    title: m.service_interior_title(),
+    shortTitle: m.service_interior_short(),
+    description: m.service_interior_description(),
+    intro: m.service_interior_intro(),
+    ...page.interior,
+    groups: groups.interior,
+    quote: [m.service_interior_quote1(), m.service_interior_quote2(), m.service_interior_quote3()],
     questions: [
-      {
-        question: "С чего начать, если нужно и перенести розетки, и покрасить стены?",
-        answer:
-          "Укажите обе задачи сразу и покажите, где должны быть розетки. Так можно обсудить электрическую часть до окончательной отделки стен.",
-      },
-      {
-        question: "Что сообщить, если нужен ремонт вентиляции?",
-        answer:
-          "Уточните назначение помещения и опишите, как сейчас работает вытяжка или вентиляция. Если сохранился план, приложите его к запросу.",
-      },
+      {question: m.service_interior_q1(), answer: m.service_interior_a1()},
+      {question: m.service_interior_q2(), answer: m.service_interior_a2()},
     ],
-  },
-  {
+  };
+}
+
+function exteriorService(page: ReturnType<typeof getServicePageContent>, groups: ReturnType<typeof getServiceWorkGroups>) {
+  return {
     slug: "exterior",
-    title: "Ремонт фасадов, кровли и благоустройство",
-    shortTitle: "Наружные работы",
-    description:
-      "Наружные работы в Анталии: покраска фасада, ремонт крыши, укладка тротуарной плитки и рулонного газона, освещение участка.",
-    intro:
-      "Красим фасады, ремонтируем кровлю и обустраиваем территорию вокруг дома. Можно обсудить укладку тротуарной плитки во дворе, рулонный газон, наружный водопровод и освещение дорожек.",
-    ...servicePageContent.exterior,
-    groups: serviceWorkGroups.exterior,
-    quote: [
-      "Район Анталии и место работ, например фасад, кровля или участок.",
-      "Что предстоит сделать и в каком состоянии поверхность или коммуникации.",
-      "Общий вид и фото детали, которую важно показать. Для участка пригодятся примерные размеры.",
-    ],
+    title: m.service_exterior_title(),
+    shortTitle: m.service_exterior_short(),
+    description: m.service_exterior_description(),
+    intro: m.service_exterior_intro(),
+    ...page.exterior,
+    groups: groups.exterior,
+    quote: [m.service_exterior_quote1(), m.service_exterior_quote2(), m.service_exterior_quote3()],
     questions: [
-      {
-        question: "Можно обсудить плитку и обустройство зоны отдыха вместе?",
-        answer:
-          "Да, перечислите задачи в одном сообщении. Если есть схема участка, отметьте на ней, где должны пройти дорожки и где будет зона отдыха.",
-      },
-      {
-        question: "Что прислать по кровле, если её не видно целиком?",
-        answer:
-          "Опишите проблему и покажите то, что видно с земли или из помещения. Например, фото следов протечки поможет указать её примерное расположение.",
-      },
+      {question: m.service_exterior_q1(), answer: m.service_exterior_a1()},
+      {question: m.service_exterior_q2(), answer: m.service_exterior_a2()},
     ],
-  },
-  {
+  };
+}
+
+function fabricationService(page: ReturnType<typeof getServicePageContent>, groups: ReturnType<typeof getServiceWorkGroups>) {
+  return {
     slug: "fabrication",
-    title: "Кухни, шкафы и двери на заказ",
-    shortTitle: "Изготовление и установка",
-    description: "Кухни, шкафы и межкомнатные двери по размерам в Анталии. Остекление балконов, москитные сетки и установка душевых кабин.",
-    intro:
-      "Изготавливаем кухни, шкафы для гардеробной и межкомнатные двери по размерам. Отдельно можно заказать остекление балкона, москитные сетки на окна или установку душевой кабины.",
-    ...servicePageContent.fabrication,
-    groups: serviceWorkGroups.fabrication,
-    quote: [
-      "Что нужно изготовить или установить, где находится объект.",
-      "Ширина, высота и глубина места установки, если размеры известны.",
-      "Фото проёма или помещения. Приложите эскиз или пример, если уже представляете результат.",
-    ],
+    title: m.service_fabrication_title(),
+    shortTitle: m.service_fabrication_short(),
+    description: m.service_fabrication_description(),
+    intro: m.service_fabrication_intro(),
+    ...page.fabrication,
+    groups: groups.fabrication,
+    quote: [m.service_fabrication_quote1(), m.service_fabrication_quote2(), m.service_fabrication_quote3()],
     questions: [
-      {
-        question: "Можно написать, если размеры пока приблизительные?",
-        answer:
-          "Да, отметьте, что размеры примерные. Их достаточно, чтобы объяснить задачу в первом сообщении, а точные размеры нужно уточнить до изготовления.",
-      },
-      {
-        question: "Что прислать, если нужна только установка?",
-        answer:
-          "Уточните, что конструкция уже есть, и покажите её вместе с местом установки. По этим данным можно обсудить, какие работы потребуются.",
-      },
+      {question: m.service_fabrication_q1(), answer: m.service_fabrication_a1()},
+      {question: m.service_fabrication_q2(), answer: m.service_fabrication_a2()},
     ],
-  },
-  {
+  };
+}
+
+function handymanService(page: ReturnType<typeof getServicePageContent>, groups: ReturnType<typeof getServiceWorkGroups>) {
+  return {
     slug: "handyman",
-    title: "Мелкий ремонт и срочная помощь по дому",
-    shortTitle: "Срочная помощь по дому",
-    description:
-      "Мастер по дому в Анталии: замена сантехники, ремонт электрики, монтаж люстр, карнизов и полок, сборка мебели и локальная отделка.",
-    intro:
-      "Помогаем с отдельными работами в квартире или доме: заменить смеситель, починить электрику, повесить люстру или карниз, собрать мебель. Если задача срочная, сразу укажите, к какому времени нужна помощь.",
-    ...servicePageContent.handyman,
-    groups: serviceWorkGroups.handyman,
-    quote: [
-      "Район Анталии, что нужно починить, заменить, собрать или установить.",
-      "Что уже известно о задаче и какие детали или материалы есть у вас.",
-      "Фото места работ и желаемое время, особенно если задача срочная.",
-    ],
+    title: m.service_handyman_title(),
+    shortTitle: m.service_handyman_short(),
+    description: m.service_handyman_description(),
+    intro: m.service_handyman_intro(),
+    ...page.handyman,
+    groups: groups.handyman,
+    quote: [m.service_handyman_quote1(), m.service_handyman_quote2(), m.service_handyman_quote3()],
     questions: [
-      {
-        question: "Как описать неисправность, если я не знаю её причину?",
-        answer:
-          "Расскажите, что вы заметили, где и когда это происходит. Для первого обращения достаточно описать проявления проблемы и показать место, где она возникла.",
-      },
-      {
-        question: "Можно прислать список из нескольких мелких задач?",
-        answer: "Да. Перечислите их по пунктам и обозначьте приоритет. Так можно обсудить объём работ по всему списку.",
-      },
+      {question: m.service_handyman_q1(), answer: m.service_handyman_a1()},
+      {question: m.service_handyman_q2(), answer: m.service_handyman_a2()},
     ],
-  },
-  {
+  };
+}
+
+function odorRemovalService(page: ReturnType<typeof getServicePageContent>, groups: ReturnType<typeof getServiceWorkGroups>) {
+  return {
     slug: "odor-removal",
-    title: "Устранение неприятных запахов и аллергенов",
-    shortTitle: "Устранение запахов и аллергенов",
-    description:
-      "Устранение запаха табака и животных в помещениях Анталии. Помощь с запахом гари после пожара и после длительного ухода за больным.",
-    intro:
-      "Если в квартире остался запах сигарет, домашних животных или гари после пожара, опишите, какие комнаты затронуты и где запах заметнее. Можно также обсудить работы в помещении после длительного ухода за лежачим больным.",
-    ...servicePageContent["odor-removal"],
-    groups: serviceWorkGroups["odor-removal"],
-    quote: [
-      "Район Анталии, тип помещения и затронутые комнаты.",
-      "Причина запаха, если она известна, как давно он появился и где сильнее ощущается.",
-      "Что уже пробовали сделать. Фотографии полезны, если есть видимые следы на поверхностях.",
-    ],
+    title: m.service_odor_title(),
+    shortTitle: m.service_odor_short(),
+    description: m.service_odor_description(),
+    intro: m.service_odor_intro(),
+    ...page["odor-removal"],
+    groups: groups["odor-removal"],
+    quote: [m.service_odor_quote1(), m.service_odor_quote2(), m.service_odor_quote3()],
     questions: [
-      {
-        question: "Что написать, если источник запаха неизвестен?",
-        answer:
-          "Расскажите, в какой комнате и при каких обстоятельствах запах сильнее. Укажите, где он заметен, даже если вы не можете определить точное место.",
-      },
-      {
-        question: "Можно заранее определить объём работ после пожара?",
-        answer:
-          "Описание и фотографии помогут понять, какие комнаты затронуты. Объём зависит от состояния помещения и от того, что уже очищено или отремонтировано.",
-      },
+      {question: m.service_odor_q1(), answer: m.service_odor_a1()},
+      {question: m.service_odor_q2(), answer: m.service_odor_a2()},
     ],
-  },
-];
+  };
+}
+
+export function getServices(): readonly Service[] {
+  const page = getServicePageContent();
+  const groups = getServiceWorkGroups();
+  return [
+    interiorService(page, groups),
+    exteriorService(page, groups),
+    fabricationService(page, groups),
+    handymanService(page, groups),
+    odorRemovalService(page, groups),
+  ];
+}
+
+export function getServiceBySlug(slug: string): Service | undefined {
+  return getServices().find((service) => service.slug === slug);
+}
