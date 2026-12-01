@@ -8,7 +8,7 @@ The site publishes a machine-readable sitemap so search engines can discover its
 
 ### Requirement: Publish sitemap for prerendered routes
 
-The production site SHALL expose a sitemap at `/sitemap.xml` containing discovered public prerendered routes as absolute URLs on the canonical site host.
+The production site SHALL expose a sitemap at `/sitemap.xml` containing public prerendered routes discovered by TanStack Start link crawling as absolute URLs on the canonical site host.
 
 #### Scenario: Production build generates sitemap
 
