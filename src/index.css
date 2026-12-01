@@ -180,9 +180,8 @@ main:focus {
 }
 .hero h1 {
   font-size: clamp(3.5rem, 7.35vw, 6.75rem);
-  font-weight: 720;
-  line-height: 0.98;
-  letter-spacing: var(--display-tracking);
+  font-weight: 700;
+  line-height: 1.04;
 }
 .hero h1 span {
   display: block;
