@@ -1,5 +1,5 @@
 import {navigation} from "@/config/navigation";
-import {cn} from "@/lib/utils.ts";
+import {cn} from "@/lib/cn";
 
 export function DesktopNav({className}: {className?: string}) {
   return (
@@ -8,7 +8,7 @@ export function DesktopNav({className}: {className?: string}) {
         <a
           key={link.label}
           href={link.href}
-          className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors"
+          className="text-sm font-medium text-border-dark dark:text-muted hover:text-primary dark:hover:text-primary transition-colors"
         >
           {link.label}
         </a>

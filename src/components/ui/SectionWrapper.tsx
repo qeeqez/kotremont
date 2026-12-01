@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import {cn} from "@/lib/cn";
 import React from "react";
 
 interface SectionWrapperProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -8,7 +8,7 @@ interface SectionWrapperProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const SectionWrapper = React.forwardRef<HTMLDivElement, SectionWrapperProps>(
-  ({ className, children, container = true, padded = true, ...props }, ref) => {
+  ({className, children, container = true, padded = true, ...props}, ref) => {
     return (
       <section
         ref={ref}
@@ -19,13 +19,7 @@ export const SectionWrapper = React.forwardRef<HTMLDivElement, SectionWrapperPro
         )}
         {...props}
       >
-        {container ? (
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-            {children}
-          </div>
-        ) : (
-          children
-        )}
+        {container ? <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">{children}</div> : children}
       </section>
     );
   }

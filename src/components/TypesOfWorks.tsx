@@ -1,4 +1,4 @@
-import { TypesOfWorksData } from "./Data.ts";
+import {TypesOfWorksData} from "./Data.ts";
 
 export default function TypesOfWorks() {
   return (

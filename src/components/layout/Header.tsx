@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {cn} from "@/lib/utils";
+import {cn} from "@/lib/cn";
 import {Logo} from "@/components/ui/Logo";
 import {DesktopNav} from "@/components/layout/header/DesktopNav";
 import {MobileNav} from "@/components/layout/header/MobileNav";
@@ -24,7 +24,7 @@ export const Header = () => {
       className={cn(
         "fixed top-0 w-full z-50 transition-all duration-300 border-b",
         isScrolled
-          ? "bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-border-light dark:border-border-dark py-2 shadow-sm"
+          ? "bg-white/90 dark:bg-surface-dark/90 backdrop-blur-md border-border-light dark:border-border-dark py-2 shadow-sm"
           : "bg-transparent border-transparent py-4"
       )}
     >
@@ -35,7 +35,7 @@ export const Header = () => {
           <div className="flex items-center gap-2">
             <ContactPill />
             <div className="md:hidden">
-              <Button variant="ghost" className="rounded-full hover:shadow-md" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+              <Button variant="round" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
                 {isMobileMenuOpen ? <X /> : <Menu />}
               </Button>
             </div>

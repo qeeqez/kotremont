@@ -18,9 +18,9 @@ export const content = {
       cta: "Написать в WhatsApp",
     },
     trustBar: [
-      { icon: "UserCheck", label: "Русскоговорящие мастера" },
-      { icon: "ShieldCheck", label: "Гарантия 24 месяца" },
-      { icon: "Coins", label: "Материалы по оптовым ценам" },
+      {icon: "UserCheck", label: "Русскоговорящие мастера"},
+      {icon: "ShieldCheck", label: "Гарантия 24 месяца"},
+      {icon: "Coins", label: "Материалы по оптовым ценам"},
     ],
     bento: {
       title: "Наши Услуги",
