@@ -114,6 +114,12 @@ Each service category SHALL group its original work list under meaningful headin
 - **WHEN** a visitor opens the odor-removal page
 - **THEN** tobacco and pet odors each have a dedicated work group with guidance on what to describe when asking for an estimate
 
+#### Scenario: A visitor browses interior or exterior repairs
+
+- **WHEN** a visitor opens the interior or exterior work page
+- **THEN** bathroom plumbing, roof repairs and courtyard paving each have a dedicated illustrated group on the relevant page
+- **AND** each group explains what details to provide for an estimate
+
 ### Requirement: Guide visitors from choosing a service to sending an inquiry
 
 The catalog, company, and contact pages SHALL help visitors choose a category, understand verified company terms, and prepare an inquiry.
