@@ -1,6 +1,6 @@
 export const servicePageContent = {
   interior: {
-    searchTitle: "Отделка квартир, ремонт ванной и электрика в Анталии — Кот Ремонт",
+    searchTitle: "Отделка квартир и ремонт ванной в Анталии — Кот Ремонт",
     related: [
       {slug: "fabrication", label: "Кухни и двери по размерам, установка душевых кабин"},
       {slug: "handyman", label: "Замена сантехники и мелкий ремонт по дому"},
@@ -29,7 +29,7 @@ export const servicePageContent = {
     ],
   },
   exterior: {
-    searchTitle: "Покраска фасадов, ремонт крыши и укладка плитки в Анталии — Кот Ремонт",
+    searchTitle: "Покраска фасадов и ремонт кровли в Анталии — Кот Ремонт",
     related: [
       {slug: "interior", label: "Внутренняя отделка квартиры или виллы"},
       {slug: "fabrication", label: "Остекление балконов и москитные сетки"},
@@ -82,7 +82,7 @@ export const servicePageContent = {
     ],
   },
   handyman: {
-    searchTitle: "Мастер по дому: сантехника, электрика и мебель в Анталии — Кот Ремонт",
+    searchTitle: "Мастер по дому и мелкий ремонт в Анталии — Кот Ремонт",
     related: [
       {slug: "interior", label: "Ремонт ванной и отделка нескольких помещений"},
       {slug: "fabrication", label: "Кухни и шкафы по индивидуальным размерам"},
@@ -111,7 +111,7 @@ export const servicePageContent = {
     ],
   },
   "odor-removal": {
-    searchTitle: "Удаление запаха табака, животных и гари в Анталии — Кот Ремонт",
+    searchTitle: "Удаление запаха табака и животных в Анталии — Кот Ремонт",
     related: [
       {slug: "interior", label: "Покраска стен и восстановление внутренней отделки"},
       {slug: "handyman", label: "Локальный ремонт отделки и устранение плесени"},

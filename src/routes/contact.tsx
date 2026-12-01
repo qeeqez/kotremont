@@ -10,7 +10,7 @@ const quoteMessage = ["Здравствуйте! Хочу обсудить ре�
 );
 
 export const Route = createFileRoute("/contact")({
-  head: () => createSeoMetadata({title: "Контакты Кот Ремонт в Анталии", description, path: "/contact"}),
+  head: () => createSeoMetadata({title: "Кот Ремонт в Анталии — контакты и запрос сметы", description, path: "/contact"}),
   component: Contact,
 });
 

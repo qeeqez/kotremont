@@ -9,7 +9,7 @@ const description =
   "Услуги «Кот Ремонт» в Анталии (Турция). Внутренняя отделка, наружные работы, изготовление по размерам, помощь по дому и устранение запахов.";
 
 export const Route = createFileRoute("/services")({
-  head: () => createSeoMetadata({title: "Услуги по ремонту в Анталии — Кот Ремонт", description, path: "/services"}),
+  head: () => createSeoMetadata({title: "Услуги по ремонту и отделке в Анталии — Кот Ремонт", description, path: "/services"}),
   component: Services,
 });
 

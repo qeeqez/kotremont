@@ -29,6 +29,12 @@ Each indexable company page SHALL render a descriptive page-specific title, desc
 - **WHEN** a supported search or social crawler reads an indexable company page other than the homepage
 - **THEN** it finds the page's title, description, canonical absolute URL, and absolute social image URL
 
+#### Scenario: Search titles distinguish indexable pages
+
+- **WHEN** a crawler compares the titles of the indexable company pages
+- **THEN** each page has one distinct Russian title identifying its primary purpose and relevant location
+- **AND** the matching Open Graph and Twitter titles describe the same page
+
 ### Requirement: Publish truthful business structured data
 
 The site SHALL expose JSON-LD describing the business using only verified site details and without inventing a street address, opening hours, or review rating.
