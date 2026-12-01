@@ -3,7 +3,7 @@ import type {ReactNode} from "react";
 import {Outlet, createRootRoute, HeadContent, Scripts} from "@tanstack/react-router";
 import {TanStackDevtools} from "@tanstack/react-devtools";
 import {TanStackRouterDevtoolsPanel} from "@tanstack/react-router-devtools";
-import {businessStructuredData} from "@/lib/seo";
+import {getBusinessStructuredData} from "@/lib/seo";
 import {getLocale} from "../paraglide/runtime.js";
 import appCss from "../index.css?url";
 
@@ -41,7 +41,7 @@ export const Route = createRootRoute({
       },
       {rel: "icon", href: "/favicon.ico"},
     ],
-    scripts: [{type: "application/ld+json", children: JSON.stringify(businessStructuredData)}],
+    scripts: [{type: "application/ld+json", children: JSON.stringify(getBusinessStructuredData())}],
   }),
   component: RootComponent,
   notFoundComponent: NotFound,

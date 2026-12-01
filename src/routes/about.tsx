@@ -2,53 +2,42 @@ import {ArrowRight, ArrowUpRight} from "lucide-react";
 import {Link, createFileRoute} from "@tanstack/react-router";
 import {PropertyStrip} from "@/components/CompanyDetails";
 import {PageIntro} from "@/components/PageIntro";
-import {companyTerms, contact} from "@/config/content";
+import {getCompanyTerms, contact} from "@/config/content";
 import {createSeoMetadata} from "@/lib/seo";
-
-const description =
-  "Кот Ремонт выполняет косметический и капитальный ремонт и помогает с работами по дому в Анталии (Турция). Русскоговорящие мастера, выезд и смета.";
+import {m} from "@/paraglide/messages.js";
 
 export const Route = createFileRoute("/about")({
-  head: () => createSeoMetadata({title: "Кот Ремонт — русскоговорящие мастера в Анталии", description, path: "/about"}),
+  head: () => createSeoMetadata({title: m.seo_about_title(), description: m.seo_about_description(), path: "/about"}),
   component: About,
 });
 
 function About() {
   return (
     <>
-      <PageIntro
-        title="О компании"
-        description="«Кот Ремонт» работает в Анталии (Турция). К нам можно обратиться за косметическим или капитальным ремонтом, а также с отдельными задачами по дому."
-      />
+      <PageIntro title={m.about_intro_title()} description={m.about_intro_description()} />
       <PropertyStrip />
       <div className="site-width section-block guidance-grid">
         <section aria-labelledby="about-scope">
           <h2 className="content-heading" id="about-scope">
-            С чем можно обратиться
+            {m.about_scope_title()}
           </h2>
-          <p>
-            В квартире или вилле можно обсудить отделку комнаты, ремонт санузла, остекление балкона или кухню по размерам. Если ремонт
-            затрагивает несколько помещений, отметьте, что нужно сделать в каждом и какие покрытия хотите сохранить.
-          </p>
-          <p>
-            Для офисов, кафе и ресторанов можно обсудить отделку, освещение, водопровод и вентиляцию. Укажите, какие зоны затронет ремонт и
-            продолжит ли часть помещения работать. Это поможет определить объём и порядок работ.
-          </p>
+          <p>{m.about_scope_p1()}</p>
+          <p>{m.about_scope_p2()}</p>
           <Link className="text-link" to="/services">
-            Посмотреть услуги <ArrowRight size={18} aria-hidden="true" />
+            {m.about_scope_cta()} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </section>
         <section aria-labelledby="about-visit">
           <h2 className="content-heading" id="about-visit">
-            Как обсудить выезд и смету
+            {m.about_visit_title()}
           </h2>
           <ol className="consult-steps">
-            <li>Укажите район Анталии, тип объекта и что требуется сделать.</li>
-            <li>Приложите фото или план, если они есть. Отметьте, какие размеры известны и какие материалы уже куплены.</li>
-            <li>Свяжитесь с нами, чтобы обсудить объём работ, выезд и что учесть в смете.</li>
+            <li>{m.about_visit_step1()}</li>
+            <li>{m.about_visit_step2()}</li>
+            <li>{m.about_visit_step3()}</li>
           </ol>
           <Link className="text-link" to="/contact">
-            Связаться с нами <ArrowRight size={18} aria-hidden="true" />
+            {m.about_visit_cta()} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </section>
       </div>
@@ -63,10 +52,10 @@ function CompanyTerms() {
       <div className="site-width section-block page-grid">
         <div>
           <h2 className="content-heading" id="company-terms">
-            Условия работы
+            {m.about_terms_title()}
           </h2>
           <dl className="company-terms">
-            {companyTerms.map(({title, description}) => (
+            {getCompanyTerms().map(({title, description}) => (
               <div key={title}>
                 <dt>{title}</dt>
                 <dd>{description}</dd>
@@ -75,12 +64,12 @@ function CompanyTerms() {
           </dl>
         </div>
         <aside className="dark-panel proof-panel">
-          <h2>Работы и отзывы</h2>
+          <h2>{m.about_proof_title()}</h2>
           <a className="text-link" href={contact.instagram}>
-            Фото и видео в Instagram <ArrowUpRight size={18} aria-hidden="true" />
+            {m.about_proof_instagram()} <ArrowUpRight size={18} aria-hidden="true" />
           </a>
           <Link className="text-link" to="/reviews">
-            Отзывы клиентов <ArrowRight size={18} aria-hidden="true" />
+            {m.about_proof_reviews()} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </aside>
       </div>

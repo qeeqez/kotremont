@@ -3,12 +3,13 @@ import {Link, createFileRoute, notFound} from "@tanstack/react-router";
 import {PageIntro} from "@/components/PageIntro";
 import {WhatsAppLink} from "@/components/ContactActions";
 import {ContentImage} from "@/components/ContentImage";
-import {services, type Service} from "@/config/services";
+import {getServiceBySlug, type Service} from "@/config/services";
 import {createSeoMetadata} from "@/lib/seo";
+import {m} from "@/paraglide/messages.js";
 
 export const Route = createFileRoute("/services_/$category")({
   loader: ({params}) => {
-    const service = services.find(({slug}) => slug === params.category);
+    const service = getServiceBySlug(params.category);
     if (!service) throw notFound();
     return service;
   },
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/services_/$category")({
 
 function ServiceDetails() {
   const service = Route.useLoaderData();
-  const message = "Здравствуйте! Меня интересует раздел «" + service.shortTitle + "».\nРайон Анталии:\nЧто нужно сделать:";
+  const message = m.service_whatsapp_template({shortTitle: service.shortTitle});
   return (
     <>
       <PageIntro
@@ -37,7 +38,7 @@ function ServiceDetails() {
         <div className="service-intro-actions">
           <WhatsAppLink message={message} />
           <a className="text-link" href="#service-works">
-            Перечень работ <ArrowDown size={18} aria-hidden="true" />
+            {m.service_detail_works()} <ArrowDown size={18} aria-hidden="true" />
           </a>
         </div>
       </PageIntro>
@@ -50,7 +51,7 @@ function ServiceDetails() {
       <div className="site-width service-back">
         <RelatedServices related={service.related} />
         <Link className="text-link" to="/services">
-          Все услуги <ArrowRight size={18} aria-hidden="true" />
+          {m.service_detail_all_services()} <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>
     </>
@@ -61,7 +62,7 @@ function RelatedServices({related}: {related: Service["related"]}) {
   return (
     <nav className="service-related" aria-labelledby="service-related-title">
       <h2 className="content-heading" id="service-related-title">
-        Смежные услуги
+        {m.service_detail_related()}
       </h2>
       <ul>
         {related.map(({slug, label}) => (
@@ -94,7 +95,7 @@ function ServiceExamples({examples}: {examples: Service["examples"]}) {
   return (
     <section aria-labelledby="service-examples-title">
       <h2 className="content-heading" id="service-examples-title">
-        С чем можно обратиться
+        {m.service_detail_examples()}
       </h2>
       {examples.map(({title, description}) => (
         <div className="work-group" key={title}>
@@ -110,7 +111,7 @@ function ServiceScope({groups}: {groups: Service["groups"]}) {
   return (
     <section className="site-width service-scope" id="service-works" aria-labelledby="service-works-title">
       <h2 className="content-heading" id="service-works-title">
-        Какие работы выполняем
+        {m.service_detail_scope_title()}
       </h2>
       <div>
         {groups.map(({title, explanation, items, image}) => (
@@ -136,7 +137,7 @@ function ServiceQuestions({questions}: {questions: Service["questions"]}) {
   return (
     <section className="service-questions" aria-labelledby="service-questions-title">
       <h2 className="content-heading" id="service-questions-title">
-        Частые вопросы
+        {m.service_detail_questions()}
       </h2>
       {questions.map(({question, answer}) => (
         <details key={question}>
@@ -154,7 +155,7 @@ function ServiceQuestions({questions}: {questions: Service["questions"]}) {
 function ServiceQuote({tips, message}: {tips: Service["quote"]; message: string}) {
   return (
     <aside className="dark-panel quote-panel" aria-labelledby="service-quote-title">
-      <h2 id="service-quote-title">Что прислать для сметы</h2>
+      <h2 id="service-quote-title">{m.service_detail_quote_title()}</h2>
       <ul>
         {tips.map((tip) => (
           <li key={tip}>{tip}</li>
@@ -162,7 +163,7 @@ function ServiceQuote({tips, message}: {tips: Service["quote"]; message: string}
       </ul>
       <WhatsAppLink message={message} />
       <Link className="text-link" to="/contact">
-        Телефон и Telegram <ArrowRight size={18} aria-hidden="true" />
+        {m.service_detail_quote_contact()} <ArrowRight size={18} aria-hidden="true" />
       </Link>
     </aside>
   );
