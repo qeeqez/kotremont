@@ -33,6 +33,7 @@ function languageName(locale: (typeof locales)[number]) {
     fi: () => m.language_name_fi(),
     nl: () => m.language_name_nl(),
     pl: () => m.language_name_pl(),
+    zh: () => m.language_name_zh(),
   } as const;
   return names[locale]?.() ?? locale;
 }

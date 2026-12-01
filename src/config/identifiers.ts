@@ -42,4 +42,5 @@ export const languageEnglishNames: Record<string, string> = {
   fi: "Finnish",
   nl: "Dutch",
   pl: "Polish",
+  zh: "Chinese",
 };
