@@ -2,7 +2,7 @@
 
 ## 1. Search crawling
 
-- [ ] 1.1 Add the sitemap directive to `robots.txt`, mark the placeholder blog `noindex`, and exclude it from the sitemap; verify the production XML omits `/blog` and robots.txt points to the generated sitemap.
+- [x] 1.1 Add the sitemap directive to `robots.txt`, mark the placeholder blog `noindex`, and exclude it from the sitemap; verify the production XML omits `/blog` and robots.txt points to the generated sitemap.
 
 ## 2. Page metadata and structured data
 

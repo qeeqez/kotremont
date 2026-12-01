@@ -82,6 +82,7 @@ export default defineConfig({
   plugins: lazyPlugins(() => [
     devtools(),
     tanstackStart({
+      pages: [{path: "/blog", sitemap: {exclude: true}}],
       sitemap: {
         enabled: true,
         host: "https://kotremont.com",

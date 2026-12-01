@@ -4,6 +4,9 @@ import {SectionWrapper} from "@/components/ui/SectionWrapper";
 import {createFileRoute} from "@tanstack/react-router";
 
 export const Route = createFileRoute("/blog")({
+  head: () => ({
+    meta: [{name: "robots", content: "noindex, follow"}],
+  }),
   component: Blog,
 });
 
