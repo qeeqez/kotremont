@@ -17,11 +17,16 @@ The site SHALL allow all crawlers and provide the absolute canonical sitemap URL
 
 ### Requirement: Provide landing-page search and social metadata
 
-The current landing page SHALL render a descriptive title, description, canonical URL, Open Graph metadata, and a large social preview image in the server-rendered document head.
+Each indexable company page SHALL render a descriptive page-specific title, description, canonical URL, Open Graph metadata, and a large social preview image in the server-rendered document head.
 
 #### Scenario: Landing page is shared
 
 - **WHEN** a supported search or social crawler reads the landing page
+- **THEN** it finds the page's title, description, canonical absolute URL, and absolute social image URL
+
+#### Scenario: An interior page is shared
+
+- **WHEN** a supported search or social crawler reads an indexable company page other than the homepage
 - **THEN** it finds the page's title, description, canonical absolute URL, and absolute social image URL
 
 ### Requirement: Publish truthful business structured data
@@ -32,6 +37,7 @@ The site SHALL expose JSON-LD describing the business using only verified site d
 
 - **WHEN** a crawler reads an indexable page
 - **THEN** it finds valid JSON-LD with the business name, service area, contact methods, website, logo, and social profiles
+- **AND** the service area identifies the city of Antalya as being in Turkey
 
 ### Requirement: Describe meaningful content images
 
@@ -41,3 +47,27 @@ Content images SHALL provide concise alternative text describing their subject i
 
 - **WHEN** an image conveys project or service information
 - **THEN** its `alt` text describes that information in Russian
+
+### Requirement: Return a not-found response for missing pages
+
+The static deployment SHALL return HTTP 404 and a navigable error page for unknown addresses.
+
+#### Scenario: A visitor enters an incorrect address
+
+- **WHEN** a visitor or crawler requests an address that does not correspond to a page, redirect, or asset
+- **THEN** the response status is 404, the page links back to available content, and the error page is absent from the sitemap
+
+### Requirement: Publish local service coverage and task-specific content
+
+The site SHALL identify relevant locations in Antalya and describe concrete renovation jobs in visible, server-rendered content. The copy SHALL preserve verified service scope and contact terms.
+
+#### Scenario: A visitor searches by area
+
+- **WHEN** a visitor reads the homepage or prepares an inquiry on the contact page
+- **THEN** they can find Hurma, Lara, Konyaaltı, Kepez, and Döşemealtı in Russian-language copy and see how to ask about a job
+
+#### Scenario: A visitor searches for a particular repair
+
+- **WHEN** a visitor opens a service detail page
+- **THEN** its search title and visible headings identify specific jobs appropriate to the category
+- **AND** descriptive links connect the visitor to complementary service pages

@@ -1,0 +1,160 @@
+# company-website Specification
+
+## Purpose
+
+Help Russian-speaking customers in Antalya understand which renovation and construction services the business provides, read original reviews, and get in touch.
+
+## Requirements
+
+### Requirement: Dedicated company pages
+
+The website SHALL provide dedicated Russian-language pages for the homepage, services, company information, reviews, and contacts, with a consistent responsive navigation and visual identity appropriate to a renovation company. The primary contact action SHALL be distinguishable from links that navigate between pages or sections.
+
+#### Scenario: A visitor explores the site
+
+- **WHEN** a visitor uses the header or footer on a desktop or phone
+- **THEN** each of the five pages is accessible and contains substantive content for its purpose
+- **AND** primary contact actions and secondary links follow consistent visual treatments across the homepage and inner pages
+
+#### Scenario: A visitor lands on the homepage
+
+- **WHEN** a visitor views the homepage on a desktop or phone
+- **THEN** the lead section describes the service and location and offers direct contact and a link to the service catalog
+- **AND** the hero shows an illustration of a finished space and the separate Instagram link identifies where to see actual work
+- **AND** links to the three repair types follow the introduction
+
+### Requirement: Browse the original service catalog
+
+The website SHALL present all five service categories and their full work lists from the supplied original page, with a direct link to each category and a way to contact the company from it.
+
+#### Scenario: A visitor opens a category
+
+- **WHEN** a visitor follows a service category link or opens its address directly
+- **THEN** the page describes the category, lists its original services, and offers a way to discuss the work
+- **AND** the catalog covers interior works, exterior works, fabrication and installation, removal of odors and allergens, and urgent help at home
+
+### Requirement: Source company claims from original content
+
+The website SHALL use the supplied original page for business facts and original review assets. It SHALL omit unsupported portfolio entries, project statuses, testimonial text, ratings, team size, delivery or contract promises. Any mention of warranty duration SHALL use the original qualification of up to 24 months on completed work. Illustrations SHALL NOT be presented as company projects.
+
+#### Scenario: A visitor checks the company's services and reputation
+
+- **WHEN** a visitor reads the homepage, company page or reviews page
+- **THEN** the site presents the original repair types, property types, Antalya service area, Russian-speaking tradespeople, on-site estimate, wholesale material prices, cash and non-cash payment information, and warranty on completed work of up to 24 months
+- **AND** the reviews page exposes all six original screenshots for viewing at full size
+- **AND** the homepage links to the company’s Instagram account for photos and videos of actual work
+
+### Requirement: Provide original contact channels
+
+The website SHALL provide working links to the original phone number, WhatsApp account, and Telegram account.
+
+#### Scenario: A visitor wants to request an estimate
+
+- **WHEN** a visitor opens the contact page
+- **THEN** they can call +90 (531) 4577870 or open the company's original WhatsApp or Telegram conversation
+- **AND** they can see what information is useful to share about their job
+
+#### Scenario: A visitor contacts the company from the header
+
+- **WHEN** a visitor views the shared header at a desktop or phone width
+- **THEN** the original phone number is prominently visible as a call link
+- **AND** the accessible WhatsApp and Telegram links are grouped beside it
+
+### Requirement: Enlarge a review within the gallery
+
+The reviews page SHALL let visitors enlarge each original review screenshot in an accessible dialog on the same page. The dialog SHALL offer a visible close control and support dismissal with Escape.
+
+#### Scenario: A visitor reads a review
+
+- **WHEN** a visitor selects a review thumbnail with a pointer or keyboard
+- **THEN** the gallery visibly enlarges the selected original screenshot in a dialog while keeping the current page address and tab
+- **AND** closing the dialog returns focus to the selected thumbnail
+
+### Requirement: Publish reviews in multiple formats
+
+The reviews page SHALL support genuine customer reviews as text, a screenshot, or text accompanied by a screenshot. Text SHALL be readable inline as page content. Screenshots SHALL use the existing in-page viewer.
+
+#### Scenario: A visitor reads reviews in different formats
+
+- **WHEN** the gallery includes text-only, image-only, and combined reviews
+- **THEN** the text-only entry displays its text without an image control
+- **AND** the image-only entry displays its screenshot and an enlarge control
+- **AND** the combined entry displays both its text and an enlargable screenshot
+
+#### Scenario: A visitor browses the six original reviews
+
+- **WHEN** a visitor opens the reviews page at a desktop or phone width
+- **THEN** each original review presents a verified excerpt as selectable text in its card, alongside a compact control for opening the corresponding original screenshot
+- **AND** the card layout accommodates the viewport without horizontal scrolling
+
+### Requirement: Explain service scope and help visitors prepare an inquiry
+
+Each service category SHALL group its original work list under meaningful headings and explain typical tasks, the information useful for an estimate, and category-specific questions without adding unsupported claims.
+
+#### Scenario: A visitor evaluates a service before contacting the company
+
+- **WHEN** a visitor opens any of the five service detail pages
+- **THEN** they can read substantive explanations, scan the original works, open contextual answers, and see what to prepare before contacting the company
+- **AND** the page describes concrete examples of requests for that service in visible Russian-language text
+- **AND** illustrations accompany service descriptions without being presented as company projects
+
+#### Scenario: A visitor browses the work groups
+
+- **WHEN** a visitor reads the work list on any service detail page
+- **THEN** every work group shows an illustration beside or above its own text and list of services
+- **AND** the image depicts a relevant finished result or a setting specific to the work
+
+#### Scenario: A visitor scans the services catalog
+
+- **WHEN** a visitor compares categories on the homepage or services page
+- **THEN** each category displays a relevant illustration of a finished space or outcome alongside its link and description
+
+### Requirement: Guide visitors from choosing a service to sending an inquiry
+
+The catalog, company, and contact pages SHALL help visitors choose a category, understand verified company terms, and prepare an inquiry.
+
+#### Scenario: A visitor wants to discuss their job
+
+- **WHEN** a visitor opens the service catalog, company information, or contact page
+- **THEN** they can find information appropriate to that step and navigate to a direct contact method
+- **AND** WhatsApp inquiry links on contact and service pages open an editable message without sending it
+
+### Requirement: Help homepage visitors prepare for contact and read original feedback
+
+The homepage SHALL show what a visitor can prepare before discussing an estimate and display verified excerpts drawn from the existing reviews.
+
+#### Scenario: A visitor compares services and decides whether to get in touch
+
+- **WHEN** a visitor explores the homepage
+- **THEN** the visitor can see what details and optional photos help describe the job and follow a direct link to contacts
+- **AND** featured review excerpts match the existing review data and link to the corresponding entries in the review gallery
+
+### Requirement: Identify the service area and explain repair scope
+
+Key public pages SHALL identify the service area as Antalya, Turkey in visible Russian-language content. The catalog SHALL explain the difference between cosmetic repair, work involving building systems, and a single household job using existing services.
+
+#### Scenario: A visitor verifies where the company works and chooses a service
+
+- **WHEN** a visitor opens the homepage, catalog, company, or contact page
+- **THEN** the visible copy identifies Antalya in Turkey as the service area
+- **AND** visitors to the catalog can find a relevant service or contact the company to discuss the scope
+
+### Requirement: Keep page typography consistent during initial loading
+
+Public pages SHALL use immediately available typography with readable headings and body copy.
+
+#### Scenario: A visitor opens the site on a slow connection
+
+- **WHEN** the first styled content appears
+- **THEN** headings and body text are readable without a subsequent font download changing their appearance or position
+- **AND** text remains legible and fits the layout at desktop and phone widths
+
+### Requirement: Make homepage links recognizable and informational copy selectable
+
+Homepage service descriptions and informational copy SHALL support native text selection. The homepage's repair types SHALL be recognizable links to relevant service content.
+
+#### Scenario: A visitor selects information and opens a service
+
+- **WHEN** a visitor drags across a service description or other informational copy
+- **THEN** the text can be visibly selected without initiating navigation
+- **AND** the visitor can use the labeled service title or repair type link to open its corresponding content
