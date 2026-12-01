@@ -15,23 +15,14 @@ The site SHALL allow all crawlers and provide the absolute canonical sitemap URL
 - **WHEN** a crawler requests `/robots.txt`
 - **THEN** it receives an allow-all rule and `Sitemap: https://kotremont.com/sitemap.xml`
 
-### Requirement: Provide route-specific search and social metadata
+### Requirement: Provide landing-page search and social metadata
 
-Every indexable page SHALL render a unique title, description, canonical URL, Open Graph metadata, and a large social preview image in the server-rendered document head.
+The current landing page SHALL render a descriptive title, description, canonical URL, Open Graph metadata, and a large social preview image in the server-rendered document head.
 
-#### Scenario: Public page is shared
+#### Scenario: Landing page is shared
 
-- **WHEN** a supported search or social crawler reads an indexable page
-- **THEN** it finds that page's title, description, canonical absolute URL, and absolute social image URL
-
-### Requirement: Exclude unfinished content from indexing
-
-The unfinished blog route SHALL provide a `noindex` directive and SHALL be excluded from the sitemap until it contains publishable articles.
-
-#### Scenario: Placeholder blog is crawled
-
-- **WHEN** a crawler requests `/blog`
-- **THEN** it receives a `noindex` directive and `/blog` is absent from the sitemap
+- **WHEN** a supported search or social crawler reads the landing page
+- **THEN** it finds the page's title, description, canonical absolute URL, and absolute social image URL
 
 ### Requirement: Publish truthful business structured data
 

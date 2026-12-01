@@ -2,14 +2,13 @@
 
 ## Why
 
-The site already builds a sitemap, but its robots file does not point crawlers to it, all routes inherit generic metadata, and the placeholder blog is exposed as indexable content. Add a coherent SEO foundation with crawl directives, accurate page metadata, structured business data, and a usable social preview.
+The site already builds a sitemap, but its robots file does not point crawlers to it and the current landing page lacks useful search and social metadata. Add an SEO foundation for the current landing page while leaving the in-progress site structure ready for its later multi-page rework.
 
 ## What Changes
 
-- Keep TanStack Start sitemap generation, point `robots.txt` to it, and exclude the unfinished blog route.
-- Add route-specific titles, descriptions, canonical URLs, Open Graph and Twitter metadata.
+- Keep TanStack Start's default prerender link-crawled sitemap generation and point `robots.txt` to it.
+- Add title, description, canonical URL, Open Graph and Twitter metadata to the current landing page.
 - Add JSON-LD using only the business details already present in the site.
-- Replace the placeholder services and contact pages with useful content from the existing site data.
 - Add a branded 1200×630 social preview image.
 
 ## Capabilities
@@ -20,8 +19,8 @@ The site already builds a sitemap, but its robots file does not point crawlers t
 
 ### Modified Capabilities
 
-- `sitemap`: Include only indexable public routes and preserve canonical absolute URLs.
+- `sitemap`: Generate from routes discovered by TanStack Start's default prerender link crawling.
 
 ## Impact
 
-Affected files include `public/robots.txt`, a new social preview asset, `vite.config.ts` output, shared SEO metadata, route head definitions, and the services/contact page content.
+Affected files include `public/robots.txt`, a new social preview asset, shared SEO metadata, and the landing page head definition.
