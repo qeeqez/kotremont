@@ -1,6 +1,8 @@
 // src/routes/__root.tsx
 import type {ReactNode} from "react";
 import {Outlet, createRootRoute, HeadContent, Scripts} from "@tanstack/react-router";
+import {TanStackDevtools} from "@tanstack/react-devtools";
+import {TanStackRouterDevtoolsPanel} from "@tanstack/react-router-devtools";
 import appCss from "../index.css?url";
 
 import {NotFound} from "../components/NotFound";
@@ -53,6 +55,14 @@ function RootComponent() {
   return (
     <RootDocument>
       <Outlet />
+      <TanStackDevtools
+        plugins={[
+          {
+            name: "TanStack Router",
+            render: <TanStackRouterDevtoolsPanel />,
+          },
+        ]}
+      />
     </RootDocument>
   );
 }
