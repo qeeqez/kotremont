@@ -29,3 +29,9 @@
 - [x] 5.1 Register new locales; add native `language_name_*` keys + English display names.
 - [x] 5.2 Translate all keys per locale (one subagent each, self-reviewed).
 - [x] 5.3 Consolidate: per-locale sitemap routes, OG placeholders; verify key parity, sitemap index (23), per-locale pages/canonical/OG; `inlang check` clean.
+
+## 6. Chinese rollout (zh → 24 locales, perfect 8×3 dialog grid)
+
+- [x] 6.1 Register `zh`; add `language_name_zh` + English display name.
+- [x] 6.2 Translate all keys (dedicated subagent, self-reviewed; review caught `Polska`→`Turcja` brief error).
+- [x] 6.3 Consolidate: sitemap-zh route, OG placeholder; verify 24 sitemaps, zh page/canonical/OG/dialog; `inlang check` clean.
