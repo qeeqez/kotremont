@@ -23,3 +23,9 @@
 - [x] 4.2 Translate all 377 catalog keys per locale (7 subagents, self-reviewed, placeholders/order preserved).
 - [x] 4.3 Consolidate: per-locale sitemap routes, OG locale maps + `og-image-{locale}.png`, locale-aware manifest route, `dir` from `getTextDirection()`.
 - [x] 4.4 Verify per locale: `lang`/`dir`, canonical → Russian URL, full hreflang set, `og:locale`/`og:image`, `inLanguage`, sitemap index (15) + locale sitemaps, manifest; `inlang check` with zero missing.
+
+## 5. Second rollout (tk, lt, no, sv, da, fi, nl, pl → 23 locales)
+
+- [x] 5.1 Register new locales; add native `language_name_*` keys + English display names.
+- [x] 5.2 Translate all keys per locale (one subagent each, self-reviewed).
+- [x] 5.3 Consolidate: per-locale sitemap routes, OG placeholders; verify key parity, sitemap index (23), per-locale pages/canonical/OG; `inlang check` clean.
