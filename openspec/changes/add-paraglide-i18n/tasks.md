@@ -14,7 +14,7 @@
 ## 3. Sitemap index + language switcher
 
 - [x] 3.1 Add `src/lib/sitemap.ts` (locale-aware URL list from services config) and server routes `sitemap[.]xml.ts` (index) + `sitemap-ru[.]xml.ts` (urlset with hreflang alternates); keep `robots.txt` pointing at `/sitemap.xml`.
-- [x] 3.2 Add footer language switcher using `locales` + `localizeHref(current pathname)` with `aria-current` for active locale.
+- [x] 3.2 Add footer language switcher: button opening a dialog with search; options show native + English names sorted by English, current locale marked; options are plain anchors to `localizeHref(current href)` with `aria-current` for active locale.
 - [x] 3.3 Verify: `vp build` succeeds, prerendered HTML has correct `lang`/canonical/hreflang, `/sitemap.xml` + `/sitemap-ru.xml` return valid XML, no hydration/flicker, footer switcher links resolve.
 
 ## 4. Translation rollout (15 locales)
