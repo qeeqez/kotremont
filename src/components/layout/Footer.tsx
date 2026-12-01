@@ -28,22 +28,27 @@ function languageName(locale: (typeof locales)[number]) {
 }
 
 function LanguageSwitcher() {
-  const pathname = useRouterState({select: (state) => state.location.pathname});
+  const location = useRouterState({select: (state) => state.location});
   const current = getLocale();
+  // Plain anchors (not router Links): switching locales needs a full document
+  // navigation so the server middleware resolves the new locale and SSR
+  // renders it. Router Links would pass through rewrite.output and get
+  // re-localized back to the current locale.
+  const hrefFor = (locale: (typeof locales)[number]) => localizeHref(location.href, {locale});
   return (
     <nav className="footer-languages" aria-label={m.footer_language_label()}>
       {locales.map((locale) => {
         if (locale === current) {
           return (
-            <span key={locale} aria-current="true">
+            <span key={locale} aria-current="true" lang={locale}>
               {languageName(locale)}
             </span>
           );
         }
         return (
-          <Link key={locale} to={localizeHref(pathname, {locale})} aria-label={languageName(locale)}>
+          <a key={locale} href={hrefFor(locale)} hrefLang={locale} aria-label={languageName(locale)}>
             {languageName(locale)}
-          </Link>
+          </a>
         );
       })}
     </nav>
