@@ -9,6 +9,7 @@ import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import {repairScopeAnchors} from "./src/config/content";
 import {featuredReviews, reviewAnchor, reviews} from "./src/config/reviews";
+import {generateLlmMarkdown} from "./scripts/generate-llms.mjs";
 
 const reviewAssetPaths = reviews.flatMap(({image}) =>
   image?.src.startsWith("/reviews/") ? [image.src, image.src.replace(/\.avif$/, ".webp")] : []
@@ -110,15 +111,16 @@ export default defineConfig({
       },
     }),
     {
-      name: "remove-unreliable-sitemap-lastmod",
+      name: "finalize-static-website-content",
       enforce: "post",
       apply: "build",
       buildApp: {
         order: "post",
-        handler() {
+        async handler() {
           const sitemapPath = resolve("dist/client/sitemap.xml");
           const sitemap = readFileSync(sitemapPath, "utf8");
           writeFileSync(sitemapPath, sitemap.replace(/\s*<lastmod>[^<]*<\/lastmod>/g, ""));
+          await generateLlmMarkdown();
         },
       },
     },
