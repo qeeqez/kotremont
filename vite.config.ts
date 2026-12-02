@@ -1,4 +1,6 @@
 // vite.config.ts
+import {readFileSync, writeFileSync} from "node:fs";
+import {resolve} from "node:path";
 import {defineConfig, lazyPlugins} from "vite-plus";
 import {devtools} from "@tanstack/devtools-vite";
 import {tanstackStart} from "@tanstack/react-start/plugin/vite";
@@ -107,6 +109,19 @@ export default defineConfig({
         crawlLinks: true,
       },
     }),
+    {
+      name: "remove-unreliable-sitemap-lastmod",
+      enforce: "post",
+      apply: "build",
+      buildApp: {
+        order: "post",
+        handler() {
+          const sitemapPath = resolve("dist/client/sitemap.xml");
+          const sitemap = readFileSync(sitemapPath, "utf8");
+          writeFileSync(sitemapPath, sitemap.replace(/\s*<lastmod>[^<]*<\/lastmod>/g, ""));
+        },
+      },
+    },
     richSvg({
       componentLoaderOptions: {
         svgrConfig: {

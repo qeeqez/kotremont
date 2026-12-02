@@ -87,3 +87,12 @@ Content photography and review screenshots SHALL offer an AVIF source and a WebP
 - **WHEN** a visitor loads an image on a prerendered page or opens an enlarged review
 - **THEN** an AVIF-capable browser selects the AVIF source and a browser using the fallback receives the equivalent WebP image
 - **AND** the existing responsive sizes, accessible text and loading behavior remain available
+
+### Requirement: Publish structured breadcrumb navigation on inner pages
+
+Each indexable inner page with a visible breadcrumb trail SHALL expose a matching `BreadcrumbList` in JSON-LD, with ordered positions, labels, and canonical absolute URLs for each breadcrumb item.
+
+#### Scenario: A crawler reads an inner page
+
+- **WHEN** a crawler reads an indexable inner page that displays breadcrumbs
+- **THEN** it finds a `BreadcrumbList` JSON-LD matching the visible breadcrumb hierarchy and ending with the current page
