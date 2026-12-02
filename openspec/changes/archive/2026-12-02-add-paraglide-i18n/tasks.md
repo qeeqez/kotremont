@@ -35,3 +35,8 @@
 - [x] 6.1 Register `zh`; add `language_name_zh` + English display name.
 - [x] 6.2 Translate all keys (dedicated subagent, self-reviewed; review caught `Polska`→`Turcja` brief error).
 - [x] 6.3 Consolidate: sitemap-zh route, OG placeholder; verify 24 sitemaps, zh page/canonical/OG/dialog; `inlang check` clean.
+
+## 7. Static localized SEO and manifests
+
+- [x] 7.1 Publish same-language canonical URLs and verify they match sitemap entries and localized breadcrumbs.
+- [x] 7.2 Prerender the sitemap index, locale sitemaps, and localized manifests as static files. Verify that localized Markdown is generated for every sitemap page.

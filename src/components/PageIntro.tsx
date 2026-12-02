@@ -1,9 +1,8 @@
 import type {ReactNode} from "react";
 import {ChevronRight} from "lucide-react";
 import {Link, useLocation} from "@tanstack/react-router";
-import {siteUrl} from "@/lib/seo";
+import {localizedAbsoluteUrl} from "@/lib/seo";
 import {m} from "@/paraglide/messages.js";
-import {localizeHref} from "@/paraglide/runtime.js";
 
 type PageIntroProps = {
   title: string;
@@ -15,11 +14,10 @@ type PageIntroProps = {
 
 export function PageIntro({title, description, parent, children, visual}: PageIntroProps) {
   const pathname = useLocation({select: (location) => location.pathname});
-  const absolute = (path: string) => new URL(localizeHref(path), siteUrl).toString();
   const breadcrumbItems = [
-    {name: m.breadcrumbs_home(), item: absolute("/")},
-    ...(parent === "services" ? [{name: m.breadcrumbs_services(), item: absolute("/services")}] : []),
-    {name: title, item: absolute(pathname)},
+    {name: m.breadcrumbs_home(), item: localizedAbsoluteUrl("/")},
+    ...(parent === "services" ? [{name: m.breadcrumbs_services(), item: localizedAbsoluteUrl("/services")}] : []),
+    {name: title, item: localizedAbsoluteUrl(pathname)},
   ];
   const breadcrumbStructuredData = {
     "@context": "https://schema.org",

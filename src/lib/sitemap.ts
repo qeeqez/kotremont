@@ -1,15 +1,9 @@
-import {baseLocale, locales, localizeHref} from "@/paraglide/runtime.js";
+import {baseLocale, locales} from "@/paraglide/runtime.js";
 import {getServices} from "@/config/services";
-import {siteUrl} from "@/lib/seo";
+import {localizedAbsoluteUrl, siteUrl} from "@/lib/seo";
 
 export function getSitemapPaths() {
   return ["/", "/about", "/services", ...getServices().map(({slug}) => "/services/" + slug), "/reviews", "/contact"];
-}
-
-function localizedAbsoluteUrl(path: string, locale: string) {
-  if (locale === baseLocale) return new URL(path, siteUrl).toString();
-  const localized = localizeHref(path, {locale: locale as (typeof locales)[number]});
-  return new URL(localized, siteUrl).toString();
 }
 
 function escapeXml(value: string) {
@@ -29,7 +23,7 @@ export function renderSitemapIndex() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</sitemapindex>`;
 }
 
-export function renderLocaleSitemap(targetLocale: string) {
+export function renderLocaleSitemap(targetLocale: (typeof locales)[number]) {
   const urls = getSitemapPaths()
     .map((path) => {
       const {canonical, alternates} = getLocaleUrls(path);

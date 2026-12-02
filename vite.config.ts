@@ -1,7 +1,6 @@
 import {paraglideVitePlugin} from "@inlang/paraglide-js";
 // vite.config.ts
-import {readFileSync, writeFileSync} from "node:fs";
-import {resolve} from "node:path";
+import {readFileSync} from "node:fs";
 import {defineConfig, lazyPlugins} from "vite-plus";
 import {devtools} from "@tanstack/devtools-vite";
 import {tanstackStart} from "@tanstack/react-start/plugin/vite";
@@ -10,6 +9,15 @@ import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import {featuredReviewIds, repairScopeAnchors, reviewAnchor, reviewIds} from "./src/config/identifiers";
 import {generateLlmMarkdown} from "./scripts/generate-llms.mjs";
+
+const {baseLocale, locales} = JSON.parse(readFileSync("project.inlang/settings.json", "utf8")) as {
+  baseLocale: string;
+  locales: string[];
+};
+const localizedDocuments = [
+  "/sitemap.xml",
+  ...locales.flatMap((locale) => [`/sitemap-${locale}.xml`, locale === baseLocale ? "/manifest.json" : `/${locale}/manifest.json`]),
+];
 
 const reviewAssetPaths = reviewIds.flatMap((id) => ["/reviews/" + id + ".avif", "/reviews/" + id + ".webp"]);
 const reviewAnchorPaths = featuredReviewIds.map((id) => "/reviews#" + reviewAnchor(id));
@@ -98,6 +106,7 @@ export default defineConfig({
     tanstackStart({
       pages: [
         {path: "/"},
+        ...localizedDocuments.map((path) => ({path, prerender: {crawlLinks: false}})),
         ...[...reviewAssetPaths, ...reviewAnchorPaths, ...repairScopePaths].map((path) => ({
           path,
           prerender: {enabled: false},
@@ -119,9 +128,6 @@ export default defineConfig({
       buildApp: {
         order: "post",
         async handler() {
-          const sitemapPath = resolve("dist/client/sitemap.xml");
-          const sitemap = readFileSync(sitemapPath, "utf8");
-          writeFileSync(sitemapPath, sitemap.replace(/\s*<lastmod>[^<]*<\/lastmod>/g, ""));
           await generateLlmMarkdown();
         },
       },

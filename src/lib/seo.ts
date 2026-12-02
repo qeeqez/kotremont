@@ -61,13 +61,11 @@ const inLanguageByLocale: Record<string, string> = {
   zh: "zh-CN",
 };
 
-function absoluteUrl(path: string) {
-  return new URL(path, siteUrl).toString();
-}
-
-function localizedPath(path: string, locale: string) {
-  if (locale === baseLocale) return path;
-  return localizeHref(path, {locale: locale as (typeof locales)[number]});
+export function localizedAbsoluteUrl(path: string, locale: (typeof locales)[number] = getLocale()) {
+  const href = locale === baseLocale ? path : localizeHref(path, {locale});
+  const url = new URL(href, siteUrl);
+  url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+  return url.toString();
 }
 
 type SeoMetadataOptions = {
@@ -78,9 +76,7 @@ type SeoMetadataOptions = {
 
 export function createSeoMetadata({title, description, path}: SeoMetadataOptions) {
   const locale = getLocale();
-  const canonicalPath = localizedPath(path, baseLocale);
-  const canonicalUrl = absoluteUrl(canonicalPath);
-  const localizedUrl = absoluteUrl(localizedPath(path, locale));
+  const localizedUrl = localizedAbsoluteUrl(path, locale);
   const ogLocale = ogLocaleByLocale[locale] ?? locale;
 
   return {
@@ -106,13 +102,13 @@ export function createSeoMetadata({title, description, path}: SeoMetadataOptions
       {name: "twitter:image", content: getSocialImageUrl()},
     ],
     links: [
-      {rel: "canonical", href: canonicalUrl},
+      {rel: "canonical", href: localizedUrl},
       ...locales.map((alternate) => ({
         rel: "alternate",
         hrefLang: alternate,
-        href: absoluteUrl(localizedPath(path, alternate)),
+        href: localizedAbsoluteUrl(path, alternate),
       })),
-      {rel: "alternate", hrefLang: "x-default", href: canonicalUrl},
+      {rel: "alternate", hrefLang: "x-default", href: localizedAbsoluteUrl(path, baseLocale)},
     ],
   };
 }

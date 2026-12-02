@@ -29,8 +29,8 @@ TanStack Start 1.170 + TanStack Router file routes, `vite-plus` wrapper, Cloudfl
 ### 4. SEO head
 
 - Extend `createSeoMetadata({title, description, path})` to read current locale, emit:
-  - `canonical` = base-locale URL (unprefixed),
-  - `hreflang` alternates per locale via `localizeHref(path, {locale})` + `x-default` → canonical,
+  - `canonical` = the current locale URL, with the base locale unprefixed,
+  - `hreflang` alternates per locale via `localizeHref(path, {locale})` + `x-default` → unprefixed Russian URL,
   - `og:locale` (`ru_RU`) + `og:locale:alternate` for future locales, `og:url` = localized URL.
 - JSON-LD `inLanguage` becomes locale-aware (`ru-RU` now).
 
@@ -53,3 +53,7 @@ TanStack Start 1.170 + TanStack Router file routes, `vite-plus` wrapper, Cloudfl
 - `vite-plus` plugin ordering: paraglide plugin must run before/after TanStack plugin without breaking HMR — verify `dev` + `build`.
 - Cloudflare Workers: `paraglideMiddleware` + dynamic sitemap routes must run at the edge — verify `vp build` output and `wrangler` serve if needed.
 - Message key churn: mitigate by compiling before build and typechecking (`m.*` is compile-checked).
+
+## Static metadata assets
+
+Seed the sitemap index, each locale sitemap, and each locale manifest in the prerender configuration using the configured languages. The post-build Markdown generator consumes the sitemap index and produces documents and indexes for the rendered locales.
