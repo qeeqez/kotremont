@@ -1,0 +1,19 @@
+pre-commit:
+  parallel: true
+  commands:
+    check:
+      glob: "*.{js,ts,jsx,tsx}"
+      run: vp check --fix {staged_files} < /dev/null
+      stage_fixed: true
+    format:
+      glob: "*.{json,md,yaml,yml,css}"
+      run: vp fmt --write {staged_files} < /dev/null
+      stage_fixed: true
+
+pre-push:
+  parallel: true
+  commands:
+    test:
+      glob: "*.{js,ts,jsx,tsx}"
+      run: vp test related {push_files} --run --reporter=verbose --bail=1 < /dev/null
+      timeout: 2m

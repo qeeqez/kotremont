@@ -4,12 +4,13 @@
   "compatibility_date": "2026-01-09",
   "assets": {
     "directory": "./dist/client",
-    "not_found_handling": "single-page-application"
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
   },
   "routes": [
     {
       "pattern": "kotremont.com",
-      "custom_domain": true
-    }
-  ]
+      "custom_domain": true,
+    },
+  ],
 }
