@@ -1,7 +1,8 @@
 import type {ReactNode} from "react";
 import {ChevronRight} from "lucide-react";
 import {Link, useLocation} from "@tanstack/react-router";
-import {siteUrl} from "@/lib/seo";
+import {localizedAbsoluteUrl} from "@/lib/seo";
+import {m} from "@/paraglide/messages.js";
 
 type PageIntroProps = {
   title: string;
@@ -14,9 +15,9 @@ type PageIntroProps = {
 export function PageIntro({title, description, parent, children, visual}: PageIntroProps) {
   const pathname = useLocation({select: (location) => location.pathname});
   const breadcrumbItems = [
-    {name: "Главная", item: new URL("/", siteUrl).toString()},
-    ...(parent === "services" ? [{name: "Услуги", item: new URL("/services", siteUrl).toString()}] : []),
-    {name: title, item: new URL(pathname, siteUrl).toString()},
+    {name: m.breadcrumbs_home(), item: localizedAbsoluteUrl("/")},
+    ...(parent === "services" ? [{name: m.breadcrumbs_services(), item: localizedAbsoluteUrl("/services")}] : []),
+    {name: title, item: localizedAbsoluteUrl(pathname)},
   ];
   const breadcrumbStructuredData = {
     "@context": "https://schema.org",
@@ -32,12 +33,12 @@ export function PageIntro({title, description, parent, children, visual}: PageIn
   return (
     <header className="page-intro">
       <div className="site-width">
-        <nav className="breadcrumbs" aria-label="Путь к странице">
-          <Link to="/">Главная</Link>
+        <nav className="breadcrumbs" aria-label={m.breadcrumbs_label()}>
+          <Link to="/">{m.breadcrumbs_home()}</Link>
           <ChevronRight size={13} aria-hidden="true" />
           {parent === "services" && (
             <>
-              <Link to="/services">Услуги</Link>
+              <Link to="/services">{m.breadcrumbs_services()}</Link>
               <ChevronRight size={13} aria-hidden="true" />
             </>
           )}

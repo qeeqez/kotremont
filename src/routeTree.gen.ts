@@ -13,8 +13,34 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ManifestDotjsonRouteImport } from './routes/manifest[.]json'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapArDotxmlRouteImport } from './routes/sitemap-ar[.]xml'
+import { Route as SitemapAzDotxmlRouteImport } from './routes/sitemap-az[.]xml'
+import { Route as SitemapBeDotxmlRouteImport } from './routes/sitemap-be[.]xml'
+import { Route as SitemapDaDotxmlRouteImport } from './routes/sitemap-da[.]xml'
+import { Route as SitemapDeDotxmlRouteImport } from './routes/sitemap-de[.]xml'
+import { Route as SitemapEnDotxmlRouteImport } from './routes/sitemap-en[.]xml'
+import { Route as SitemapFaDotxmlRouteImport } from './routes/sitemap-fa[.]xml'
+import { Route as SitemapFiDotxmlRouteImport } from './routes/sitemap-fi[.]xml'
+import { Route as SitemapHyDotxmlRouteImport } from './routes/sitemap-hy[.]xml'
+import { Route as SitemapKaDotxmlRouteImport } from './routes/sitemap-ka[.]xml'
+import { Route as SitemapKkDotxmlRouteImport } from './routes/sitemap-kk[.]xml'
+import { Route as SitemapKyDotxmlRouteImport } from './routes/sitemap-ky[.]xml'
+import { Route as SitemapLtDotxmlRouteImport } from './routes/sitemap-lt[.]xml'
+import { Route as SitemapNlDotxmlRouteImport } from './routes/sitemap-nl[.]xml'
+import { Route as SitemapNoDotxmlRouteImport } from './routes/sitemap-no[.]xml'
+import { Route as SitemapPlDotxmlRouteImport } from './routes/sitemap-pl[.]xml'
+import { Route as SitemapRuDotxmlRouteImport } from './routes/sitemap-ru[.]xml'
+import { Route as SitemapSvDotxmlRouteImport } from './routes/sitemap-sv[.]xml'
+import { Route as SitemapTgDotxmlRouteImport } from './routes/sitemap-tg[.]xml'
+import { Route as SitemapTkDotxmlRouteImport } from './routes/sitemap-tk[.]xml'
+import { Route as SitemapTrDotxmlRouteImport } from './routes/sitemap-tr[.]xml'
+import { Route as SitemapUkDotxmlRouteImport } from './routes/sitemap-uk[.]xml'
+import { Route as SitemapUzDotxmlRouteImport } from './routes/sitemap-uz[.]xml'
+import { Route as SitemapZhDotxmlRouteImport } from './routes/sitemap-zh[.]xml'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesCategoryRouteImport } from './routes/services_.$category'
 
 const IndexRoute = IndexRouteImport.update({
@@ -37,6 +63,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ManifestDotjsonRoute = ManifestDotjsonRouteImport.update({
+  id: '/manifest.json',
+  path: '/manifest.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReviewsRoute = ReviewsRouteImport.update({
   id: '/reviews',
   path: '/reviews',
@@ -45,6 +76,131 @@ const ReviewsRoute = ReviewsRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapArDotxmlRoute = SitemapArDotxmlRouteImport.update({
+  id: '/sitemap-ar.xml',
+  path: '/sitemap-ar.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapAzDotxmlRoute = SitemapAzDotxmlRouteImport.update({
+  id: '/sitemap-az.xml',
+  path: '/sitemap-az.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapBeDotxmlRoute = SitemapBeDotxmlRouteImport.update({
+  id: '/sitemap-be.xml',
+  path: '/sitemap-be.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDaDotxmlRoute = SitemapDaDotxmlRouteImport.update({
+  id: '/sitemap-da.xml',
+  path: '/sitemap-da.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDeDotxmlRoute = SitemapDeDotxmlRouteImport.update({
+  id: '/sitemap-de.xml',
+  path: '/sitemap-de.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapEnDotxmlRoute = SitemapEnDotxmlRouteImport.update({
+  id: '/sitemap-en.xml',
+  path: '/sitemap-en.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapFaDotxmlRoute = SitemapFaDotxmlRouteImport.update({
+  id: '/sitemap-fa.xml',
+  path: '/sitemap-fa.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapFiDotxmlRoute = SitemapFiDotxmlRouteImport.update({
+  id: '/sitemap-fi.xml',
+  path: '/sitemap-fi.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapHyDotxmlRoute = SitemapHyDotxmlRouteImport.update({
+  id: '/sitemap-hy.xml',
+  path: '/sitemap-hy.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapKaDotxmlRoute = SitemapKaDotxmlRouteImport.update({
+  id: '/sitemap-ka.xml',
+  path: '/sitemap-ka.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapKkDotxmlRoute = SitemapKkDotxmlRouteImport.update({
+  id: '/sitemap-kk.xml',
+  path: '/sitemap-kk.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapKyDotxmlRoute = SitemapKyDotxmlRouteImport.update({
+  id: '/sitemap-ky.xml',
+  path: '/sitemap-ky.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapLtDotxmlRoute = SitemapLtDotxmlRouteImport.update({
+  id: '/sitemap-lt.xml',
+  path: '/sitemap-lt.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapNlDotxmlRoute = SitemapNlDotxmlRouteImport.update({
+  id: '/sitemap-nl.xml',
+  path: '/sitemap-nl.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapNoDotxmlRoute = SitemapNoDotxmlRouteImport.update({
+  id: '/sitemap-no.xml',
+  path: '/sitemap-no.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapPlDotxmlRoute = SitemapPlDotxmlRouteImport.update({
+  id: '/sitemap-pl.xml',
+  path: '/sitemap-pl.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapRuDotxmlRoute = SitemapRuDotxmlRouteImport.update({
+  id: '/sitemap-ru.xml',
+  path: '/sitemap-ru.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapSvDotxmlRoute = SitemapSvDotxmlRouteImport.update({
+  id: '/sitemap-sv.xml',
+  path: '/sitemap-sv.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapTgDotxmlRoute = SitemapTgDotxmlRouteImport.update({
+  id: '/sitemap-tg.xml',
+  path: '/sitemap-tg.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapTkDotxmlRoute = SitemapTkDotxmlRouteImport.update({
+  id: '/sitemap-tk.xml',
+  path: '/sitemap-tk.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapTrDotxmlRoute = SitemapTrDotxmlRouteImport.update({
+  id: '/sitemap-tr.xml',
+  path: '/sitemap-tr.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapUkDotxmlRoute = SitemapUkDotxmlRouteImport.update({
+  id: '/sitemap-uk.xml',
+  path: '/sitemap-uk.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapUzDotxmlRoute = SitemapUzDotxmlRouteImport.update({
+  id: '/sitemap-uz.xml',
+  path: '/sitemap-uz.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapZhDotxmlRoute = SitemapZhDotxmlRouteImport.update({
+  id: '/sitemap-zh.xml',
+  path: '/sitemap-zh.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesCategoryRoute = ServicesCategoryRouteImport.update({
@@ -58,8 +214,34 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
+  '/manifest.json': typeof ManifestDotjsonRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/sitemap-ar.xml': typeof SitemapArDotxmlRoute
+  '/sitemap-az.xml': typeof SitemapAzDotxmlRoute
+  '/sitemap-be.xml': typeof SitemapBeDotxmlRoute
+  '/sitemap-da.xml': typeof SitemapDaDotxmlRoute
+  '/sitemap-de.xml': typeof SitemapDeDotxmlRoute
+  '/sitemap-en.xml': typeof SitemapEnDotxmlRoute
+  '/sitemap-fa.xml': typeof SitemapFaDotxmlRoute
+  '/sitemap-fi.xml': typeof SitemapFiDotxmlRoute
+  '/sitemap-hy.xml': typeof SitemapHyDotxmlRoute
+  '/sitemap-ka.xml': typeof SitemapKaDotxmlRoute
+  '/sitemap-kk.xml': typeof SitemapKkDotxmlRoute
+  '/sitemap-ky.xml': typeof SitemapKyDotxmlRoute
+  '/sitemap-lt.xml': typeof SitemapLtDotxmlRoute
+  '/sitemap-nl.xml': typeof SitemapNlDotxmlRoute
+  '/sitemap-no.xml': typeof SitemapNoDotxmlRoute
+  '/sitemap-pl.xml': typeof SitemapPlDotxmlRoute
+  '/sitemap-ru.xml': typeof SitemapRuDotxmlRoute
+  '/sitemap-sv.xml': typeof SitemapSvDotxmlRoute
+  '/sitemap-tg.xml': typeof SitemapTgDotxmlRoute
+  '/sitemap-tk.xml': typeof SitemapTkDotxmlRoute
+  '/sitemap-tr.xml': typeof SitemapTrDotxmlRoute
+  '/sitemap-uk.xml': typeof SitemapUkDotxmlRoute
+  '/sitemap-uz.xml': typeof SitemapUzDotxmlRoute
+  '/sitemap-zh.xml': typeof SitemapZhDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/services/$category': typeof ServicesCategoryRoute
 }
 export interface FileRoutesByTo {
@@ -67,8 +249,34 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
+  '/manifest.json': typeof ManifestDotjsonRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/sitemap-ar.xml': typeof SitemapArDotxmlRoute
+  '/sitemap-az.xml': typeof SitemapAzDotxmlRoute
+  '/sitemap-be.xml': typeof SitemapBeDotxmlRoute
+  '/sitemap-da.xml': typeof SitemapDaDotxmlRoute
+  '/sitemap-de.xml': typeof SitemapDeDotxmlRoute
+  '/sitemap-en.xml': typeof SitemapEnDotxmlRoute
+  '/sitemap-fa.xml': typeof SitemapFaDotxmlRoute
+  '/sitemap-fi.xml': typeof SitemapFiDotxmlRoute
+  '/sitemap-hy.xml': typeof SitemapHyDotxmlRoute
+  '/sitemap-ka.xml': typeof SitemapKaDotxmlRoute
+  '/sitemap-kk.xml': typeof SitemapKkDotxmlRoute
+  '/sitemap-ky.xml': typeof SitemapKyDotxmlRoute
+  '/sitemap-lt.xml': typeof SitemapLtDotxmlRoute
+  '/sitemap-nl.xml': typeof SitemapNlDotxmlRoute
+  '/sitemap-no.xml': typeof SitemapNoDotxmlRoute
+  '/sitemap-pl.xml': typeof SitemapPlDotxmlRoute
+  '/sitemap-ru.xml': typeof SitemapRuDotxmlRoute
+  '/sitemap-sv.xml': typeof SitemapSvDotxmlRoute
+  '/sitemap-tg.xml': typeof SitemapTgDotxmlRoute
+  '/sitemap-tk.xml': typeof SitemapTkDotxmlRoute
+  '/sitemap-tr.xml': typeof SitemapTrDotxmlRoute
+  '/sitemap-uk.xml': typeof SitemapUkDotxmlRoute
+  '/sitemap-uz.xml': typeof SitemapUzDotxmlRoute
+  '/sitemap-zh.xml': typeof SitemapZhDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/services/$category': typeof ServicesCategoryRoute
 }
 export interface FileRoutesById {
@@ -77,8 +285,34 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
+  '/manifest.json': typeof ManifestDotjsonRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/sitemap-ar.xml': typeof SitemapArDotxmlRoute
+  '/sitemap-az.xml': typeof SitemapAzDotxmlRoute
+  '/sitemap-be.xml': typeof SitemapBeDotxmlRoute
+  '/sitemap-da.xml': typeof SitemapDaDotxmlRoute
+  '/sitemap-de.xml': typeof SitemapDeDotxmlRoute
+  '/sitemap-en.xml': typeof SitemapEnDotxmlRoute
+  '/sitemap-fa.xml': typeof SitemapFaDotxmlRoute
+  '/sitemap-fi.xml': typeof SitemapFiDotxmlRoute
+  '/sitemap-hy.xml': typeof SitemapHyDotxmlRoute
+  '/sitemap-ka.xml': typeof SitemapKaDotxmlRoute
+  '/sitemap-kk.xml': typeof SitemapKkDotxmlRoute
+  '/sitemap-ky.xml': typeof SitemapKyDotxmlRoute
+  '/sitemap-lt.xml': typeof SitemapLtDotxmlRoute
+  '/sitemap-nl.xml': typeof SitemapNlDotxmlRoute
+  '/sitemap-no.xml': typeof SitemapNoDotxmlRoute
+  '/sitemap-pl.xml': typeof SitemapPlDotxmlRoute
+  '/sitemap-ru.xml': typeof SitemapRuDotxmlRoute
+  '/sitemap-sv.xml': typeof SitemapSvDotxmlRoute
+  '/sitemap-tg.xml': typeof SitemapTgDotxmlRoute
+  '/sitemap-tk.xml': typeof SitemapTkDotxmlRoute
+  '/sitemap-tr.xml': typeof SitemapTrDotxmlRoute
+  '/sitemap-uk.xml': typeof SitemapUkDotxmlRoute
+  '/sitemap-uz.xml': typeof SitemapUzDotxmlRoute
+  '/sitemap-zh.xml': typeof SitemapZhDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/services_/$category': typeof ServicesCategoryRoute
 }
 export interface FileRouteTypes {
@@ -88,8 +322,34 @@ export interface FileRouteTypes {
     | '/about'
     | '/blog'
     | '/contact'
+    | '/manifest.json'
     | '/reviews'
     | '/services'
+    | '/sitemap-ar.xml'
+    | '/sitemap-az.xml'
+    | '/sitemap-be.xml'
+    | '/sitemap-da.xml'
+    | '/sitemap-de.xml'
+    | '/sitemap-en.xml'
+    | '/sitemap-fa.xml'
+    | '/sitemap-fi.xml'
+    | '/sitemap-hy.xml'
+    | '/sitemap-ka.xml'
+    | '/sitemap-kk.xml'
+    | '/sitemap-ky.xml'
+    | '/sitemap-lt.xml'
+    | '/sitemap-nl.xml'
+    | '/sitemap-no.xml'
+    | '/sitemap-pl.xml'
+    | '/sitemap-ru.xml'
+    | '/sitemap-sv.xml'
+    | '/sitemap-tg.xml'
+    | '/sitemap-tk.xml'
+    | '/sitemap-tr.xml'
+    | '/sitemap-uk.xml'
+    | '/sitemap-uz.xml'
+    | '/sitemap-zh.xml'
+    | '/sitemap.xml'
     | '/services/$category'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -97,8 +357,34 @@ export interface FileRouteTypes {
     | '/about'
     | '/blog'
     | '/contact'
+    | '/manifest.json'
     | '/reviews'
     | '/services'
+    | '/sitemap-ar.xml'
+    | '/sitemap-az.xml'
+    | '/sitemap-be.xml'
+    | '/sitemap-da.xml'
+    | '/sitemap-de.xml'
+    | '/sitemap-en.xml'
+    | '/sitemap-fa.xml'
+    | '/sitemap-fi.xml'
+    | '/sitemap-hy.xml'
+    | '/sitemap-ka.xml'
+    | '/sitemap-kk.xml'
+    | '/sitemap-ky.xml'
+    | '/sitemap-lt.xml'
+    | '/sitemap-nl.xml'
+    | '/sitemap-no.xml'
+    | '/sitemap-pl.xml'
+    | '/sitemap-ru.xml'
+    | '/sitemap-sv.xml'
+    | '/sitemap-tg.xml'
+    | '/sitemap-tk.xml'
+    | '/sitemap-tr.xml'
+    | '/sitemap-uk.xml'
+    | '/sitemap-uz.xml'
+    | '/sitemap-zh.xml'
+    | '/sitemap.xml'
     | '/services/$category'
   id:
     | '__root__'
@@ -106,8 +392,34 @@ export interface FileRouteTypes {
     | '/about'
     | '/blog'
     | '/contact'
+    | '/manifest.json'
     | '/reviews'
     | '/services'
+    | '/sitemap-ar.xml'
+    | '/sitemap-az.xml'
+    | '/sitemap-be.xml'
+    | '/sitemap-da.xml'
+    | '/sitemap-de.xml'
+    | '/sitemap-en.xml'
+    | '/sitemap-fa.xml'
+    | '/sitemap-fi.xml'
+    | '/sitemap-hy.xml'
+    | '/sitemap-ka.xml'
+    | '/sitemap-kk.xml'
+    | '/sitemap-ky.xml'
+    | '/sitemap-lt.xml'
+    | '/sitemap-nl.xml'
+    | '/sitemap-no.xml'
+    | '/sitemap-pl.xml'
+    | '/sitemap-ru.xml'
+    | '/sitemap-sv.xml'
+    | '/sitemap-tg.xml'
+    | '/sitemap-tk.xml'
+    | '/sitemap-tr.xml'
+    | '/sitemap-uk.xml'
+    | '/sitemap-uz.xml'
+    | '/sitemap-zh.xml'
+    | '/sitemap.xml'
     | '/services_/$category'
   fileRoutesById: FileRoutesById
 }
@@ -116,8 +428,34 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BlogRoute: typeof BlogRoute
   ContactRoute: typeof ContactRoute
+  ManifestDotjsonRoute: typeof ManifestDotjsonRoute
   ReviewsRoute: typeof ReviewsRoute
   ServicesRoute: typeof ServicesRoute
+  SitemapArDotxmlRoute: typeof SitemapArDotxmlRoute
+  SitemapAzDotxmlRoute: typeof SitemapAzDotxmlRoute
+  SitemapBeDotxmlRoute: typeof SitemapBeDotxmlRoute
+  SitemapDaDotxmlRoute: typeof SitemapDaDotxmlRoute
+  SitemapDeDotxmlRoute: typeof SitemapDeDotxmlRoute
+  SitemapEnDotxmlRoute: typeof SitemapEnDotxmlRoute
+  SitemapFaDotxmlRoute: typeof SitemapFaDotxmlRoute
+  SitemapFiDotxmlRoute: typeof SitemapFiDotxmlRoute
+  SitemapHyDotxmlRoute: typeof SitemapHyDotxmlRoute
+  SitemapKaDotxmlRoute: typeof SitemapKaDotxmlRoute
+  SitemapKkDotxmlRoute: typeof SitemapKkDotxmlRoute
+  SitemapKyDotxmlRoute: typeof SitemapKyDotxmlRoute
+  SitemapLtDotxmlRoute: typeof SitemapLtDotxmlRoute
+  SitemapNlDotxmlRoute: typeof SitemapNlDotxmlRoute
+  SitemapNoDotxmlRoute: typeof SitemapNoDotxmlRoute
+  SitemapPlDotxmlRoute: typeof SitemapPlDotxmlRoute
+  SitemapRuDotxmlRoute: typeof SitemapRuDotxmlRoute
+  SitemapSvDotxmlRoute: typeof SitemapSvDotxmlRoute
+  SitemapTgDotxmlRoute: typeof SitemapTgDotxmlRoute
+  SitemapTkDotxmlRoute: typeof SitemapTkDotxmlRoute
+  SitemapTrDotxmlRoute: typeof SitemapTrDotxmlRoute
+  SitemapUkDotxmlRoute: typeof SitemapUkDotxmlRoute
+  SitemapUzDotxmlRoute: typeof SitemapUzDotxmlRoute
+  SitemapZhDotxmlRoute: typeof SitemapZhDotxmlRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ServicesCategoryRoute: typeof ServicesCategoryRoute
 }
 
@@ -151,6 +489,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/manifest.json': {
+      id: '/manifest.json'
+      path: '/manifest.json'
+      fullPath: '/manifest.json'
+      preLoaderRoute: typeof ManifestDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reviews': {
       id: '/reviews'
       path: '/reviews'
@@ -163,6 +508,181 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-ar.xml': {
+      id: '/sitemap-ar.xml'
+      path: '/sitemap-ar.xml'
+      fullPath: '/sitemap-ar.xml'
+      preLoaderRoute: typeof SitemapArDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-az.xml': {
+      id: '/sitemap-az.xml'
+      path: '/sitemap-az.xml'
+      fullPath: '/sitemap-az.xml'
+      preLoaderRoute: typeof SitemapAzDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-be.xml': {
+      id: '/sitemap-be.xml'
+      path: '/sitemap-be.xml'
+      fullPath: '/sitemap-be.xml'
+      preLoaderRoute: typeof SitemapBeDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-da.xml': {
+      id: '/sitemap-da.xml'
+      path: '/sitemap-da.xml'
+      fullPath: '/sitemap-da.xml'
+      preLoaderRoute: typeof SitemapDaDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-de.xml': {
+      id: '/sitemap-de.xml'
+      path: '/sitemap-de.xml'
+      fullPath: '/sitemap-de.xml'
+      preLoaderRoute: typeof SitemapDeDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-en.xml': {
+      id: '/sitemap-en.xml'
+      path: '/sitemap-en.xml'
+      fullPath: '/sitemap-en.xml'
+      preLoaderRoute: typeof SitemapEnDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-fa.xml': {
+      id: '/sitemap-fa.xml'
+      path: '/sitemap-fa.xml'
+      fullPath: '/sitemap-fa.xml'
+      preLoaderRoute: typeof SitemapFaDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-fi.xml': {
+      id: '/sitemap-fi.xml'
+      path: '/sitemap-fi.xml'
+      fullPath: '/sitemap-fi.xml'
+      preLoaderRoute: typeof SitemapFiDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-hy.xml': {
+      id: '/sitemap-hy.xml'
+      path: '/sitemap-hy.xml'
+      fullPath: '/sitemap-hy.xml'
+      preLoaderRoute: typeof SitemapHyDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-ka.xml': {
+      id: '/sitemap-ka.xml'
+      path: '/sitemap-ka.xml'
+      fullPath: '/sitemap-ka.xml'
+      preLoaderRoute: typeof SitemapKaDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-kk.xml': {
+      id: '/sitemap-kk.xml'
+      path: '/sitemap-kk.xml'
+      fullPath: '/sitemap-kk.xml'
+      preLoaderRoute: typeof SitemapKkDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-ky.xml': {
+      id: '/sitemap-ky.xml'
+      path: '/sitemap-ky.xml'
+      fullPath: '/sitemap-ky.xml'
+      preLoaderRoute: typeof SitemapKyDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-lt.xml': {
+      id: '/sitemap-lt.xml'
+      path: '/sitemap-lt.xml'
+      fullPath: '/sitemap-lt.xml'
+      preLoaderRoute: typeof SitemapLtDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-nl.xml': {
+      id: '/sitemap-nl.xml'
+      path: '/sitemap-nl.xml'
+      fullPath: '/sitemap-nl.xml'
+      preLoaderRoute: typeof SitemapNlDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-no.xml': {
+      id: '/sitemap-no.xml'
+      path: '/sitemap-no.xml'
+      fullPath: '/sitemap-no.xml'
+      preLoaderRoute: typeof SitemapNoDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-pl.xml': {
+      id: '/sitemap-pl.xml'
+      path: '/sitemap-pl.xml'
+      fullPath: '/sitemap-pl.xml'
+      preLoaderRoute: typeof SitemapPlDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-ru.xml': {
+      id: '/sitemap-ru.xml'
+      path: '/sitemap-ru.xml'
+      fullPath: '/sitemap-ru.xml'
+      preLoaderRoute: typeof SitemapRuDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-sv.xml': {
+      id: '/sitemap-sv.xml'
+      path: '/sitemap-sv.xml'
+      fullPath: '/sitemap-sv.xml'
+      preLoaderRoute: typeof SitemapSvDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-tg.xml': {
+      id: '/sitemap-tg.xml'
+      path: '/sitemap-tg.xml'
+      fullPath: '/sitemap-tg.xml'
+      preLoaderRoute: typeof SitemapTgDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-tk.xml': {
+      id: '/sitemap-tk.xml'
+      path: '/sitemap-tk.xml'
+      fullPath: '/sitemap-tk.xml'
+      preLoaderRoute: typeof SitemapTkDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-tr.xml': {
+      id: '/sitemap-tr.xml'
+      path: '/sitemap-tr.xml'
+      fullPath: '/sitemap-tr.xml'
+      preLoaderRoute: typeof SitemapTrDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-uk.xml': {
+      id: '/sitemap-uk.xml'
+      path: '/sitemap-uk.xml'
+      fullPath: '/sitemap-uk.xml'
+      preLoaderRoute: typeof SitemapUkDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-uz.xml': {
+      id: '/sitemap-uz.xml'
+      path: '/sitemap-uz.xml'
+      fullPath: '/sitemap-uz.xml'
+      preLoaderRoute: typeof SitemapUzDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-zh.xml': {
+      id: '/sitemap-zh.xml'
+      path: '/sitemap-zh.xml'
+      fullPath: '/sitemap-zh.xml'
+      preLoaderRoute: typeof SitemapZhDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services_/$category': {
@@ -180,8 +700,34 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BlogRoute: BlogRoute,
   ContactRoute: ContactRoute,
+  ManifestDotjsonRoute: ManifestDotjsonRoute,
   ReviewsRoute: ReviewsRoute,
   ServicesRoute: ServicesRoute,
+  SitemapArDotxmlRoute: SitemapArDotxmlRoute,
+  SitemapAzDotxmlRoute: SitemapAzDotxmlRoute,
+  SitemapBeDotxmlRoute: SitemapBeDotxmlRoute,
+  SitemapDaDotxmlRoute: SitemapDaDotxmlRoute,
+  SitemapDeDotxmlRoute: SitemapDeDotxmlRoute,
+  SitemapEnDotxmlRoute: SitemapEnDotxmlRoute,
+  SitemapFaDotxmlRoute: SitemapFaDotxmlRoute,
+  SitemapFiDotxmlRoute: SitemapFiDotxmlRoute,
+  SitemapHyDotxmlRoute: SitemapHyDotxmlRoute,
+  SitemapKaDotxmlRoute: SitemapKaDotxmlRoute,
+  SitemapKkDotxmlRoute: SitemapKkDotxmlRoute,
+  SitemapKyDotxmlRoute: SitemapKyDotxmlRoute,
+  SitemapLtDotxmlRoute: SitemapLtDotxmlRoute,
+  SitemapNlDotxmlRoute: SitemapNlDotxmlRoute,
+  SitemapNoDotxmlRoute: SitemapNoDotxmlRoute,
+  SitemapPlDotxmlRoute: SitemapPlDotxmlRoute,
+  SitemapRuDotxmlRoute: SitemapRuDotxmlRoute,
+  SitemapSvDotxmlRoute: SitemapSvDotxmlRoute,
+  SitemapTgDotxmlRoute: SitemapTgDotxmlRoute,
+  SitemapTkDotxmlRoute: SitemapTkDotxmlRoute,
+  SitemapTrDotxmlRoute: SitemapTrDotxmlRoute,
+  SitemapUkDotxmlRoute: SitemapUkDotxmlRoute,
+  SitemapUzDotxmlRoute: SitemapUzDotxmlRoute,
+  SitemapZhDotxmlRoute: SitemapZhDotxmlRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ServicesCategoryRoute: ServicesCategoryRoute,
 }
 export const routeTree = rootRouteImport

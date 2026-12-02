@@ -5,11 +5,12 @@ import {ContentImage} from "@/components/ContentImage";
 import {ContactBanner, WhatsAppLink} from "@/components/ContactActions";
 import {ServiceDirectory} from "@/components/ServiceDirectory";
 import {brand, contact, repairScopeAnchors} from "@/config/content";
-import {featuredReviews, reviewAnchor} from "@/config/reviews";
-import {homeSeo} from "@/lib/seo";
+import {getFeaturedReviews, reviewAnchor} from "@/config/reviews";
+import {getHomeSeo} from "@/lib/seo";
+import {m} from "@/paraglide/messages.js";
 
 export const Route = createFileRoute("/")({
-  head: () => homeSeo,
+  head: () => getHomeSeo(),
   component: Home,
 });
 
@@ -19,11 +20,8 @@ function Home() {
       <Hero />
       <section className="site-width section-block catalog-layout" aria-labelledby="home-services">
         <div className="catalog-heading">
-          <h2 id="home-services">Ремонт в Анталии</h2>
-          <p className="home-services-intro">
-            Выполняем отделку, ремонтируем электрику и сантехнику, делаем кухни и двери по размерам. Если задач несколько, их можно обсудить
-            в одном обращении.
-          </p>
+          <h2 id="home-services">{m.home_services_heading()}</h2>
+          <p className="home-services-intro">{m.home_services_intro()}</p>
         </div>
         <ServiceDirectory />
       </section>
@@ -40,22 +38,16 @@ function ServiceArea() {
   return (
     <section className="site-width section-block catalog-layout" id="service-area" aria-labelledby="service-area-title">
       <div className="catalog-heading">
-        <h2 id="service-area-title">Районы Анталии и выезд на объект</h2>
+        <h2 id="service-area-title">{m.home_service_area_title()}</h2>
       </div>
       <div className="guidance-grid">
         <div>
-          <p>
-            Если ремонт нужен в Коньялты (Konyaaltı), в том числе в Хурме (Hurma), или в Ларе (Lara), укажите район и тип объекта. Например,
-            это может быть косметический ремонт квартиры, отделка кухни или замена сантехники.
-          </p>
+          <p>{m.home_service_area_p1()}</p>
         </div>
         <div>
-          <p>
-            Для объекта в Кепезе (Kepez) или Дошмеалты (Döşemealtı) также можно обсудить работы снаружи: покраску фасада, ремонт кровли или
-            укладку плитки во дворе. Напишите район и задачу, чтобы уточнить возможность выезда.
-          </p>
+          <p>{m.home_service_area_p2()}</p>
           <Link className="text-link" to="/contact">
-            Уточнить выезд и обсудить смету <ArrowRight size={18} aria-hidden="true" />
+            {m.home_service_area_cta()} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -69,16 +61,16 @@ function Hero() {
       <div className="hero">
         <div className="hero-copy">
           <p className="hero-location">
-            <MapPin size={18} aria-hidden="true" /> {brand.city}, {brand.country}
+            <MapPin size={18} aria-hidden="true" /> {m.home_hero_location({city: brand.city, country: brand.country})}
           </p>
           <h1>
-            Ремонт <span>без хлопот</span>
+            {m.home_hero_title_prefix()} <span>{m.home_hero_title_accent()}</span>
           </h1>
-          <p className="hero-message">Ремонтируем квартиры, виллы, офисы, кафе и рестораны. Помогаем с отдельными задачами по дому.</p>
+          <p className="hero-message">{m.home_hero_message()}</p>
           <div className="hero-actions">
             <WhatsAppLink />
             <Link className="text-link" to="/services">
-              Все услуги <ArrowRight size={18} aria-hidden="true" />
+              {m.home_hero_services()} <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -88,13 +80,13 @@ function Hero() {
             avifSrcSet="/services-media/renovation-hero-small.avif 640w, /services-media/renovation-hero.avif 1080w"
             srcSet="/services-media/renovation-hero-small.webp 640w, /services-media/renovation-hero.webp 1080w"
             sizes="(max-width: 820px) 90vw, (max-width: 1380px) 42vw, 560px"
-            alt="Светлая гостиная после ремонта с выходом на балкон, ровными стенами и светлым полом"
+            alt={m.home_hero_image_alt()}
             width="1080"
             height="810"
             fetchPriority="high"
           />
           <a className="text-link" href={contact.instagram}>
-            Фото и видео работ в Instagram <ArrowUpRight size={17} aria-hidden="true" />
+            {m.home_hero_instagram()} <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -105,21 +97,21 @@ function Hero() {
 
 function RepairNavigation() {
   return (
-    <nav className="repair-nav" aria-label="Виды ремонта">
+    <nav className="repair-nav" aria-label={m.home_repair_nav_label()}>
       <ul className="repair-types">
         <li>
           <Link to="/services" hash={repairScopeAnchors.cosmetic}>
-            Косметический ремонт <ArrowRight size={18} aria-hidden="true" />
+            {m.home_repair_cosmetic()} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </li>
         <li>
           <Link to="/services" hash={repairScopeAnchors.capital}>
-            Капитальный ремонт <ArrowRight size={18} aria-hidden="true" />
+            {m.home_repair_capital()} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </li>
         <li>
           <Link to="/services/$category" params={{category: "handyman"}}>
-            Помощь по дому <ArrowRight size={18} aria-hidden="true" />
+            {m.home_repair_handyman()} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </li>
       </ul>
@@ -132,23 +124,23 @@ function EstimateGuide() {
     <section className="tinted-section" aria-labelledby="home-estimate">
       <div className="site-width section-block">
         <div className="catalog-heading home-estimate-heading">
-          <h2 id="home-estimate">Что нужно для сметы</h2>
+          <h2 id="home-estimate">{m.home_estimate_title()}</h2>
           <Link to="/contact" className="text-link">
-            Обсудить смету <ArrowRight size={18} aria-hidden="true" />
+            {m.home_estimate_cta()} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
         <ol className="home-estimate-steps">
           <li>
-            <h3>Опишите задачу</h3>
-            <p>Расскажите, что хотите обновить, починить или установить. Если работ несколько, перечислите их в одном сообщении.</p>
+            <h3>{m.home_estimate_step1_title()}</h3>
+            <p>{m.home_estimate_step1_text()}</p>
           </li>
           <li>
-            <h3>Укажите район и покажите объект</h3>
-            <p>Назовите район Анталии и тип объекта. Фото, план и примерные размеры пригодятся, если они есть.</p>
+            <h3>{m.home_estimate_step2_title()}</h3>
+            <p>{m.home_estimate_step2_text()}</p>
           </li>
           <li>
-            <h3>Уточните сроки и материалы</h3>
-            <p>Сообщите, когда хотите начать и какие материалы уже куплены. Это поможет обсудить выезд и объём работ.</p>
+            <h3>{m.home_estimate_step3_title()}</h3>
+            <p>{m.home_estimate_step3_text()}</p>
           </li>
         </ol>
       </div>
@@ -161,14 +153,14 @@ function ReviewHighlights() {
     <section className="site-width section-block" aria-labelledby="home-reviews">
       <div className="home-reviews-heading">
         <h2 className="content-heading" id="home-reviews">
-          Отзывы клиентов
+          {m.home_reviews_title()}
         </h2>
         <Link className="text-link" to="/reviews">
-          Все отзывы <ArrowRight size={18} aria-hidden="true" />
+          {m.home_reviews_all()} <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>
       <ul className="home-review-grid">
-        {featuredReviews.map(({id, subject, text}) => (
+        {getFeaturedReviews().map(({id, subject, text}) => (
           <li key={id}>
             <article className="review-entry">
               <div className="review-copy">
@@ -181,9 +173,9 @@ function ReviewHighlights() {
                 className="text-link home-review-link"
                 to="/reviews"
                 hash={reviewAnchor(id)}
-                aria-label={subject ? "Открыть отзыв «" + subject + "»" : "Открыть отзыв"}
+                aria-label={subject ? m.home_review_open_with_subject({subject}) : m.home_review_open()}
               >
-                Открыть отзыв <ArrowRight size={17} aria-hidden="true" />
+                {m.home_review_open()} <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </article>
           </li>
@@ -198,9 +190,9 @@ function CompanyPreview() {
     <section className="tinted-section" aria-labelledby="home-company">
       <div className="site-width section-block catalog-layout">
         <div className="catalog-heading">
-          <h2 id="home-company">Условия работы</h2>
+          <h2 id="home-company">{m.home_company_title()}</h2>
           <Link className="text-link" to="/about">
-            Подробнее о компании <ArrowRight size={18} aria-hidden="true" />
+            {m.home_company_more()} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
         <Advantages />

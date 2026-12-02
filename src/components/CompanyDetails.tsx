@@ -1,12 +1,12 @@
-import {companyTerms} from "@/config/content";
-
-const properties = ["Квартиры и виллы", "Офисы", "Кафе и рестораны"];
+import {getCompanyTerms} from "@/config/content";
+import {m} from "@/paraglide/messages.js";
 
 export function PropertyStrip() {
+  const properties = [m.property_item_homes(), m.property_item_offices(), m.property_item_hospitality()];
   return (
-    <section className="property-band" aria-label="Объекты ремонта">
+    <section className="property-band" aria-label={m.property_band_label()}>
       <div className="site-width property-grid">
-        <p>Что ремонтируем</p>
+        <p>{m.property_band_title()}</p>
         <ul>
           {properties.map((property) => (
             <li key={property}>{property}</li>
@@ -20,7 +20,7 @@ export function PropertyStrip() {
 export function Advantages() {
   return (
     <ul className="check-list">
-      {companyTerms.map(({title}) => (
+      {getCompanyTerms().map(({title}) => (
         <li key={title}>{title}</li>
       ))}
     </ul>

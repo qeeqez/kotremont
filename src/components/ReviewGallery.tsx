@@ -2,6 +2,7 @@ import {Expand, X} from "lucide-react";
 import {useRef, useState, type RefObject} from "react";
 import {ContentImage} from "@/components/ContentImage";
 import {reviewAnchor, type Review, type ReviewImage} from "@/config/reviews";
+import {m} from "@/paraglide/messages.js";
 
 type OpenReview = (image: ReviewImage, trigger: HTMLButtonElement) => void;
 
@@ -16,7 +17,7 @@ export function ReviewGallery({entries}: {entries: readonly Review[]}) {
   }
 
   return (
-    <section className="site-width review-section" aria-label="Отзывы о ремонтных работах">
+    <section className="site-width review-section" aria-label={m.review_section_label()}>
       <ul className="review-grid">
         {entries.map((review, index) => (
           <li key={review.id} id={reviewAnchor(review.id)}>
@@ -31,7 +32,7 @@ export function ReviewGallery({entries}: {entries: readonly Review[]}) {
 
 function ReviewEntry({review, position, open}: {review: Review; position: number; open: OpenReview}) {
   const {subject, text, author, image} = review;
-  const imageLabel = subject ? "Открыть скриншот отзыва «" + subject + "»" : "Открыть скриншот отзыва " + position;
+  const imageLabel = subject ? m.review_open_with_subject({subject}) : m.review_open_numbered({position});
   return (
     <article className="review-entry">
       {(subject || text || author) && (
@@ -55,7 +56,7 @@ function ReviewEntry({review, position, open}: {review: Review; position: number
         >
           <ContentImage src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
           <span>
-            Открыть скриншот <Expand size={16} aria-hidden="true" />
+            {m.review_open_screenshot()} <Expand size={16} aria-hidden="true" />
           </span>
         </button>
       )}
@@ -67,9 +68,9 @@ function ReviewPreview({dialog, image}: {dialog: RefObject<HTMLDialogElement | n
   return (
     <dialog ref={dialog} className="review-dialog" aria-labelledby="review-dialog-title" closedby="any">
       <div className="review-dialog-header">
-        <h2 id="review-dialog-title">Отзыв клиента</h2>
+        <h2 id="review-dialog-title">{m.review_dialog_title()}</h2>
         <form method="dialog">
-          <button type="submit" className="review-close" aria-label="Закрыть отзыв">
+          <button type="submit" className="review-close" aria-label={m.review_dialog_close()}>
             <X size={22} aria-hidden="true" />
           </button>
         </form>

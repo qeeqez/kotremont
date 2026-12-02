@@ -7,7 +7,10 @@
     "dev": "vp dev",
     "build": "vp build",
     "preview": "vp preview",
-    "prepare": "[ -n \"$CI\" ] || lefthook install --reset-hooks-path"
+    "prepare": "[ -n \"$CI\" ] || lefthook install --reset-hooks-path",
+    "check:i18n": "inlang check --project ./project.inlang",
+    "check:i18n:coverage": "node scripts/check-paraglide-coverage.mjs",
+    "generate:fallback-404": "node scripts/generate-fallback-404.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.0",
@@ -21,6 +24,8 @@
   },
   "devDependencies": {
     "@fission-ai/openspec": "^2.2.0",
+    "@inlang/cli": "^3.4.0",
+    "@inlang/paraglide-js": "^3.2.2",
     "@shadcn/lint": "^0.2.5",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/devtools-vite": "0.8.7",

@@ -1,12 +1,12 @@
 import {ArrowRight} from "lucide-react";
 import {Link} from "@tanstack/react-router";
 import {ContentImage} from "@/components/ContentImage";
-import {services} from "@/config/services";
+import {getServices} from "@/config/services";
 
 export function ServiceDirectory() {
   return (
     <ul className="service-directory">
-      {services.map(({slug, shortTitle, description, illustration}) => (
+      {getServices().map(({slug, shortTitle, description, illustration}) => (
         <li className="service-row" key={slug}>
           <ContentImage src={illustration.thumbnail} alt="" width="360" height="270" loading="lazy" decoding="async" />
           <div>

@@ -3,7 +3,8 @@ import type {ReactNode} from "react";
 import {Outlet, createRootRoute, HeadContent, Scripts} from "@tanstack/react-router";
 import {TanStackDevtools} from "@tanstack/react-devtools";
 import {TanStackRouterDevtoolsPanel} from "@tanstack/react-router-devtools";
-import {businessStructuredData} from "@/lib/seo";
+import {getBusinessStructuredData} from "@/lib/seo";
+import {getLocale, getTextDirection, localizeHref} from "../paraglide/runtime.js";
 import appCss from "../index.css?url";
 
 import {Layout} from "../components/Layout";
@@ -36,11 +37,11 @@ export const Route = createRootRoute({
       },
       {
         rel: "manifest",
-        href: "/manifest.json",
+        href: localizeHref("/manifest.json"),
       },
       {rel: "icon", href: "/favicon.ico"},
     ],
-    scripts: [{type: "application/ld+json", children: JSON.stringify(businessStructuredData)}],
+    scripts: [{type: "application/ld+json", children: JSON.stringify(getBusinessStructuredData())}],
   }),
   component: RootComponent,
   notFoundComponent: NotFound,
@@ -68,7 +69,7 @@ function RootComponent() {
 
 function RootDocument({children}: Readonly<{children: ReactNode}>) {
   return (
-    <html lang="ru">
+    <html lang={getLocale()} dir={getTextDirection()}>
       <head>
         <HeadContent />
       </head>

@@ -1,3 +1,8 @@
+import {m} from "../paraglide/messages.js";
+import {featuredReviewIds, reviewAnchor, reviewIds} from "./identifiers";
+
+export {reviewAnchor};
+
 export type ReviewImage = {
   src: string;
   alt: string;
@@ -11,51 +16,31 @@ export type Review = {
   author?: string;
 } & ({text: string; image?: ReviewImage} | {text?: never; image: ReviewImage});
 
-export const reviews: readonly Review[] = [
-  {
-    id: "01",
-    subject: "Устранение плесени",
-    text: "В этот же вечер плесень была удалена без следов и порчи поверхности (перекрашивать ничего не пришлось, что огромный плюс)",
-  },
-  {
-    id: "02",
-    subject: "Чистка бойлера",
-    text: "Первый раз почистили бойлер за полтора года проживания",
-  },
-  {
-    id: "03",
-    subject: "Плесень и запахи",
-    text: "Крайне рекомендую! Ушла и плесень и запахи! Отлично",
-  },
-  {
-    id: "04",
-    subject: "Помощь по квартире",
-    text: "По всем вопросам по квартире обращаемся к нему\nМастер на все руки\nРекомендуем!",
-  },
-  {
-    id: "05",
-    subject: "Ремонт мебели",
-    text: "Сходил со мной купить недостающие элементы, починил кровать и шкаф и многое другое!",
-  },
-  {
-    id: "06",
-    subject: "О работе мастера",
-    text: "Большое спасибо за помощь 🙏\nВыходной день, быстрый ответ, отличная работа!\nСпасибо!",
-  },
-].map(({id, subject, text}) => ({
-  id,
-  subject,
-  text,
-  image: {
+const reviewCopy: Record<string, {subject: () => string; text: () => string}> = {
+  "01": {subject: () => m.review_01_subject(), text: () => m.review_01_text()},
+  "02": {subject: () => m.review_02_subject(), text: () => m.review_02_text()},
+  "03": {subject: () => m.review_03_subject(), text: () => m.review_03_text()},
+  "04": {subject: () => m.review_04_subject(), text: () => m.review_04_text()},
+  "05": {subject: () => m.review_05_subject(), text: () => m.review_05_text()},
+  "06": {subject: () => m.review_06_subject(), text: () => m.review_06_text()},
+};
+
+function reviewImage(id: string): ReviewImage {
+  return {
     src: "/reviews/" + id + ".avif",
-    alt: "Скриншот переписки с отзывом о ремонтных работах",
+    alt: m.review_image_alt(),
     width: 1200,
     height: 1600,
-  },
-}));
+  };
+}
 
-export const featuredReviews = reviews.filter(({id, text}) => (id === "03" || id === "05") && text);
+export function getReviews(): readonly Review[] {
+  return reviewIds.map((id) => {
+    const copy = reviewCopy[id];
+    return {id, subject: copy.subject(), text: copy.text(), image: reviewImage(id)};
+  });
+}
 
-export function reviewAnchor(id: Review["id"]) {
-  return "review-" + id;
+export function getFeaturedReviews(): readonly Review[] {
+  return getReviews().filter(({id, text}) => (featuredReviewIds as readonly string[]).includes(id) && text);
 }
