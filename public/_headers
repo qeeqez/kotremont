@@ -1,0 +1,48 @@
+# Long-lived immutable media. These filenames are content-stable per
+# locale or build (hashed bundler output), so browsers may cache them for a
+# year without revalidation.
+/og-image-*
+  Cache-Control: public, max-age=31536000, immutable
+/icon-*
+  Cache-Control: public, max-age=31536000, immutable
+/apple-touch-icon.png
+  Cache-Control: public, max-age=31536000, immutable
+/favicon.ico
+  Cache-Control: public, max-age=31536000, immutable
+/reviews/*
+  Cache-Control: public, max-age=31536000, immutable
+/services-media/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Crawl-critical text: short cache with an explicit correct content type,
+# for both the root files and their per-locale variants.
+/sitemap.xml
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: application/xml; charset=utf-8
+/sitemap-*
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: application/xml; charset=utf-8
+/manifest.json
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: application/manifest+json; charset=utf-8
+/*/manifest.json
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: application/manifest+json; charset=utf-8
+/llms.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: text/plain; charset=utf-8
+/*/llms.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: text/plain; charset=utf-8
+
+# Safe global security headers for every static response, including
+# prerendered HTML. No Content-Security-Policy: the app ships inline
+# scripts that a static CSP would break. Each URL matches exactly one
+# Cache-Control rule above, so directives never join into conflicts.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=63072000
