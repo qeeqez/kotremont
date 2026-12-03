@@ -33,29 +33,9 @@
 /llms.txt
   Cache-Control: public, max-age=3600, must-revalidate
   Content-Type: text/plain; charset=utf-8
-  X-Robots-Tag: noindex
 /*/llms.txt
   Cache-Control: public, max-age=3600, must-revalidate
   Content-Type: text/plain; charset=utf-8
-  X-Robots-Tag: noindex
-
-# Crawlable duplicates: the generated markdown twins (*.md, at every depth
-# they are emitted) and the llms indexes are fetchable duplicates of the
-# canonical HTML pages, so they are served noindex. Only exact paths and
-# full-segment splats are used here (partial-segment placeholders such as
-# `/sitemap-:locale` broke a deploy before and must not be reintroduced).
-# These rules set no Cache-Control, so the exactly-one-Cache-Control-rule
-# invariant below is untouched.
-/*.md
-  X-Robots-Tag: noindex
-/*/*.md
-  X-Robots-Tag: noindex
-/*/*/*.md
-  X-Robots-Tag: noindex
-/llms-full.txt
-  X-Robots-Tag: noindex
-/*/llms-full.txt
-  X-Robots-Tag: noindex
 
 # Safe global security headers for every static response, including
 # prerendered HTML. No Content-Security-Policy: the app ships inline
