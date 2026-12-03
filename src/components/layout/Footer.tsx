@@ -48,7 +48,7 @@ function LanguageNoscriptFallback() {
       <ul className="footer-languages-noscript">
         {sortedLocales.map((locale) => (
           <li key={locale}>
-            <a href={localizeHref("/", {locale})} hrefLang={locale} lang={locale}>
+            <a href={localizeHref("/", {locale})} lang={locale} {...{hreflang: locale}}>
               {languageName(locale)}
             </a>
           </li>
@@ -127,7 +127,7 @@ function LanguageList({query, current, href}: {query: string; current: (typeof l
           </li>
         ) : (
           <li key={locale}>
-            <a className="language-option" href={localizeHref(href, {locale})} hrefLang={locale} lang={locale}>
+            <a className="language-option" href={localizeHref(href, {locale})} lang={locale} {...{hreflang: locale}}>
               <span className="language-native" dir={getTextDirection()}>
                 {languageName(locale)}
               </span>
