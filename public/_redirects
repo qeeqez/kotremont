@@ -1,10 +1,10 @@
-# NOTE: this deployment is asset-only (wrangler.jsonc defines no Worker
-# entry), so Worker code never runs in production. Edge behavior must be
-# declared here:
+# Static deployment (cloudflare.config.ts has no entrypoint): no Worker code
+# runs in production, so edge behavior is declared here. src/server.ts only
+# renders pages at build time (prerender worker, see vite.config.ts).
 # - Domain-level rules (www→apex, http→https) are NOT supported in this
-#   file. www.kotremont.com is bound in wrangler.jsonc; canonicalization to
-#   https://kotremont.com is enforced by a Cloudflare dashboard Redirect
-#   Rule, with src/server.ts as fallback if a Worker entry is ever wired.
+#   file. Only the apex host is bound (cloudflare.config.ts domains), so
+#   www.kotremont.com is canonicalized to https://kotremont.com by a
+#   Cloudflare dashboard Redirect Rule.
 # - /blog is retired. The rules below are the edge source of truth and
 #   preserve the request locale (e.g. /tr/blog → /tr/ with a 308).
 #   src/routes/blog.tsx mirrors the same redirect for in-app (SPA)
