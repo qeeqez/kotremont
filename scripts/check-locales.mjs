@@ -1,0 +1,98 @@
+// Guards that every locale code stays consistent across the repo.
+// Run: bun run check:locales (or: node scripts/check-locales.mjs)
+// Fails when settings.json, message files, SEO maps, language names,
+// footer switcher, og images, sitemap routes, or blog redirects disagree
+// on the locale set. See openspec/changes/seo-locale-codes.
+import {readdirSync, readFileSync, existsSync} from "node:fs";
+import {join} from "node:path";
+
+const root = new URL("..", import.meta.url).pathname;
+const read = (path) => readFileSync(join(root, path), "utf8");
+const failures = [];
+const check = (name, ok, detail = "") => {
+  if (!ok) failures.push(`${name}${detail ? `: ${detail}` : ""}`);
+  else console.log(`ok: ${name}`);
+};
+
+const settings = JSON.parse(read("project.inlang/settings.json"));
+const locales = settings.locales;
+check("settings has 24 locales with ru base", locales.length === 24 && settings.baseLocale === "ru");
+
+const messageFiles = readdirSync(join(root, "messages")).filter((file) => file.endsWith(".json"));
+check(
+  "message files match locales",
+  messageFiles.length === locales.length && locales.every((code) => existsSync(join(root, "messages", `${code}.json`))),
+);
+const baseKeys = Object.keys(JSON.parse(read("messages/ru.json")));
+for (const code of locales) {
+  const keys = Object.keys(JSON.parse(read(`messages/${code}.json`)));
+  const missing = baseKeys.filter((key) => !keys.includes(key));
+  if (missing.length > 0) check(`messages/${code}.json complete`, false, `missing ${missing.join(", ")}`);
+}
+console.log("ok: message catalogs complete");
+
+const blockKeys = (source, name) => {
+  const match = source.match(new RegExp(`const ${name}[^=]*=\\s*\\{([\\s\\S]*?)\\n\\};`));
+  if (!match) {
+    check(`${name} found`, false);
+    return [];
+  }
+  return [...match[1].matchAll(/^\s*(\w+):/gm)].map(([, key]) => key);
+};
+
+const seo = read("src/lib/seo.ts");
+const structured = read("src/lib/seo-structured.ts");
+const identifiers = read("src/config/identifiers.ts");
+const footer = read("src/components/layout/Footer.tsx");
+
+const ogKeys = blockKeys(seo, "ogLocaleByLocale");
+check("ogLocaleByLocale covers all locales", ogKeys.length === locales.length && locales.every((code) => ogKeys.includes(code)));
+for (const [, code, value] of seo.matchAll(/^\s*(\w+): "([A-Za-z_]+)",?$/gm)) {
+  if (ogKeys.includes(code) && !/^[a-z]{2,3}_[A-Z]{2}$/.test(value)) check("og:locale format", false, `${code}=${value}`);
+}
+console.log("ok: og:locale values are language_TERRITORY");
+
+const inLangKeys = blockKeys(structured, "inLanguageByLocale");
+check("inLanguageByLocale covers all locales", inLangKeys.length === locales.length && locales.every((code) => inLangKeys.includes(code)));
+
+const namesKeys = blockKeys(identifiers, "languageEnglishNames");
+check("languageEnglishNames covers all locales", namesKeys.length === locales.length && locales.every((code) => namesKeys.includes(code)));
+
+const footerMissing = locales.filter((code) => !new RegExp(`^\\s*${code}: \\(\\) =>`, "m").test(footer));
+check("Footer languageName covers all locales", footerMissing.length === 0, footerMissing.join(", "));
+const catalog = JSON.parse(read("messages/ru.json"));
+const catalogMissing = locales.filter((code) => !catalog[`language_name_${code}`]);
+check("language_name_* keys exist", catalogMissing.length === 0, catalogMissing.join(", "));
+
+const ogImages = readdirSync(join(root, "public"))
+  .filter((file) => file.startsWith("og-image-") && file.endsWith(".png"))
+  .map((file) => file.slice("og-image-".length, -".png".length));
+check("og-image files cover all locales", ogImages.length === locales.length && locales.every((code) => ogImages.includes(code)));
+
+const settingsBase = settings.baseLocale;
+const sitemapOk =
+  locales.every((code) => existsSync(join(root, "src", "routes", `sitemap-${code}[.]xml.ts`))) &&
+  locales.every((code) => {
+    const body = read(`src/routes/sitemap-${code}[.]xml.ts`);
+    // The base locale route intentionally renders via the baseLocale
+    // constant so it follows a future base change; the rest use literals.
+    return code === settingsBase
+      ? body.includes('renderLocaleSitemap(baseLocale)') || body.includes(`renderLocaleSitemap("${code}")`)
+      : body.includes(`renderLocaleSitemap("${code}")`);
+  });
+check("sitemap routes cover all locales with matching arg", sitemapOk);
+
+const redirects = read("public/_redirects");
+const redirectLocales = [...new Set([...redirects.matchAll(/^\/([a-z]{2})\/blog /gm)].map(([, code]) => code))];
+check(
+  "blog redirects cover all locales",
+  redirectLocales.length === locales.length && locales.every((code) => redirectLocales.includes(code)),
+);
+check("root blog redirects present", /^\/blog /m.test(redirects) && /^\/blog\/ /m.test(redirects));
+
+if (failures.length > 0) {
+  console.error(`\n${failures.length} locale check(s) failed:`);
+  for (const failure of failures) console.error(`- ${failure}`);
+  process.exit(1);
+}
+console.log("\nlocale checks: all green");

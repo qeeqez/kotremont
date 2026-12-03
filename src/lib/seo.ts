@@ -26,7 +26,7 @@ const ogLocaleByLocale: Record<string, string> = {
   ka: "ka_GE",
   tk: "tk_TR",
   lt: "lt_LT",
-  no: "no_NO",
+  no: "nb_NO",
   sv: "sv_SE",
   da: "da_DK",
   fi: "fi_FI",
