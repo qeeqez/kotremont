@@ -1,10 +1,12 @@
 import {ArrowDown, ArrowRight, ChevronDown} from "lucide-react";
 import {Link, createFileRoute, notFound} from "@tanstack/react-router";
+import {NotFound} from "@/components/NotFound";
 import {PageIntro} from "@/components/PageIntro";
 import {WhatsAppLink} from "@/components/ContactActions";
 import {ContentImage} from "@/components/ContentImage";
 import {getServiceBySlug, type Service} from "@/config/services";
-import {createSeoMetadata} from "@/lib/seo";
+import {createSeoMetadata, getBreadcrumbItems, getBreadcrumbStructuredData, getNotFoundSeo, serializeJsonLd} from "@/lib/seo";
+import {getServiceStructuredData} from "@/lib/seo-structured";
 import {m} from "@/paraglide/messages.js";
 
 export const Route = createFileRoute("/services_/$category")({
@@ -14,14 +16,26 @@ export const Route = createFileRoute("/services_/$category")({
     return service;
   },
   head: ({loaderData}) => {
-    if (!loaderData) return {};
-    return createSeoMetadata({
-      title: loaderData.searchTitle,
-      description: loaderData.description,
-      path: "/services/" + loaderData.slug,
-    });
+    if (!loaderData) return getNotFoundSeo();
+    return {
+      ...createSeoMetadata({
+        title: loaderData.searchTitle,
+        description: loaderData.description,
+        path: "/services/" + loaderData.slug,
+      }),
+      scripts: [
+        {type: "application/ld+json", children: serializeJsonLd(getServiceStructuredData(loaderData))},
+        {
+          type: "application/ld+json",
+          children: serializeJsonLd(
+            getBreadcrumbStructuredData(getBreadcrumbItems({name: loaderData.title, path: "/services/" + loaderData.slug}, "services"))
+          ),
+        },
+      ],
+    };
   },
   component: ServiceDetails,
+  notFoundComponent: NotFound,
 });
 
 function ServiceDetails() {
@@ -33,7 +47,7 @@ function ServiceDetails() {
         title={service.title}
         description={service.intro}
         parent="services"
-        visual={<ServiceIllustration image={service.illustration} />}
+        visual={<ServiceIllustration image={service.illustration} fullWidth={1080} fullHeight={810} smallWidth={360} />}
       >
         <div className="service-intro-actions">
           <WhatsAppLink message={message} />
@@ -77,14 +91,35 @@ function RelatedServices({related}: {related: Service["related"]}) {
   );
 }
 
-function ServiceIllustration({image, loading}: {image: {src: string; alt: string}; loading?: "lazy"}) {
+const serviceSizes = "(max-width: 820px) 90vw, (max-width: 1380px) 42vw, 560px";
+
+function ServiceIllustration({
+  image,
+  loading,
+  fullWidth = 960,
+  fullHeight = 720,
+  smallWidth = 480,
+}: {
+  image: {src: string; alt: string};
+  loading?: "lazy";
+  fullWidth?: number;
+  fullHeight?: number;
+  smallWidth?: number;
+}) {
+  const base = image.src.replace(/\.webp$/, "");
+  const small = `${base}-small`;
+  const webpSrcSet = `${small}.webp ${smallWidth}w, ${image.src} ${fullWidth}w`;
   return (
     <ContentImage
       className="service-illustration"
       src={image.src}
       alt={image.alt}
-      width="1080"
-      height="810"
+      avifSrcSet={`${small}.avif ${smallWidth}w, ${base}.avif ${fullWidth}w`}
+      webpSrcSet={webpSrcSet}
+      srcSet={webpSrcSet}
+      sizes={serviceSizes}
+      width={String(fullWidth)}
+      height={String(fullHeight)}
       decoding="async"
       loading={loading}
     />

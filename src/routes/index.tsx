@@ -84,6 +84,7 @@ function Hero() {
             width="1080"
             height="810"
             fetchPriority="high"
+            loading="eager"
           />
           <a className="text-link" href={contact.instagram}>
             {m.home_hero_instagram()} <ArrowUpRight size={17} aria-hidden="true" />

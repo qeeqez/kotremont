@@ -591,6 +591,18 @@ main:focus {
 .footer-language-button svg {
   color: var(--dark-accent);
 }
+.footer-languages-noscript {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+}
+.footer-languages-noscript a {
+  color: var(--dark-muted);
+}
 html:has(.language-dialog) {
   scrollbar-gutter: stable;
 }

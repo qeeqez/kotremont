@@ -42,6 +42,22 @@ const sortedLocales = [...locales].sort((first, second) =>
   (languageEnglishNames[first] ?? first).localeCompare(languageEnglishNames[second] ?? second)
 );
 
+function LanguageNoscriptFallback() {
+  return (
+    <noscript>
+      <ul className="footer-languages-noscript">
+        {sortedLocales.map((locale) => (
+          <li key={locale}>
+            <a href={localizeHref("/", {locale})} hrefLang={locale} lang={locale}>
+              {languageName(locale)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </noscript>
+  );
+}
+
 function LanguageSwitcher() {
   const dialog = useRef<HTMLDialogElement>(null);
   const searchField = useRef<HTMLInputElement>(null);
@@ -62,6 +78,7 @@ function LanguageSwitcher() {
         <Languages size={17} aria-hidden="true" />
         <span>{languageName(current)}</span>
       </button>
+      <LanguageNoscriptFallback />
       <dialog ref={dialog} className="language-dialog" aria-labelledby="language-dialog-title" closedby="any" onClose={() => setQuery("")}>
         <div className="language-dialog-header">
           <h2 id="language-dialog-title">{m.language_dialog_title()}</h2>
