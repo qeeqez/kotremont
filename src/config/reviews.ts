@@ -25,10 +25,10 @@ const reviewCopy: Record<string, {subject: () => string; text: () => string}> = 
   "06": {subject: () => m.review_06_subject(), text: () => m.review_06_text()},
 };
 
-function reviewImage(id: string): ReviewImage {
+function reviewImage(id: string, subject?: string): ReviewImage {
   return {
     src: "/reviews/" + id + ".avif",
-    alt: m.review_image_alt(),
+    alt: subject || m.review_image_alt(),
     width: 1200,
     height: 1600,
   };
@@ -37,7 +37,8 @@ function reviewImage(id: string): ReviewImage {
 export function getReviews(): readonly Review[] {
   return reviewIds.map((id) => {
     const copy = reviewCopy[id];
-    return {id, subject: copy.subject(), text: copy.text(), image: reviewImage(id)};
+    const subject = copy.subject();
+    return {id, subject, text: copy.text(), image: reviewImage(id, subject)};
   });
 }
 

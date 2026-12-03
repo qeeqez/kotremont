@@ -112,6 +112,7 @@ export function createSeoMetadata({title, description, path}: SeoMetadataOptions
       {property: "og:description", content: description},
       {property: "og:url", content: localizedUrl},
       {property: "og:image", content: getSocialImageUrl()},
+      {property: "og:image:type", content: "image/png"},
       {property: "og:image:width", content: "1200"},
       {property: "og:image:height", content: "630"},
       {property: "og:image:alt", content: m.seo_og_image_alt()},
@@ -125,10 +126,10 @@ export function createSeoMetadata({title, description, path}: SeoMetadataOptions
       {rel: "canonical", href: localizedUrl},
       ...locales.map((alternate) => ({
         rel: "alternate",
-        hrefLang: alternate,
+        hreflang: alternate,
         href: localizedAbsoluteUrl(path, alternate),
       })),
-      {rel: "alternate", hrefLang: "x-default", href: localizedAbsoluteUrl(path, baseLocale)},
+      {rel: "alternate", hreflang: "x-default", href: localizedAbsoluteUrl(path, baseLocale)},
     ],
   };
 }
