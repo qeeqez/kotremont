@@ -1,5 +1,7 @@
 <!doctype html>
 <!-- Generated from messages/ru.json by scripts/generate-fallback-404.mjs — do not edit by hand. -->
+<!-- Russian-only by design: this static edge fallback is served as-is before the worker runs, -->
+<!-- so no locale negotiation is possible. It is noindex and excluded from the sitemap. -->
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
@@ -75,5 +77,17 @@
         <a href="/contact">Контакты</a>
       </nav>
     </main>
+    <script>
+      // Prefix the fallback nav links when the visitor's browser language
+      // matches a supported non-default locale (progressive enhancement only).
+      (function () {
+        var supported = ["tr","en","uk","kk","ky","hy","az","uz","tg","ar","fa","de","be","ka","tk","lt","no","sv","da","fi","nl","pl","zh"];
+        var lang = (navigator.language || "ru").slice(0, 2).toLowerCase();
+        if (supported.indexOf(lang) === -1) return;
+        document.querySelectorAll("nav a").forEach(function (link) {
+          link.setAttribute("href", "/" + lang + link.getAttribute("href"));
+        });
+      })();
+    </script>
   </body>
 </html>

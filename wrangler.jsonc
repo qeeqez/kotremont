@@ -12,5 +12,9 @@
       "pattern": "kotremont.com",
       "custom_domain": true,
     },
+    {
+      "pattern": "www.kotremont.com",
+      "custom_domain": true,
+    },
   ],
 }

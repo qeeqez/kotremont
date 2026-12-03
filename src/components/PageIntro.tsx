@@ -1,7 +1,6 @@
 import type {ReactNode} from "react";
 import {ChevronRight} from "lucide-react";
-import {Link, useLocation} from "@tanstack/react-router";
-import {localizedAbsoluteUrl} from "@/lib/seo";
+import {Link} from "@tanstack/react-router";
 import {m} from "@/paraglide/messages.js";
 
 type PageIntroProps = {
@@ -13,23 +12,9 @@ type PageIntroProps = {
 };
 
 export function PageIntro({title, description, parent, children, visual}: PageIntroProps) {
-  const pathname = useLocation({select: (location) => location.pathname});
-  const breadcrumbItems = [
-    {name: m.breadcrumbs_home(), item: localizedAbsoluteUrl("/")},
-    ...(parent === "services" ? [{name: m.breadcrumbs_services(), item: localizedAbsoluteUrl("/services")}] : []),
-    {name: title, item: localizedAbsoluteUrl(pathname)},
-  ];
-  const breadcrumbStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: breadcrumbItems.map(({name, item}, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name,
-      item,
-    })),
-  };
-
+  // Breadcrumb JSON-LD lives in each route's head() metadata (built with
+  // getBreadcrumbItems over canonical paths, so item URLs always equal the
+  // page canonicals); this component renders only the visible trail.
   return (
     <header className="page-intro">
       <div className="site-width">
@@ -44,7 +29,6 @@ export function PageIntro({title, description, parent, children, visual}: PageIn
           )}
           <span aria-current="page">{title}</span>
         </nav>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbStructuredData)}</script>
         <div className="page-intro-body">
           <div>
             <h1>{title}</h1>

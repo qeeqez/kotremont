@@ -1,11 +1,23 @@
 import {createFileRoute} from "@tanstack/react-router";
 import {ContactOptions, WhatsAppLink} from "@/components/ContactActions";
 import {PageIntro} from "@/components/PageIntro";
-import {createSeoMetadata} from "@/lib/seo";
+import {createSeoMetadata, getBreadcrumbItems, getBreadcrumbStructuredData, serializeJsonLd} from "@/lib/seo";
 import {m} from "@/paraglide/messages.js";
 
 export const Route = createFileRoute("/contact")({
-  head: () => createSeoMetadata({title: m.seo_contact_title(), description: m.seo_contact_description(), path: "/contact"}),
+  head: () => ({
+    ...createSeoMetadata({
+      title: m.seo_contact_title(),
+      description: m.seo_contact_description(),
+      path: "/contact",
+    }),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: serializeJsonLd(getBreadcrumbStructuredData(getBreadcrumbItems({name: m.contact_intro_title(), path: "/contact"}))),
+      },
+    ],
+  }),
   component: Contact,
 });
 

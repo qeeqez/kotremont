@@ -100,7 +100,13 @@ export default defineConfig({
     paraglideVitePlugin({
       project: "./project.inlang",
       outdir: "./src/paraglide",
-      strategy: ["url", "cookie", "preferredLanguage", "baseLocale"],
+      // URL is the sole source of truth for the locale: "/" always serves the
+      // base locale (ru) with canonical https://kotremont.com/, and
+      // "/{locale}/..." serves that locale. Cookie and Accept-Language
+      // (preferredLanguage) strategies are deliberately absent so crawler- or
+      // user-preference headers can never change served content, canonicals,
+      // or trigger locale redirects on canonical URLs.
+      strategy: ["url", "baseLocale"],
     }),
     devtools(),
     tanstackStart({

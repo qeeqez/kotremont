@@ -3,11 +3,19 @@ import {Link, createFileRoute} from "@tanstack/react-router";
 import {PropertyStrip} from "@/components/CompanyDetails";
 import {PageIntro} from "@/components/PageIntro";
 import {getCompanyTerms, contact} from "@/config/content";
-import {createSeoMetadata} from "@/lib/seo";
+import {createSeoMetadata, getBreadcrumbItems, getBreadcrumbStructuredData, serializeJsonLd} from "@/lib/seo";
 import {m} from "@/paraglide/messages.js";
 
 export const Route = createFileRoute("/about")({
-  head: () => createSeoMetadata({title: m.seo_about_title(), description: m.seo_about_description(), path: "/about"}),
+  head: () => ({
+    ...createSeoMetadata({title: m.seo_about_title(), description: m.seo_about_description(), path: "/about"}),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: serializeJsonLd(getBreadcrumbStructuredData(getBreadcrumbItems({name: m.about_intro_title(), path: "/about"}))),
+      },
+    ],
+  }),
   component: About,
 });
 

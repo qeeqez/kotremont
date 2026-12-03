@@ -1,6 +1,6 @@
-import {brand, contact} from "@/config/content";
+import {brand} from "@/config/content";
 import {m} from "@/paraglide/messages.js";
-import {baseLocale, getLocale, locales, localizeHref} from "@/paraglide/runtime.js";
+import {baseLocale, deLocalizeHref, getLocale, locales, localizeHref} from "@/paraglide/runtime.js";
 
 export const siteUrl = "https://kotremont.com";
 
@@ -34,38 +34,57 @@ const ogLocaleByLocale: Record<string, string> = {
   pl: "pl_PL",
   zh: "zh_CN",
 };
-const inLanguageByLocale: Record<string, string> = {
-  ru: "ru-RU",
-  tr: "tr-TR",
-  en: "en-US",
-  uk: "uk-UA",
-  kk: "kk-KZ",
-  ky: "ky-KG",
-  hy: "hy-AM",
-  az: "az-AZ",
-  uz: "uz-UZ",
-  tg: "tg-TJ",
-  ar: "ar-AR",
-  fa: "fa-IR",
-  de: "de-DE",
-  be: "be-BY",
-  ka: "ka-GE",
-  tk: "tk-TR",
-  lt: "lt-LT",
-  no: "no-NO",
-  sv: "sv-SE",
-  da: "da-DK",
-  fi: "fi-FI",
-  nl: "nl-NL",
-  pl: "pl-PL",
-  zh: "zh-CN",
-};
 
 export function localizedAbsoluteUrl(path: string, locale: (typeof locales)[number] = getLocale()) {
   const href = locale === baseLocale ? path : localizeHref(path, {locale});
   const url = new URL(href, siteUrl);
   url.pathname = url.pathname.replace(/\/+$/, "") || "/";
   return url.toString();
+}
+
+export type BreadcrumbTrailItem = {
+  name: string;
+  item: string;
+};
+
+type BreadcrumbPage = {
+  name: string;
+  path: string;
+};
+
+// Single source of truth for breadcrumb trails, shared by PageIntro's visible
+// trail and route head() metadata. Paths may be canonical (unprefixed) route
+// paths or already-localized router pathnames: the locale prefix is always
+// stripped with deLocalizeHref before re-localizing, so item URLs can never
+// double-prefix (e.g. "/tr/tr/services") and always equal the
+// createSeoMetadata canonicals for the same path and locale.
+export function getBreadcrumbItems(current: BreadcrumbPage, parent?: "services") {
+  const path = deLocalizeHref(current.path);
+  return [
+    {name: m.breadcrumbs_home(), item: localizedAbsoluteUrl("/")},
+    ...(parent === "services" ? [{name: m.breadcrumbs_services(), item: localizedAbsoluteUrl("/services")}] : []),
+    {name: current.name, item: localizedAbsoluteUrl(path)},
+  ];
+}
+
+export function getBreadcrumbStructuredData(items: readonly BreadcrumbTrailItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(({name, item}, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item,
+    })),
+  };
+}
+
+// Serialize JSON-LD for <script> injection: escape "<" so a "</script>"
+// sequence in content can never terminate the script element. "\u003c" is
+// valid JSON string escaping and parses back to "<".
+export function serializeJsonLd<T>(data: T) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 type SeoMetadataOptions = {
@@ -100,6 +119,7 @@ export function createSeoMetadata({title, description, path}: SeoMetadataOptions
       {name: "twitter:title", content: title},
       {name: "twitter:description", content: description},
       {name: "twitter:image", content: getSocialImageUrl()},
+      {name: "twitter:image:alt", content: m.seo_og_image_alt()},
     ],
     links: [
       {rel: "canonical", href: localizedUrl},
@@ -117,47 +137,12 @@ export function getHomeSeo() {
   return createSeoMetadata({title: m.seo_home_title(), description: m.seo_home_description(), path: "/"});
 }
 
-const businessPhone = contact.telephone.slice(4);
-const businessId = `${siteUrl}/#business`;
-
-export function getBusinessStructuredData() {
-  const locale = getLocale();
+export function getNotFoundSeo() {
   return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "HomeAndConstructionBusiness",
-        "@id": businessId,
-        name: brand.name,
-        alternateName: "KotRemont",
-        url: siteUrl,
-        description: m.seo_home_description(),
-        image: getSocialImageUrl(),
-        logo: `${siteUrl}/logo.svg`,
-        telephone: businessPhone,
-        areaServed: {
-          "@type": "City",
-          name: brand.city,
-          alternateName: "Antalya",
-          containedInPlace: {"@type": "Country", name: brand.country, alternateName: ["Türkiye", "Turkey"]},
-        },
-        contactPoint: {
-          "@type": "ContactPoint",
-          contactType: "customer service",
-          telephone: businessPhone,
-          url: contact.whatsapp,
-          availableLanguage: "Russian",
-        },
-        sameAs: [contact.instagram, contact.telegram],
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${siteUrl}/#website`,
-        url: siteUrl,
-        name: brand.name,
-        inLanguage: inLanguageByLocale[locale] ?? locale,
-        publisher: {"@id": businessId},
-      },
+    meta: [
+      {title: m.fallback404_title()},
+      {name: "description", content: m.fallback404_text()},
+      {name: "robots", content: "noindex,nofollow"},
     ],
   };
 }

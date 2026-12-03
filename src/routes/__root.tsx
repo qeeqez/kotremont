@@ -3,7 +3,9 @@ import type {ReactNode} from "react";
 import {Outlet, createRootRoute, HeadContent, Scripts} from "@tanstack/react-router";
 import {TanStackDevtools} from "@tanstack/react-devtools";
 import {TanStackRouterDevtoolsPanel} from "@tanstack/react-router-devtools";
-import {getBusinessStructuredData} from "@/lib/seo";
+import {serializeJsonLd} from "@/lib/seo";
+import {getBusinessStructuredData} from "@/lib/seo-structured";
+import {m} from "@/paraglide/messages.js";
 import {getLocale, getTextDirection, localizeHref} from "../paraglide/runtime.js";
 import appCss from "../index.css?url";
 
@@ -21,6 +23,9 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1",
       },
+      {title: m.seo_home_title()},
+      {name: "description", content: m.seo_home_description()},
+      {name: "robots", content: "index,follow"},
     ],
     links: [
       {rel: "stylesheet", href: appCss},
@@ -41,7 +46,7 @@ export const Route = createRootRoute({
       },
       {rel: "icon", href: "/favicon.ico"},
     ],
-    scripts: [{type: "application/ld+json", children: JSON.stringify(getBusinessStructuredData())}],
+    scripts: [{type: "application/ld+json", children: serializeJsonLd(getBusinessStructuredData())}],
   }),
   component: RootComponent,
   notFoundComponent: NotFound,
