@@ -2,6 +2,7 @@ import {paraglideVitePlugin} from "@inlang/paraglide-js";
 // vite.config.ts
 import {readFileSync} from "node:fs";
 import {defineConfig, lazyPlugins} from "vite-plus";
+import {cloudflare} from "@cloudflare/vite-plugin";
 import {devtools} from "@tanstack/devtools-vite";
 import {tanstackStart} from "@tanstack/react-start/plugin/vite";
 import richSvg from "vite-plugin-react-rich-svg";
@@ -153,5 +154,16 @@ export default defineConfig({
     // react's vite plugin must come after start's vite plugin
     viteReact({compiler: true}),
     tailwindcss(),
+    cloudflare({
+      prerenderWorker: {
+        viteEnvironment: {name: "ssr"},
+        config: {
+          name: "kotremont-prerender",
+          compatibilityDate: "2026-01-09",
+          compatibilityFlags: ["nodejs_compat"],
+          entrypoint: "src/server.ts",
+        },
+      },
+    }),
   ]),
 });
