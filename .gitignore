@@ -23,6 +23,7 @@ src/paraglide
 *.tsbuildinfo
 .tanstack
 .wrangler
+/.cloudflare
 
 # misc
 .DS_Store
