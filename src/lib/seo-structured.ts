@@ -82,38 +82,6 @@ export function getServiceStructuredData(service: ServiceStructuredDataInput, lo
   };
 }
 
-type ReviewStructuredDataInput = {
-  id: string;
-  subject?: string;
-  text?: string;
-  image?: {src: string};
-};
-
-export function getReviewsStructuredData(reviews: readonly ReviewStructuredDataInput[], locale: (typeof locales)[number] = getLocale()) {
-  const canonical = localizedAbsoluteUrl("/reviews", locale);
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "@id": `${canonical}#reviews`,
-    inLanguage: getInLanguage(locale),
-    itemListElement: reviews
-      .filter((review) => review.text || review.subject)
-      .map((review, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "Review",
-          url: `${canonical}#review-${review.id}`,
-          inLanguage: getInLanguage(locale),
-          ...(review.subject ? {name: review.subject} : {}),
-          ...(review.text ? {reviewBody: review.text} : {}),
-          ...(review.image ? {image: `${siteUrl}${review.image.src}`} : {}),
-          itemReviewed: {"@id": businessId},
-        },
-      })),
-  };
-}
-
 export function getBusinessStructuredData() {
   const locale = getLocale();
   return {
