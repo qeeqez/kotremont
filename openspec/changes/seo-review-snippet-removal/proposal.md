@@ -9,6 +9,7 @@ More decisively, Google's [self-serving reviews rule](https://developers.google.
 - Remove the `ItemList` of `Review` JSON-LD block from `src/routes/reviews.tsx` head (visible gallery content, images, and distinct alts unchanged).
 - Delete now-dead `getReviewsStructuredData()` + `ReviewStructuredDataInput` from `src/lib/seo-structured.ts`.
 - Untouched: Business, WebSite, BreadcrumbList, Service, FAQPage markup (not review snippets, unaffected by this rule).
+- Fix the `generate-llms.mjs` default output dir (`dist/client` → `.cloudflare/output/v1/workers/default/assets`): since the Cloudflare Vite plugin v2 migration the build no longer emits `dist/`, so the post-build hook failed on clean checkouts and the llms/markdown files silently stopped deploying. Unblocks the build and restores the feature.
 
 ## Capabilities
 
