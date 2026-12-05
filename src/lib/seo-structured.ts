@@ -1,4 +1,5 @@
 import {brand, contact} from "@/config/content";
+import {languageEnglishNames} from "@/config/identifiers";
 import {m} from "@/paraglide/messages.js";
 import {getLocale, locales} from "@/paraglide/runtime.js";
 import {getSocialImageUrl, localizedAbsoluteUrl, siteUrl} from "@/lib/seo";
@@ -37,32 +38,9 @@ export function getInLanguage(locale: (typeof locales)[number] = getLocale()) {
 const businessPhone = contact.telephone.slice(4);
 export const businessId = `${siteUrl}/#business`;
 
-const availableLanguages = [
-  "Russian",
-  "Turkish",
-  "English",
-  "Ukrainian",
-  "Kazakh",
-  "Kyrgyz",
-  "Armenian",
-  "Azerbaijani",
-  "Uzbek",
-  "Tajik",
-  "Arabic",
-  "Persian",
-  "German",
-  "Belarusian",
-  "Georgian",
-  "Turkmen",
-  "Lithuanian",
-  "Norwegian",
-  "Swedish",
-  "Danish",
-  "Finnish",
-  "Dutch",
-  "Polish",
-  "Chinese",
-];
+// Derived from the canonical locale list + English names so adding a locale
+// to settings.json can never leave this list behind.
+const availableLanguages = locales.map((locale) => languageEnglishNames[locale] ?? locale);
 
 type ServiceStructuredDataInput = {
   slug: string;

@@ -11,6 +11,7 @@
     "prepare": "[ -n \"$CI\" ] || lefthook install --reset-hooks-path",
     "check:i18n": "inlang check --project ./project.inlang",
     "check:i18n:coverage": "node scripts/check-paraglide-coverage.mjs",
+    "check:locales": "node scripts/check-locales.mjs",
     "generate:fallback-404": "node scripts/generate-fallback-404.mjs"
   },
   "dependencies": {
