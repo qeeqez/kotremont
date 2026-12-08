@@ -4,7 +4,12 @@ import {fileURLToPath} from "node:url";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-export async function generateLlmMarkdown(clientDir = join(projectRoot, "dist/client")) {
+// Since the Cloudflare Vite plugin v2 migration, the build emits the
+// publishable static site (prerendered pages + copied public/ files) to the
+// v2 Build Output directory — not dist/client, which no longer exists.
+const defaultClientDir = join(projectRoot, ".cloudflare/output/v1/workers/default/assets");
+
+export async function generateLlmMarkdown(clientDir = defaultClientDir) {
   const outputDir = resolve(clientDir);
   const urls = await readSitemapUrls(new URL("https://kotremont.com/sitemap.xml"), outputDir);
   const pages = await Promise.all(urls.map((url) => writePage(outputDir, url)));
