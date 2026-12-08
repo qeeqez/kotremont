@@ -88,7 +88,7 @@ check(
   "blog redirects cover all locales",
   redirectLocales.length === locales.length && locales.every((code) => redirectLocales.includes(code)),
 );
-check("root blog redirects present", /^\/blog /m.test(redirects) && /^\/blog\/ /m.test(redirects));
+check("root blog redirects present", Boolean(redirects.match(/^\/blog /m)) && Boolean(redirects.match(/^\/blog\/ /m)));
 
 if (failures.length > 0) {
   console.error(`\n${failures.length} locale check(s) failed:`);

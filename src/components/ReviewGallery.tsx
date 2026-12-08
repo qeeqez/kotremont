@@ -1,14 +1,22 @@
 import {Expand, X} from "lucide-react";
-import {useRef, useState, type RefObject} from "react";
+import {useCallback, useEffect, useMemo, useRef, useState, type RefObject} from "react";
 import {ContentImage} from "@/components/ContentImage";
 import {reviewAnchor, type Review, type ReviewImage} from "@/config/reviews";
 import {m} from "@/paraglide/messages.js";
 
 type OpenReview = (image: ReviewImage, trigger: HTMLButtonElement) => void;
 
+// Entries shown before scroll-based progressive disclosure kicks in. The full
+// list is always server-rendered (SEO); collapsing extras is enhancement-only
+// and happens after hydration, so crawlers and no-JS visitors see every entry.
+const INITIAL_VISIBLE = 9;
+const REVEAL_STEP = 9;
+
 export function ReviewGallery({entries}: {entries: readonly Review[]}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState<ReviewImage>();
+  const anchors = useMemo(() => entries.map((entry) => reviewAnchor(entry.id)), [entries]);
+  const {visibleCount, sentinel} = useProgressiveDisclosure(anchors);
 
   function open(image: ReviewImage, trigger: HTMLButtonElement) {
     trigger.focus({preventScroll: true});
@@ -20,14 +28,57 @@ export function ReviewGallery({entries}: {entries: readonly Review[]}) {
     <section className="site-width review-section" aria-label={m.review_section_label()}>
       <ul className="review-grid">
         {entries.map((review, index) => (
-          <li key={review.id} id={reviewAnchor(review.id)}>
+          <li key={review.id} id={reviewAnchor(review.id)} hidden={index >= visibleCount}>
             <ReviewEntry review={review} position={index + 1} open={open} />
           </li>
         ))}
       </ul>
+      {visibleCount < entries.length && <div ref={sentinel} aria-hidden="true" />}
       <ReviewPreview dialog={dialog} image={selected} />
     </section>
   );
+}
+
+function initialVisibleCount(anchors: readonly string[]) {
+  if (typeof window === "undefined" || typeof IntersectionObserver === "undefined" || anchors.length <= INITIAL_VISIBLE)
+    return anchors.length;
+  const hashIndex = anchors.findIndex((anchor) => anchor === window.location.hash.slice(1));
+  return Math.max(INITIAL_VISIBLE, hashIndex + 1);
+}
+
+function useProgressiveDisclosure(anchors: readonly string[]) {
+  const count = anchors.length;
+  const [visibleCount, setVisibleCount] = useState(() => initialVisibleCount(anchors));
+  const sentinel = useRef<HTMLDivElement>(null);
+  const revealNext = useCallback(() => {
+    setVisibleCount((current) => Math.min(current + REVEAL_STEP, count));
+  }, [count]);
+  const revealHashTarget = useCallback(() => {
+    const hash = window.location.hash.slice(1);
+    const index = anchors.findIndex((anchor) => anchor === hash);
+    if (index < 0) return;
+    setVisibleCount((current) => Math.max(current, index + 1));
+    requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({block: "nearest"}));
+  }, [anchors]);
+  useEffect(() => {
+    if (count <= INITIAL_VISIBLE) return;
+    window.addEventListener("hashchange", revealHashTarget);
+    return () => window.removeEventListener("hashchange", revealHashTarget);
+  }, [count, revealHashTarget]);
+  useEffect(() => {
+    if (visibleCount >= count) return;
+    const node = sentinel.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (records) => {
+        if (records.some((record) => record.isIntersecting)) revealNext();
+      },
+      {rootMargin: "800px"}
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [visibleCount, count, revealNext]);
+  return {visibleCount, sentinel};
 }
 
 function ReviewEntry({review, position, open}: {review: Review; position: number; open: OpenReview}) {
