@@ -1,13 +1,13 @@
 import {ArrowRight} from "lucide-react";
 import {Link} from "@tanstack/react-router";
 import {ContentImage} from "@/components/ContentImage";
-import {getServices} from "@/config/services";
+import {getServiceSummaries} from "@/config/service-summaries";
 
 export function ServiceDirectory() {
   return (
     <ul className="service-directory">
-      {getServices().map(({slug, shortTitle, description, illustration}) => {
-        const base = illustration.src.replace(/\.webp$/, "");
+      {getServiceSummaries().map(({slug, shortTitle, description, illustrationSrc}) => {
+        const base = illustrationSrc.replace(/\.webp$/, "");
         const avifSrcSet = `${base}-thumb.avif 180w, ${base}-small.avif 360w`;
         const webpSrcSet = `${base}-thumb.webp 180w, ${base}-small.webp 360w`;
         return (
