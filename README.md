@@ -4,7 +4,7 @@
   </a>
   <h1>Kotremont</h1>
   <p>
-    Multilingual static website for <strong>Kotremont</strong> — a renovation and construction company in Antalya, Türkiye.
+    Renovation, construction, and handyman services in Antalya, Türkiye — official website in 24 languages.
   </p>
   <p>
     <a href="https://kotremont.com"><strong>kotremont.com</strong></a>
@@ -23,7 +23,7 @@
 
 ## Overview
 
-This repository contains the source code for **[https://kotremont.com](https://kotremont.com)**. It is built as a prerendered static web application with client-side SPA navigation, full localization across **24 languages**, automated SEO and structured data generation, Markdown/`llms.txt` endpoints for AI agents, and edge deployment on **Cloudflare Workers Static Assets**.
+This repository contains the source code for **[https://kotremont.com](https://kotremont.com)** — the official website of **Kotremont** in Antalya, Türkiye. It is prerendered at build time with client-side SPA navigation, translated into **24 languages**, and deployed to **Cloudflare Workers Static Assets** with automated SEO, structured data, and Markdown/`llms.txt` endpoints.
 
 The project is public and licensed under the [MIT License](LICENSE) — feel free to explore the architecture, borrow patterns, or fork and adapt the codebase for your own site.
 
