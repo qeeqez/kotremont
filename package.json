@@ -16,16 +16,16 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
-    "build": "node scripts/generate-sitemap-dates.mjs && vp build",
+    "build": "vpr generate:sitemap-dates && vp build",
     "preview": "vp preview",
     "deploy": "cf deploy",
     "prepare": "[ -n \"$CI\" ] || lefthook install --reset-hooks-path",
     "check:i18n": "inlang check --project ./project.inlang",
-    "check:i18n:coverage": "node scripts/check-paraglide-coverage.mjs",
-    "check:locales": "node scripts/check-locales.mjs",
-    "generate:fallback-404": "node scripts/generate-fallback-404.mjs",
-    "generate:og-images": "node scripts/generate-og-images.mjs",
-    "generate:sitemap-dates": "node scripts/generate-sitemap-dates.mjs"
+    "check:i18n:coverage": "vpx scripts/check-paraglide-coverage.mjs",
+    "check:locales": "vpx scripts/check-locales.mjs",
+    "generate:fallback-404": "vpx scripts/generate-fallback-404.mjs",
+    "generate:og-images": "vpx scripts/generate-og-images.mjs",
+    "generate:sitemap-dates": "vpx scripts/generate-sitemap-dates.mjs"
   },
   "dependencies": {
     "@tanstack/react-router": "1.171.0",

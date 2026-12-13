@@ -134,24 +134,25 @@ This repository uses the unified **Vite+ (`vp`)** toolchain for development, for
 | `vp fmt` / `vp fmt --write` | Check or write formatting across code, CSS, JSON, Markdown, and YAML                                 |
 | `vp lint`                   | Run type-aware linting with `react`, `react-perf`, `typescript`, `jsx-a11y`, and `vite-plus` plugins |
 | `vp test`                   | Run Vitest suite via Vite+ (`vitest.config.ts`)                                                      |
-| `vpr <script>`              | Vite+ shorthand to run scripts defined in `package.json`                                             |
+| `vpr <script>`              | Vite+ shorthand for `vp run <script>` to run scripts defined in `package.json`                       |
+| `vpx <file\|pkg>`           | Run a local script file (JS/TS) or package binary with Vite+                                         |
 
 ### `package.json` Scripts
 
-Run with `bun run <script>` or `vpr <script>`:
+Run with `vpr <script>` (or `bun run <script>`):
 
-| Script                   | Description                                                                                                                                                    |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dev`                    | Runs `vp dev`                                                                                                                                                  |
-| `build`                  | Updates `src/lib/sitemap-dates.ts` from git history, then runs `vp build`                                                                                      |
-| `preview`                | Runs `vp preview`                                                                                                                                              |
-| `deploy`                 | Deploys static assets to Cloudflare via `cf deploy`                                                                                                            |
-| `check:i18n`             | Validates Inlang project and message catalogs (`inlang check --project ./project.inlang`)                                                                      |
-| `check:i18n:coverage`    | Verifies zero hardcoded copy/Cyrillic in `src/` or `public/` and 100% key usage matching `messages/ru.json`                                                    |
-| `check:locales`          | Verifies all 24 locales stay synced across `project.inlang/settings.json`, `messages/*.json`, SEO maps, footer switcher, OG images, sitemaps, and `_redirects` |
-| `generate:fallback-404`  | Regenerates `public/404.html` from `messages/*.json`                                                                                                           |
-| `generate:og-images`     | Renders `public/og-image-{locale}.png` (`1200×630`) using `rsvg-convert`                                                                                       |
-| `generate:sitemap-dates` | Updates `src/lib/sitemap-dates.ts` with git commit dates per route and locale                                                                                  |
+| Script                   | Description                                                                                                                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dev`                    | Runs `vp dev`                                                                                                                                                                                         |
+| `build`                  | Runs `vpr generate:sitemap-dates && vp build` (updates `src/lib/sitemap-dates.ts` from git history, then builds static assets)                                                                        |
+| `preview`                | Runs `vp preview`                                                                                                                                                                                     |
+| `deploy`                 | Deploys static assets to Cloudflare via `cf deploy`                                                                                                                                                   |
+| `check:i18n`             | Validates Inlang project and message catalogs (`inlang check --project ./project.inlang`)                                                                                                             |
+| `check:i18n:coverage`    | Runs `vpx scripts/check-paraglide-coverage.mjs` — verifies zero hardcoded copy/Cyrillic in `src/` or `public/` and 100% key usage matching `messages/ru.json`                                         |
+| `check:locales`          | Runs `vpx scripts/check-locales.mjs` — verifies all 24 locales stay synced across `project.inlang/settings.json`, `messages/*.json`, SEO maps, footer switcher, OG images, sitemaps, and `_redirects` |
+| `generate:fallback-404`  | Runs `vpx scripts/generate-fallback-404.mjs` — regenerates `public/404.html` from `messages/*.json`                                                                                                   |
+| `generate:og-images`     | Runs `vpx scripts/generate-og-images.mjs` — renders `public/og-image-{locale}.png` (`1200×630`) using `rsvg-convert`                                                                                  |
+| `generate:sitemap-dates` | Runs `vpx scripts/generate-sitemap-dates.mjs` — updates `src/lib/sitemap-dates.ts` with git commit dates per route and locale                                                                         |
 
 ## Project Structure
 
