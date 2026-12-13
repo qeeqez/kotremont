@@ -11,12 +11,28 @@ import {getWebsiteStructuredData} from "@/lib/seo-structured";
 import {m} from "@/paraglide/messages.js";
 import {baseLocale, getLocale} from "@/paraglide/runtime.js";
 
+const heroSizes = "(max-width: 820px) 90vw, (max-width: 1380px) 42vw, 560px";
+const heroAvifSrcSet =
+  "/services-media/renovation-hero-small.avif 640w, /services-media/renovation-hero-medium.avif 720w, /services-media/renovation-hero.avif 1080w";
+const heroWebpSrcSet =
+  "/services-media/renovation-hero-small.webp 640w, /services-media/renovation-hero-medium.webp 720w, /services-media/renovation-hero.webp 1080w";
+
 export const Route = createFileRoute("/")({
   head: () => {
     const seo = getHomeSeo();
-    if (getLocale() !== baseLocale) return seo;
+    const preloadHero = {
+      rel: "preload",
+      as: "image",
+      type: "image/avif",
+      imageSrcSet: heroAvifSrcSet,
+      imageSizes: heroSizes,
+      fetchPriority: "high" as const,
+    };
+    const links = [...seo.links, preloadHero];
+    if (getLocale() !== baseLocale) return {...seo, links};
     return {
       ...seo,
+      links,
       scripts: [{type: "application/ld+json", children: serializeJsonLd(getWebsiteStructuredData())}],
     };
   },
@@ -86,9 +102,10 @@ function Hero() {
         <div className="hero-figure">
           <ContentImage
             src="/services-media/renovation-hero.webp"
-            avifSrcSet="/services-media/renovation-hero-small.avif 640w, /services-media/renovation-hero.avif 1080w"
-            srcSet="/services-media/renovation-hero-small.webp 640w, /services-media/renovation-hero.webp 1080w"
-            sizes="(max-width: 820px) 90vw, (max-width: 1380px) 42vw, 560px"
+            avifSrcSet={heroAvifSrcSet}
+            webpSrcSet={heroWebpSrcSet}
+            srcSet={heroWebpSrcSet}
+            sizes={heroSizes}
             alt={m.home_hero_image_alt()}
             width="1080"
             height="810"

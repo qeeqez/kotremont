@@ -1,5 +1,5 @@
 import {brand, contact} from "@/config/content";
-import {getServices} from "@/config/services";
+import {getServiceSummaries} from "@/config/services";
 import {m} from "@/paraglide/messages.js";
 import {getLocale, locales} from "@/paraglide/runtime.js";
 import {localizedAbsoluteUrl, siteUrl} from "@/lib/seo";
@@ -73,7 +73,7 @@ function getOfferCatalog(locale: (typeof locales)[number]) {
   return {
     "@type": "OfferCatalog",
     name: m.services_catalog_title(),
-    itemListElement: getServices().map((service) => ({
+    itemListElement: getServiceSummaries().map((service) => ({
       "@type": "Offer",
       itemOffered: {
         "@type": "Service",

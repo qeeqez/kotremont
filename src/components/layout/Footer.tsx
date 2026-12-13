@@ -1,6 +1,6 @@
 import {ArrowUpRight, Check, Languages, MapPin, Search, X} from "lucide-react";
 import {Link, useRouterState} from "@tanstack/react-router";
-import {useRef, useState} from "react";
+import {useRef, useState, type RefObject} from "react";
 import {BrandLink} from "@/components/layout/Header";
 import {brand, contact} from "@/config/content";
 import {getNavigation} from "@/config/navigation";
@@ -59,6 +59,47 @@ function LanguageNoscriptFallback() {
   );
 }
 
+function LanguageDialog({
+  dialog,
+  searchField,
+  query,
+  setQuery,
+  current,
+  href,
+}: {
+  dialog: RefObject<HTMLDialogElement | null>;
+  searchField: RefObject<HTMLInputElement | null>;
+  query: string;
+  setQuery: (value: string) => void;
+  current: (typeof locales)[number];
+  href: string;
+}) {
+  return (
+    <dialog ref={dialog} className="language-dialog" aria-labelledby="language-dialog-title" closedby="any" onClose={() => setQuery("")}>
+      <div className="language-dialog-header">
+        <h2 id="language-dialog-title">{m.language_dialog_title()}</h2>
+        <form method="dialog">
+          <button type="submit" className="language-dialog-close" aria-label={m.language_dialog_close()}>
+            <X size={20} aria-hidden="true" />
+          </button>
+        </form>
+      </div>
+      <div className="language-search">
+        <Search size={18} aria-hidden="true" />
+        <input
+          ref={searchField}
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.currentTarget.value)}
+          placeholder={m.language_dialog_search()}
+          aria-label={m.language_dialog_search()}
+        />
+      </div>
+      <LanguageList query={query} current={current} href={href} />
+    </dialog>
+  );
+}
+
 function LanguageSwitcher() {
   const dialog = useRef<HTMLDialogElement>(null);
   const searchField = useRef<HTMLInputElement>(null);
@@ -75,33 +116,18 @@ function LanguageSwitcher() {
 
   return (
     <>
-      <button type="button" className="footer-language-button" onClick={open} aria-haspopup="dialog" aria-label={m.language_dialog_title()}>
+      <button
+        type="button"
+        className="footer-language-button"
+        onClick={open}
+        aria-haspopup="dialog"
+        aria-label={`${m.language_dialog_title()}: ${languageName(current)}`}
+      >
         <Languages size={17} aria-hidden="true" />
         <span>{languageName(current)}</span>
       </button>
       <LanguageNoscriptFallback />
-      <dialog ref={dialog} className="language-dialog" aria-labelledby="language-dialog-title" closedby="any" onClose={() => setQuery("")}>
-        <div className="language-dialog-header">
-          <h2 id="language-dialog-title">{m.language_dialog_title()}</h2>
-          <form method="dialog">
-            <button type="submit" className="language-dialog-close" aria-label={m.language_dialog_close()}>
-              <X size={20} aria-hidden="true" />
-            </button>
-          </form>
-        </div>
-        <div className="language-search">
-          <Search size={18} aria-hidden="true" />
-          <input
-            ref={searchField}
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.currentTarget.value)}
-            placeholder={m.language_dialog_search()}
-            aria-label={m.language_dialog_search()}
-          />
-        </div>
-        <LanguageList query={query} current={current} href={location.href} />
-      </dialog>
+      <LanguageDialog dialog={dialog} searchField={searchField} query={query} setQuery={setQuery} current={current} href={location.href} />
     </>
   );
 }
