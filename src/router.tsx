@@ -11,7 +11,10 @@ export const getRouter = () => {
     context: {},
 
     scrollRestoration: true,
-    defaultPreloadStaleTime: 0,
+    defaultPreload: "intent",
+    // Routes only load static client data, so keep preloaded matches fresh
+    // instead of re-running loaders on repeated hovers and navigation.
+    defaultPreloadStaleTime: 30_000,
     rewrite: {
       input: ({url}) => deLocalizeUrl(url),
       output: ({url}) => {
