@@ -93,12 +93,12 @@ The static deployment SHALL return HTTP 404 and a navigable error page for unkno
 
 ### Requirement: Publish local service coverage and task-specific content
 
-The site SHALL identify Antalya and nearby Antalya Province areas in Türkiye, state clearly across all 24 locales that on-site work is performed exclusively in Antalya and nearby areas in Türkiye, and publish concrete renovation descriptions and factual buyer Q&As grounded strictly in verified company facts.
+The site SHALL identify Antalya and nearby Antalya Province areas in Türkiye in natural, high-CTR copy across all 24 locales—making Türkiye-based on-site service geography clear without harsh restrictive phrasing—and publish concrete renovation descriptions and factual buyer Q&As grounded strictly in verified company facts.
 
 #### Scenario: A visitor searches by area
 
 - **WHEN** a visitor reads the homepage or prepares an inquiry on the contact page in any locale
-- **THEN** they can find Hurma, Lara, Konyaaltı, Kepez, and Döşemealtı (Antalya, Türkiye) plus an explicit notice that on-site work is performed exclusively in Antalya and nearby areas in Türkiye
+- **THEN** they can find Hurma, Lara, Konyaaltı, Kepez, and Döşemealtı (Antalya, Türkiye) plus clear, natural copy stating that on-site work covers Antalya and nearby areas of Antalya Province, Türkiye
 
 #### Scenario: A visitor searches for a particular repair
 
