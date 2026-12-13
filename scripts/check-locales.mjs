@@ -76,10 +76,13 @@ const catalog = JSON.parse(read("messages/ru.json"));
 const catalogMissing = locales.filter((code) => !catalog[`language_name_${code}`]);
 check("language_name_* keys exist", catalogMissing.length === 0, catalogMissing.join(", "));
 
-const ogImages = readdirSync(join(root, "public"))
-  .filter((file) => file.startsWith("og-image-") && file.endsWith(".png"))
-  .map((file) => file.slice("og-image-".length, -".png".length));
-check("og-image files cover all locales", ogImages.length === locales.length && locales.every((code) => ogImages.includes(code)));
+const staleOgFiles = readdirSync(join(root, "public")).filter((file) => file.startsWith("og-image-"));
+check("no stale static og-image-* files in public/", staleOgFiles.length === 0, staleOgFiles.join(", "));
+const viteConfig = read("vite.config.ts");
+check(
+  "dynamic OG route and prerender config present",
+  existsSync(join(root, "src/routes/og/$.ts")) && viteConfig.includes("ogPrerenderPages") && viteConfig.includes("ogPagePaths")
+);
 
 const settingsBase = settings.baseLocale;
 const sitemapOk =

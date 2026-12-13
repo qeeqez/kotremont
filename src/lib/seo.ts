@@ -1,11 +1,12 @@
 import {brand} from "@/config/content";
+import {toOgAssetPath} from "@/config/identifiers";
 import {m} from "@/paraglide/messages.js";
 import {baseLocale, deLocalizeHref, getLocale, locales, localizeHref} from "@/paraglide/runtime.js";
 
 export const siteUrl = "https://kotremont.com";
 
-export function getSocialImageUrl() {
-  return `${siteUrl}/og-image-${getLocale()}.png`;
+export function getSocialImageUrl(path = "/", locale: (typeof locales)[number] = getLocale()) {
+  return localizedAbsoluteUrl(toOgAssetPath(deLocalizeHref(path)), locale);
 }
 
 const ogLocaleByLocale: Record<string, string> = {
@@ -115,8 +116,11 @@ export function createSeoMetadata({title, description, path}: SeoMetadataOptions
     };
   }
   const locale = getLocale();
-  const localizedUrl = localizedAbsoluteUrl(path, locale);
+  const cleanPath = deLocalizeHref(path).replace(/\/+$/, "") || "/";
+  const localizedUrl = localizedAbsoluteUrl(cleanPath, locale);
   const ogLocale = ogLocaleByLocale[locale] ?? locale;
+  const socialImageUrl = getSocialImageUrl(cleanPath, locale);
+  const socialImageAlt = cleanPath === "/" ? m.seo_og_image_alt() : title;
 
   return {
     meta: [
@@ -128,16 +132,16 @@ export function createSeoMetadata({title, description, path}: SeoMetadataOptions
       {property: "og:title", content: title},
       {property: "og:description", content: description},
       {property: "og:url", content: localizedUrl},
-      {property: "og:image", content: getSocialImageUrl()},
+      {property: "og:image", content: socialImageUrl},
       {property: "og:image:type", content: "image/png"},
       {property: "og:image:width", content: "1200"},
       {property: "og:image:height", content: "630"},
-      {property: "og:image:alt", content: m.seo_og_image_alt()},
+      {property: "og:image:alt", content: socialImageAlt},
       {name: "twitter:card", content: "summary_large_image"},
       {name: "twitter:title", content: title},
       {name: "twitter:description", content: description},
-      {name: "twitter:image", content: getSocialImageUrl()},
-      {name: "twitter:image:alt", content: m.seo_og_image_alt()},
+      {name: "twitter:image", content: socialImageUrl},
+      {name: "twitter:image:alt", content: socialImageAlt},
     ],
     links: [
       {rel: "canonical", href: localizedUrl},
