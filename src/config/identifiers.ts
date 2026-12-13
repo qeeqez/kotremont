@@ -16,6 +16,20 @@ export const repairScopeAnchors = {
 
 export const serviceSlugs = ["interior", "exterior", "fabrication", "handyman", "odor-removal"] as const;
 
+export const ogPagePaths = [
+  "/",
+  "/services",
+  ...serviceSlugs.map((slug) => `/services/${slug}`),
+  "/about",
+  "/reviews",
+  "/contact",
+] as const;
+
+export function toOgAssetPath(path: string) {
+  const clean = path.replace(/\/+$/, "") || "/";
+  return clean === "/" ? "/og/index.png" : `/og${clean}.png`;
+}
+
 // English display names for the language dialog. Always English, never
 // translated — the dialog sorts and filters by these.
 export const languageEnglishNames: Record<string, string> = {

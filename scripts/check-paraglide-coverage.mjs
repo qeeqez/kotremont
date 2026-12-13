@@ -14,13 +14,8 @@ import {join, relative} from "node:path";
 const root = new URL("..", import.meta.url).pathname;
 const srcDir = join(root, "src");
 
-// public/404.html is generated from messages/ru.json and og-image-ru.svg is
-// localized artwork with baked-in text (future locales redesign the asset).
-const allowlistedFiles = new Set([
-  "public/404.html",
-  "public/og-image-ru.svg",
-  "openspec/changes/archive/2026-12-01-rebuild-company-website/design.md",
-]);
+// public/404.html is generated from messages/ru.json.
+const allowlistedFiles = new Set(["public/404.html", "openspec/changes/archive/2026-12-01-rebuild-company-website/design.md"]);
 
 const fallback404Marker = "scripts/generate-fallback-404.mjs";
 

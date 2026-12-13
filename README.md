@@ -35,7 +35,7 @@ The project is public and licensed under the [MIT License](LICENSE) — feel fre
 - **Pure Custom CSS + Inlined Critical Styles**: No CSS utility runtime (`src/index.css`). At build time, `optimizeStaticHtml` inlines the built stylesheet directly into each prerendered HTML `<head>` to eliminate render-blocking CSS requests.
 - **Automated SEO, Sitemaps, Social Cards & Markdown**:
   - Per-route `<lastmod>` dates derived from git history (`scripts/generate-sitemap-dates.mjs`), emitted as a root `/sitemap.xml` index and per-locale `/sitemap-{locale}.xml` files.
-  - Localized `manifest.json` per locale, `JSON-LD` (`HomeAndConstructionBusiness`, `WebSite`, `Service`, `BreadcrumbList`), and `1200×630` localized Open Graph PNGs (`public/og-image-*.png`).
+  - Localized `manifest.json` per locale, `JSON-LD` (`HomeAndConstructionBusiness`, `WebSite`, `Service`, `BreadcrumbList`), and per-page `1200×630` localized Open Graph PNGs generated at build time via `src/routes/og/$.ts` (`takumi-js` WASM + `@fontsource-variable/*`).
   - Static `.md` alternates for every canonical HTML page (`<link rel="alternate" type="text/markdown">`) plus `/llms.txt` and `/llms-full.txt` per locale (`scripts/generate-llms.mjs`).
   - Static edge `public/404.html` that localizes itself client-side from the URL prefix (`scripts/generate-fallback-404.mjs`).
 - **Vite+ Unified Toolchain (`vp`)**: Powered by [`vite-plus`](package.json) (`vp dev`, `vp build`, `vp preview`, `vp check`, `vp fmt`, `vp lint`, `vp test`) alongside **TypeScript 7**, **React 19** (React Compiler enabled), and **Bun** (`bun@1.4.5`).
@@ -69,6 +69,7 @@ Non-HTML & edge routes generated/served alongside the pages:
 
 - `/sitemap.xml` and `/sitemap-{locale}.xml` (canonical URLs + `hreflang` alternates + git `<lastmod>`)
 - `/manifest.json` and `/{locale}/manifest.json`
+- `/og/{page}.png` and `/{locale}/og/{page}.png` (240 per-page, per-locale `1200×630` Open Graph PNGs)
 - `/{page}.md`, `/llms.txt`, `/llms-full.txt`, and `/{locale}/llms*.txt`
 - `/404.html` (edge 404 fallback) and `/blog` `308` redirects in [`public/_redirects`](public/_redirects)
 
@@ -85,7 +86,6 @@ Defined in [`project.inlang/settings.json`](project.inlang/settings.json):
 
 - **Bun** (`1.4.5` declared in `packageManager`)
 - **Vite+ CLI (`vp`)** installed globally (or invoked via `bun x vp`)
-- **Optional (`librsvg` / `rsvg-convert`)**: Only needed if regenerating localized Open Graph PNG images via `scripts/generate-og-images.mjs`
 
 ### Install & Run Locally
 
@@ -149,9 +149,8 @@ Run with `vpr <script>` (or `bun run <script>`):
 | `deploy`                 | Deploys static assets to Cloudflare via `cf deploy`                                                                                                                                                   |
 | `check:i18n`             | Validates Inlang project and message catalogs (`inlang check --project ./project.inlang`)                                                                                                             |
 | `check:i18n:coverage`    | Runs `vpx scripts/check-paraglide-coverage.mjs` — verifies zero hardcoded copy/Cyrillic in `src/` or `public/` and 100% key usage matching `messages/ru.json`                                         |
-| `check:locales`          | Runs `vpx scripts/check-locales.mjs` — verifies all 24 locales stay synced across `project.inlang/settings.json`, `messages/*.json`, SEO maps, footer switcher, OG images, sitemaps, and `_redirects` |
+| `check:locales`          | Runs `vpx scripts/check-locales.mjs` — verifies all 24 locales stay synced across `project.inlang/settings.json`, `messages/*.json`, SEO maps, footer switcher, OG config, sitemaps, and `_redirects` |
 | `generate:fallback-404`  | Runs `vpx scripts/generate-fallback-404.mjs` — regenerates `public/404.html` from `messages/*.json`                                                                                                   |
-| `generate:og-images`     | Runs `vpx scripts/generate-og-images.mjs` — renders `public/og-image-{locale}.png` (`1200×630`) using `rsvg-convert`                                                                                  |
 | `generate:sitemap-dates` | Runs `vpx scripts/generate-sitemap-dates.mjs` — updates `src/lib/sitemap-dates.ts` with git commit dates per route and locale                                                                         |
 
 ## Project Structure
@@ -163,10 +162,10 @@ kotremont/
 │   ├── specs/                # company-website, site-markdown, site-seo, sitemap specs
 │   └── changes/              # Active & archived OpenSpec changes
 ├── project.inlang/           # Inlang project settings & locale list
-├── public/                   # Static media, icons, OG images, robots.txt, _headers, _redirects, 404.html
+├── public/                   # Static media, icons, robots.txt, _headers, _redirects, 404.html
 │   ├── reviews/              # Customer review screenshots (.avif / .webp)
 │   └── services-media/       # Service category & work-group illustrations (.avif / .webp)
-├── scripts/                  # Build optimization, llms.txt/Markdown, OG, 404, sitemap, and i18n check scripts
+├── scripts/                  # Build optimization, llms.txt/Markdown, 404, sitemap, and i18n check scripts
 ├── src/
 │   ├── assets/               # SVG icons imported as React components
 │   ├── components/           # Layout, navigation, directory, review gallery, contact actions
@@ -231,7 +230,7 @@ Because the codebase is MIT-licensed, you can adapt it as a template for your ow
 1. Replace business identity, phone numbers, social links, and address in [`src/config/content.ts`](src/config/content.ts) and [`src/lib/seo-structured.ts`](src/lib/seo-structured.ts).
 2. Update the production domain in [`cloudflare.config.ts`](cloudflare.config.ts), [`src/lib/seo.ts`](src/lib/seo.ts), [`scripts/generate-llms.mjs`](scripts/generate-llms.mjs), and [`public/robots.txt`](public/robots.txt).
 3. Update service categories, copy, and customer assets in [`src/config/`](src/config/), [`messages/`](messages/), and [`public/`](public/) (`logo.svg`, favicons, reviews, and media).
-4. Adjust supported locales in [`project.inlang/settings.json`](project.inlang/settings.json), then run `bun run check:locales`, `bun run check:i18n:coverage`, and `bun run generate:fallback-404` / `bun run generate:og-images`.
+4. Adjust supported locales in [`project.inlang/settings.json`](project.inlang/settings.json), then run `bun run check:locales`, `bun run check:i18n:coverage`, and `bun run generate:fallback-404`.
 
 ## Author
 
