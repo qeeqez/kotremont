@@ -14,6 +14,8 @@
 // Run: vpr generate:fallback-404 (re-run after changing fallback404_* copy).
 import {readFileSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
+import {loadUserConfig} from "vite-plus/config";
+import {format} from "vite-plus/fmt";
 
 const root = new URL("..", import.meta.url).pathname;
 const messages = JSON.parse(readFileSync(join(root, "messages/ru.json"), "utf8"));
@@ -139,5 +141,11 @@ const html = `<!doctype html>
 </html>
 `;
 
-writeFileSync(join(root, "public/404.html"), html);
+const outputPath = join(root, "public/404.html");
+const loaded = await loadUserConfig({cwd: root, fields: ["fmt"]});
+const formatted = await format(outputPath, html, loaded?.config.fmt);
+if (formatted.errors.length > 0) {
+  throw new Error(`Failed to format public/404.html: ${formatted.errors.map((error) => error.message).join("; ")}`);
+}
+writeFileSync(outputPath, formatted.code);
 console.log("public/404.html regenerated from messages/*.json");
