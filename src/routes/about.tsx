@@ -75,8 +75,8 @@ function CompanyTerms() {
             ))}
           </dl>
         </div>
-        <aside className="dark-panel proof-panel">
-          <h2>{m.about_proof_title()}</h2>
+        <aside className="dark-panel proof-panel" aria-labelledby="about-proof-title">
+          <h2 id="about-proof-title">{m.about_proof_title()}</h2>
           <a className="text-link" href={contact.instagram}>
             {m.about_proof_instagram()} <ArrowUpRight size={18} aria-hidden="true" />
           </a>

@@ -81,23 +81,30 @@ function useProgressiveDisclosure(anchors: readonly string[]) {
   return {visibleCount, sentinel};
 }
 
+function ReviewCopy({subject, text, author}: {subject?: string; text?: string; author?: string}) {
+  if (!subject && !text && !author) return null;
+  return (
+    <div className="review-copy">
+      {subject && <h2>{subject}</h2>}
+      {text && (
+        <blockquote>
+          <p>{text}</p>
+        </blockquote>
+      )}
+      {author && <p className="review-author">{author}</p>}
+    </div>
+  );
+}
+
 function ReviewEntry({review, position, open}: {review: Review; position: number; open: OpenReview}) {
   const {subject, text, author, image} = review;
   const imageLabel = subject ? m.review_open_with_subject({subject}) : m.review_open_numbered({position});
+  const base = image?.src.replace(/\.avif$/, "");
+  const cardSizes = text ? "44px" : "(max-width: 600px) 90vw, (max-width: 820px) 45vw, 360px";
   return (
     <article className="review-entry">
-      {(subject || text || author) && (
-        <div className="review-copy">
-          {subject && <h2>{subject}</h2>}
-          {text && (
-            <blockquote>
-              <p>{text}</p>
-            </blockquote>
-          )}
-          {author && <p className="review-author">{author}</p>}
-        </div>
-      )}
-      {image && (
+      <ReviewCopy subject={subject} text={text} author={author} />
+      {image && base && (
         <button
           type="button"
           className="review-card"
@@ -105,7 +112,17 @@ function ReviewEntry({review, position, open}: {review: Review; position: number
           aria-label={imageLabel}
           onClick={({currentTarget}) => open(image, currentTarget)}
         >
-          <ContentImage src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
+          <ContentImage
+            src={`${image.thumbBase}.webp`}
+            avifSrcSet={`${image.thumbBase}.avif 160w, ${base}.avif 1200w`}
+            webpSrcSet={`${image.thumbBase}.webp 160w, ${base}.webp 1200w`}
+            srcSet={`${image.thumbBase}.webp 160w, ${base}.webp 1200w`}
+            sizes={cardSizes}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+          />
           <span>
             {m.review_open_screenshot()} <Expand size={16} aria-hidden="true" />
           </span>

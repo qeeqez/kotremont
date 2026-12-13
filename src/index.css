@@ -91,6 +91,10 @@ main:focus {
   place-items: center;
   width: 46px;
 }
+.brand-mark svg {
+  width: 100%;
+  height: auto;
+}
 
 .primary-nav {
   grid-area: 1 / 2;
@@ -668,6 +672,8 @@ html:has(.language-dialog[open]) {
 }
 .language-search:focus-within {
   border-color: var(--dark-accent);
+  outline: 2px solid var(--dark-accent);
+  outline-offset: 2px;
 }
 .language-search svg {
   flex: 0 0 auto;

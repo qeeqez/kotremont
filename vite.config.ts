@@ -1,6 +1,7 @@
 import {paraglideVitePlugin} from "@inlang/paraglide-js";
 // vite.config.ts
 import {readFileSync} from "node:fs";
+import {resolve} from "node:path";
 import {defineConfig, lazyPlugins} from "vite-plus";
 import {cloudflare} from "@cloudflare/vite-plugin";
 import {devtools} from "@tanstack/devtools-vite";
@@ -10,6 +11,7 @@ import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import {featuredReviewIds, repairScopeAnchors, reviewAnchor, reviewIds} from "./src/config/identifiers";
 import {generateLlmMarkdown} from "./scripts/generate-llms.mjs";
+import {optimizeStaticHtml} from "./scripts/optimize-static-html.mjs";
 
 const {baseLocale, locales} = JSON.parse(readFileSync("project.inlang/settings.json", "utf8")) as {
   baseLocale: string;
@@ -24,7 +26,59 @@ const reviewAssetPaths = reviewIds.flatMap((id) => ["/reviews/" + id + ".avif", 
 const reviewAnchorPaths = featuredReviewIds.map((id) => "/reviews#" + reviewAnchor(id));
 const repairScopePaths = Object.values(repairScopeAnchors).map((anchor) => "/services#" + anchor);
 
+const clientLoaderVirtualId = "virtual:paraglide-client-loader";
+const resolvedClientLoaderVirtualId = "\0" + clientLoaderVirtualId;
+const paraglideIndexPath = resolve("src/paraglide/messages/_index.js");
+
+function splitClientLocaleMessages() {
+  return {
+    name: "split-client-locale-messages",
+    enforce: "pre" as const,
+    resolveId(id: string) {
+      if (id === clientLoaderVirtualId) return resolvedClientLoaderVirtualId;
+    },
+    load(this: {environment?: {name?: string}}, id: string) {
+      if (this.environment?.name !== "client") return;
+      const cleanId = id.split("?")[0];
+      if (cleanId === resolvedClientLoaderVirtualId) {
+        const loaders = locales
+          .map((locale) => `  ${JSON.stringify(locale)}: () => import(${JSON.stringify(`/src/paraglide/messages/${locale}.js`)})`)
+          .join(",\n");
+        return [
+          `import {baseLocale} from "/src/paraglide/runtime.js";`,
+          `const loaders = {\n${loaders}\n};`,
+          `let activeMessages;`,
+          `export async function loadClientLocale(locale) {`,
+          `  const load = loaders[locale] ?? loaders[baseLocale];`,
+          `  activeMessages = await load();`,
+          `}`,
+          `export function getActiveMessages() {`,
+          `  return activeMessages;`,
+          `}`,
+        ].join("\n");
+      }
+      if (cleanId === paraglideIndexPath) {
+        const catalog = JSON.parse(readFileSync("messages/ru.json", "utf8")) as Record<string, string>;
+        const keys = Object.keys(catalog).filter((key) => key !== "$schema");
+        return [
+          `import {getActiveMessages} from ${JSON.stringify(clientLoaderVirtualId)};`,
+          ...keys.map((key) => `export const ${key} = (...args) => getActiveMessages().${key}(...args);`),
+        ].join("\n");
+      }
+    },
+  };
+}
+
 export default defineConfig({
+  environments: {
+    client: {
+      build: {
+        target: "es2022",
+        sourcemap: true,
+        manifest: true,
+      },
+    },
+  },
   fmt: {
     printWidth: 140,
     tabWidth: 2,
@@ -101,6 +155,7 @@ export default defineConfig({
     paraglideVitePlugin({
       project: "./project.inlang",
       outdir: "./src/paraglide",
+      outputStructure: "locale-modules",
       // URL is the sole source of truth for the locale: "/" always serves the
       // base locale (ru) with canonical https://kotremont.com/, and
       // "/{locale}/..." serves that locale. Cookie and Accept-Language
@@ -109,6 +164,7 @@ export default defineConfig({
       // or trigger locale redirects on canonical URLs.
       strategy: ["url", "baseLocale"],
     }),
+    splitClientLocaleMessages(),
     devtools(),
     tanstackStart({
       pages: [
@@ -136,6 +192,7 @@ export default defineConfig({
         order: "post",
         async handler() {
           await generateLlmMarkdown();
+          await optimizeStaticHtml();
         },
       },
     },

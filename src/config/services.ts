@@ -112,6 +112,22 @@ function odorRemovalService(page: ReturnType<typeof getServicePageContent>, grou
   };
 }
 
+export type ServiceSummary = {
+  slug: string;
+  shortTitle: string;
+  description: string;
+};
+
+export function getServiceSummaries(): readonly ServiceSummary[] {
+  return [
+    {slug: "interior", shortTitle: m.service_interior_short(), description: m.service_interior_description()},
+    {slug: "exterior", shortTitle: m.service_exterior_short(), description: m.service_exterior_description()},
+    {slug: "fabrication", shortTitle: m.service_fabrication_short(), description: m.service_fabrication_description()},
+    {slug: "handyman", shortTitle: m.service_handyman_short(), description: m.service_handyman_description()},
+    {slug: "odor-removal", shortTitle: m.service_odor_short(), description: m.service_odor_description()},
+  ];
+}
+
 export function getServices(): readonly Service[] {
   const page = getServicePageContent();
   const groups = getServiceWorkGroups();

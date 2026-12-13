@@ -5,6 +5,7 @@ export {reviewAnchor};
 
 export type ReviewImage = {
   src: string;
+  thumbBase: string;
   alt: string;
   width: number;
   height: number;
@@ -28,6 +29,7 @@ const reviewCopy: Record<string, {subject: () => string; text: () => string}> = 
 function reviewImage(id: string, subject?: string): ReviewImage {
   return {
     src: "/reviews/" + id + ".avif",
+    thumbBase: "/reviews/" + id + "-thumb",
     alt: subject || m.review_image_alt(),
     width: 1200,
     height: 1600,
