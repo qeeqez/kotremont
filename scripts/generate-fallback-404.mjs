@@ -1,15 +1,15 @@
-// Regenerates the static edge fallback (public/404.html) from the catalog.
+// Regenerates the static edge fallback (public/404.html) from the catalogs.
 // The file is served as-is for requests that never reach the worker, so it
-// cannot call message functions — this script bakes messages/ru.json in.
+// cannot call message functions — this script bakes the fallback404_* strings
+// of every locale into the page.
 //
-// Why the fallback stays Russian-only: static hosts serve this file before any
-// worker code runs, so there is no Accept-Language negotiation and no locale
-// routing for it. Shipping 24 localized copies is not possible from a single
-// fallback file. The SEO risk is intentionally low: the page carries
-// `noindex`, is excluded from the sitemap, and only appears on dead ends.
-// A small inline script below still prefixes the nav links (e.g.
-// `/tr/services`) when the visitor's browser language matches a supported
-// non-default locale, as a progressive enhancement.
+// Cloudflare serves this single file for every unknown address, so it localizes
+// itself in the browser from the requested URL, mirroring the router (URL is
+// the sole source of truth): /zh/nonexistent -> zh, anything without a
+// supported locale prefix -> the base locale (ru, unprefixed links). The
+// browser language is deliberately ignored. The markup itself stays Russian so
+// the file is valid without scripting. The page carries `noindex` and is
+// excluded from the sitemap.
 //
 // Run: vpr generate:fallback-404 (re-run after changing fallback404_* copy).
 import {readFileSync, writeFileSync} from "node:fs";
@@ -19,12 +19,24 @@ const root = new URL("..", import.meta.url).pathname;
 const messages = JSON.parse(readFileSync(join(root, "messages/ru.json"), "utf8"));
 const settings = JSON.parse(readFileSync(join(root, "project.inlang/settings.json"), "utf8"));
 const baseLocale = settings.baseLocale ?? "ru";
-const prefixedLocales = settings.locales.filter((locale) => locale !== baseLocale);
+const rtlLocales = ["ar", "fa"];
+const fields = ["title", "heading", "text", "nav", "services", "contact"];
+// Per-locale strings embedded for the inline script; "<" is escaped so catalog
+// text can never close the surrounding <script> element.
+const localized = Object.fromEntries(
+  settings.locales
+    .filter((locale) => locale !== baseLocale)
+    .map((locale) => {
+      const catalog = JSON.parse(readFileSync(join(root, `messages/${locale}.json`), "utf8"));
+      return [locale, Object.fromEntries(fields.map((field) => [field, catalog[`fallback404_${field}`]]))];
+    })
+);
+const localizedJson = JSON.stringify(localized).replace(/</g, "\\u003c");
 
 const html = `<!doctype html>
-<!-- Generated from messages/ru.json by scripts/generate-fallback-404.mjs — do not edit by hand. -->
-<!-- Russian-only by design: this static edge fallback is served as-is before the worker runs, -->
-<!-- so no locale negotiation is possible. It is noindex and excluded from the sitemap. -->
+<!-- Generated from messages/*.json by scripts/generate-fallback-404.mjs — do not edit by hand. -->
+<!-- Russian markup by default; the inline script localizes it from the URL locale prefix. -->
+<!-- It is noindex and excluded from the sitemap. -->
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
@@ -93,22 +105,32 @@ const html = `<!doctype html>
   <body>
     <main>
       <a class="brand" href="/"><img src="/logo.svg" width="48" height="36" alt="" /> ${messages.brand_name}</a>
-      <h1>${messages.fallback404_heading}</h1>
-      <p>${messages.fallback404_text}</p>
+      <h1 id="heading">${messages.fallback404_heading}</h1>
+      <p id="text">${messages.fallback404_text}</p>
       <nav aria-label="${messages.fallback404_nav}">
-        <a href="/services">${messages.fallback404_services}</a>
-        <a href="/contact">${messages.fallback404_contact}</a>
+        <a id="services" href="/services">${messages.fallback404_services}</a>
+        <a id="contact" href="/contact">${messages.fallback404_contact}</a>
       </nav>
     </main>
     <script>
-      // Prefix the fallback nav links when the visitor's browser language
-      // matches a supported non-default locale (progressive enhancement only).
+      // Localize from the URL's locale prefix (never the browser language).
       (function () {
-        var supported = ${JSON.stringify(prefixedLocales)};
-        var lang = (navigator.language || "${baseLocale}").slice(0, 2).toLowerCase();
-        if (supported.indexOf(lang) === -1) return;
-        document.querySelectorAll("nav a").forEach(function (link) {
-          link.setAttribute("href", "/" + lang + link.getAttribute("href"));
+        var strings = ${localizedJson};
+        var rtl = ${JSON.stringify(rtlLocales)};
+        var locale = location.pathname.split("/")[1].toLowerCase();
+        var copy = Object.prototype.hasOwnProperty.call(strings, locale) ? strings[locale] : null;
+        if (!copy) return;
+        var root = document.documentElement;
+        root.lang = locale;
+        root.dir = rtl.indexOf(locale) === -1 ? "ltr" : "rtl";
+        document.title = copy.title;
+        document.getElementById("heading").textContent = copy.heading;
+        document.getElementById("text").textContent = copy.text;
+        document.querySelector("nav").setAttribute("aria-label", copy.nav);
+        ["services", "contact"].forEach(function (key) {
+          var link = document.getElementById(key);
+          link.textContent = copy[key];
+          link.setAttribute("href", "/" + locale + "/" + key);
         });
       })();
     </script>
@@ -117,4 +139,4 @@ const html = `<!doctype html>
 `;
 
 writeFileSync(join(root, "public/404.html"), html);
-console.log("public/404.html regenerated from messages/ru.json");
+console.log("public/404.html regenerated from messages/*.json");
