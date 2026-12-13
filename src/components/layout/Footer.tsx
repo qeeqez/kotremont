@@ -173,6 +173,9 @@ export function Footer() {
               <a href={contact.instagram}>
                 Instagram <ArrowUpRight size={14} aria-hidden="true" />
               </a>
+              <a href={contact.googleMaps}>
+                Google Maps <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

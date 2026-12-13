@@ -166,8 +166,9 @@ export function getBusinessStructuredData() {
           latitude: 36.8969,
           longitude: 30.7133,
         },
+        hasMap: contact.googleMapsCid,
         hasOfferCatalog: getOfferCatalog(locale),
-        sameAs: [contact.instagram, contact.telegram],
+        sameAs: [contact.instagram, contact.telegram, contact.googleMapsCid],
       },
     ],
   };
