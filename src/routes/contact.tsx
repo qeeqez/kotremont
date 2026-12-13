@@ -1,6 +1,8 @@
+import {ArrowUpRight} from "lucide-react";
 import {createFileRoute} from "@tanstack/react-router";
 import {ContactOptions, WhatsAppLink} from "@/components/ContactActions";
 import {PageIntro} from "@/components/PageIntro";
+import {contact} from "@/config/content";
 import {createSeoMetadata, getBreadcrumbItems, getBreadcrumbStructuredData, serializeJsonLd} from "@/lib/seo";
 import {m} from "@/paraglide/messages.js";
 
@@ -35,7 +37,14 @@ function Contact() {
           <dl className="company-terms mt-5">
             <div>
               <dt>{m.service_area_exclusivity_title()}</dt>
-              <dd>{m.service_area_exclusivity_text()}</dd>
+              <dd>
+                {m.service_area_exclusivity_text()}
+                <div className="mt-2">
+                  <a className="text-link" href={contact.googleMaps}>
+                    {contact.address} <ArrowUpRight size={17} aria-hidden="true" />
+                  </a>
+                </div>
+              </dd>
             </div>
           </dl>
         </section>

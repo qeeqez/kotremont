@@ -25,6 +25,14 @@ export const contact = {
   instagram: "https://www.instagram.com/kotremontantalya/",
   googleMaps: "https://maps.app.goo.gl/TUCrzG6tNkgDpFiXA",
   googleMapsCid: "https://www.google.com/maps?cid=13455211009433378057",
+  address: "Liman, 8. Sk. 2A, 07130 Konyaaltı/Antalya, Türkiye",
+  postalAddress: {
+    streetAddress: "Liman, 8. Sk. 2A",
+    addressLocality: "Konyaaltı",
+    addressRegion: "Antalya",
+    postalCode: "07130",
+    addressCountry: "TR",
+  },
 };
 
 export function getCompanyTerms() {
