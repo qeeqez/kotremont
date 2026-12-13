@@ -8,7 +8,6 @@ import {devtools} from "@tanstack/devtools-vite";
 import {tanstackStart} from "@tanstack/react-start/plugin/vite";
 import richSvg from "vite-plugin-react-rich-svg";
 import viteReact from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
 import {featuredReviewIds, repairScopeAnchors, reviewAnchor, reviewIds} from "./src/config/identifiers";
 import {generateLlmMarkdown} from "./scripts/generate-llms.mjs";
 import {optimizeStaticHtml} from "./scripts/optimize-static-html.mjs";
@@ -112,24 +111,9 @@ export default defineConfig({
       "eslint/max-classes-per-file": ["error", 1],
       "oxc/branches-sharing-code": "warn",
       "vite-plus/prefer-vite-plus-imports": "error",
-      "shadcn/no-restyle": "error",
-      "shadcn/no-raw-colors": "error",
-      // Marketing layouts and per-element letter-spacing/line-height are bespoke by design.
-      "shadcn/no-arbitrary-values": ["error", {allow: ["layout", "tracking-*", "leading-*"]}],
-      "shadcn/no-inline-styles": "error",
-      "shadcn/require-static-classes": "error",
-      // "not-prose" is a fumadocs typography opt-out marker, not a styled class.
-      "shadcn/no-unknown-classes": ["error", {allow: ["not-prose"]}],
     },
     plugins: ["react", "react-perf", "typescript", "jsx-a11y"],
     ignorePatterns: ["*.html", "docker", "public", "**tests**", "*.test.ts", "*.config.ts", "routeTree.gen.ts"],
-    overrides: [
-      {
-        // OG images render through @takumi-rs/image-response — style objects are its API, no Tailwind classes apply.
-        files: ["src/lib/og.server.tsx"],
-        rules: {"shadcn/no-inline-styles": "off", "shadcn/no-raw-colors": "off"},
-      },
-    ],
     options: {
       typeAware: true,
       typeCheck: true,
@@ -138,10 +122,6 @@ export default defineConfig({
       {
         name: "vite-plus",
         specifier: "vite-plus/oxlint-plugin",
-      },
-      {
-        name: "shadcn",
-        specifier: "@shadcn/lint",
       },
     ],
   },
@@ -210,7 +190,6 @@ export default defineConfig({
     }) as Plugin,
     // react's vite plugin must come after start's vite plugin
     viteReact({compiler: true}),
-    tailwindcss(),
     cloudflare({
       prerenderWorker: {
         viteEnvironment: {name: "ssr"},
