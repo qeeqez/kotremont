@@ -2,6 +2,17 @@
   "name": "kotremont",
   "version": "0.0.0",
   "private": true,
+  "description": "Multilingual static website for Kotremont, a renovation and construction company in Antalya, Türkiye.",
+  "homepage": "https://kotremont.com",
+  "bugs": {
+    "url": "https://github.com/qeeqez/kotremont/issues"
+  },
+  "license": "MIT",
+  "author": "Max Sosnovsky <qeeqez@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qeeqez/kotremont.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vp dev",
