@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- Generated from messages/ru.json by scripts/generate-fallback-404.mjs — do not edit by hand. -->
-<!-- Russian-only by design: this static edge fallback is served as-is before the worker runs, -->
-<!-- so no locale negotiation is possible. It is noindex and excluded from the sitemap. -->
+<!-- Generated from messages/*.json by scripts/generate-fallback-404.mjs — do not edit by hand. -->
+<!-- Russian markup by default; the inline script localizes it from the URL locale prefix. -->
+<!-- It is noindex and excluded from the sitemap. -->
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
@@ -70,22 +70,32 @@
   <body>
     <main>
       <a class="brand" href="/"><img src="/logo.svg" width="48" height="36" alt="" /> Кот Ремонт</a>
-      <h1>Страница не найдена</h1>
-      <p>Проверьте адрес или выберите нужный раздел сайта.</p>
+      <h1 id="heading">Страница не найдена</h1>
+      <p id="text">Проверьте адрес или выберите нужный раздел сайта.</p>
       <nav aria-label="Разделы сайта">
-        <a href="/services">Все услуги</a>
-        <a href="/contact">Контакты</a>
+        <a id="services" href="/services">Все услуги</a>
+        <a id="contact" href="/contact">Контакты</a>
       </nav>
     </main>
     <script>
-      // Prefix the fallback nav links when the visitor's browser language
-      // matches a supported non-default locale (progressive enhancement only).
+      // Localize from the URL's locale prefix (never the browser language).
       (function () {
-        var supported = ["tr","en","uk","kk","ky","hy","az","uz","tg","ar","fa","de","be","ka","tk","lt","no","sv","da","fi","nl","pl","zh"];
-        var lang = (navigator.language || "ru").slice(0, 2).toLowerCase();
-        if (supported.indexOf(lang) === -1) return;
-        document.querySelectorAll("nav a").forEach(function (link) {
-          link.setAttribute("href", "/" + lang + link.getAttribute("href"));
+        var strings = {"tr":{"title":"Sayfa bulunamadı — Kot Remont","heading":"Sayfa bulunamadı","text":"Adresi kontrol edin veya sitenin istediğiniz bölümünü seçin.","nav":"Site bölümleri","services":"Tüm hizmetler","contact":"İletişim"},"en":{"title":"Page not found — Kot Remont","heading":"Page not found","text":"Check the address or choose the section of the site you need.","nav":"Site sections","services":"All services","contact":"Contact"},"uk":{"title":"Сторінку не знайдено — Кот Ремонт","heading":"Сторінку не знайдено","text":"Перевірте адресу або виберіть потрібний розділ сайту.","nav":"Розділи сайту","services":"Усі послуги","contact":"Контакти"},"kk":{"title":"Бет табылмады — Кот Ремонт","heading":"Бет табылмады","text":"Мекенжайды тексеріңіз немесе сайттың қажетті бөлімін таңдаңыз.","nav":"Сайт бөлімдері","services":"Барлық қызметтер","contact":"Байланыс"},"ky":{"title":"Бет табылган жок — Кот Ремонт","heading":"Бет табылган жок","text":"Даректи текшериңиз же сайттын керектүү бөлүмүн тандаңыз.","nav":"Сайттын бөлүмдөрү","services":"Бардык кызматтар","contact":"Байланыш"},"hy":{"title":"Էջը չի գտնվել — Kot Remont","heading":"Էջը չի գտնվել","text":"Ստուգեք հասցեն կամ ընտրեք կայքի անհրաժեշտ բաժինը։","nav":"Կայքի բաժիններ","services":"Բոլոր ծառայությունները","contact":"Կոնտակտներ"},"az":{"title":"Səhifə tapılmadı — Kot Remont","heading":"Səhifə tapılmadı","text":"Ünvanı yoxlayın və ya saytın lazımi bölməsini seçin.","nav":"Saytın bölmələri","services":"Bütün xidmətlər","contact":"Əlaqə"},"uz":{"title":"Sahifa topilmadi — Kot Remont","heading":"Sahifa topilmadi","text":"Manzilni tekshiring yoki saytning kerakli bo'limini tanlang.","nav":"Sayt bo'limlari","services":"Barcha xizmatlar","contact":"Kontaktlar"},"tg":{"title":"Саҳифа ёфт нашуд — Кот Ремонт","heading":"Саҳифа ёфт нашуд","text":"Нишониро санҷед ё бахши лозимии сайтро интихоб кунед.","nav":"Бахшҳои сайт","services":"Ҳамаи хизматҳо","contact":"Тамос"},"ar":{"title":"الصفحة غير موجودة — Kot Remont","heading":"الصفحة غير موجودة","text":"تحقق من العنوان أو اختر القسم المطلوب من الموقع.","nav":"أقسام الموقع","services":"جميع الخدمات","contact":"التواصل"},"fa":{"title":"صفحه پیدا نشد — Kot Remont","heading":"صفحه پیدا نشد","text":"آدرس را بررسی کنید یا بخش موردنظرتان را در سایت انتخاب کنید.","nav":"بخش‌های سایت","services":"همه خدمات","contact":"تماس"},"de":{"title":"Seite nicht gefunden — Kot Remont","heading":"Seite nicht gefunden","text":"Prüfen Sie die Adresse oder wählen Sie den gewünschten Bereich der Website.","nav":"Bereiche der Website","services":"Alle Leistungen","contact":"Kontakt"},"be":{"title":"Старонка не знойдзена — Кот Ремонт","heading":"Старонка не знойдзена","text":"Праверце адрас або выберыце патрэбны раздзел сайта.","nav":"Раздзелы сайта","services":"Усе паслугі","contact":"Кантакты"},"ka":{"title":"გვერდი ვერ მოიძებნა — Kot Remont","heading":"გვერდი ვერ მოიძებნა","text":"შეამოწმეთ მისამართი ან აირჩიეთ საიტის სასურველი განყოფილება.","nav":"საიტის განყოფილებები","services":"ყველა სერვისი","contact":"კონტაქტები"},"tk":{"title":"Sahypa tapylmady — Kot Remont","heading":"Sahypa tapylmady","text":"Salgyny barlaň ýa-da saýtyň gerek bölümni saýlaň.","nav":"Saýtyň bölümleri","services":"Ähli hyzmatlar","contact":"Aragatnaşyk"},"lt":{"title":"Puslapis nerastas — Kot Remont","heading":"Puslapis nerastas","text":"Patikrinkite adresą arba pasirinkite reikiamą svetainės skiltį.","nav":"Svetainės skiltys","services":"Visos paslaugos","contact":"Kontaktai"},"no":{"title":"Siden ble ikke funnet – Kot Remont","heading":"Siden ble ikke funnet","text":"Sjekk adressen eller velg ønsket del av nettstedet.","nav":"Nettstedets seksjoner","services":"Alle tjenester","contact":"Kontakt"},"sv":{"title":"Sidan hittades inte — Kot Remont","heading":"Sidan hittades inte","text":"Kontrollera adressen eller välj önskat avsnitt på webbplatsen.","nav":"Webbplatsens avsnitt","services":"Alla tjänster","contact":"Kontakt"},"da":{"title":"Siden blev ikke fundet — Kot Remont","heading":"Siden blev ikke fundet","text":"Kontrollér adressen, eller vælg den ønskede sektion på siden.","nav":"Sektioner på siden","services":"Alle ydelser","contact":"Kontakt"},"fi":{"title":"Sivua ei löytynyt — Kot Remont","heading":"Sivua ei löytynyt","text":"Tarkistakaa osoite tai valitkaa sivuston haluamanne osio.","nav":"Sivuston osiot","services":"Kaikki palvelut","contact":"Yhteystiedot"},"nl":{"title":"Pagina niet gevonden — Kot Remont","heading":"Pagina niet gevonden","text":"Controleer het adres of kies de gewenste sectie van de site.","nav":"Secties van de site","services":"Alle diensten","contact":"Contact"},"pl":{"title":"Nie znaleziono strony — Kot Remont","heading":"Nie znaleziono strony","text":"Sprawdź adres albo wybierz potrzebną sekcję serwisu.","nav":"Sekcje serwisu","services":"Wszystkie usługi","contact":"Kontakt"},"zh":{"title":"页面未找到 — Kot Remont","heading":"页面未找到","text":"请检查网址，或选择网站的相关版块。","nav":"网站版块","services":"全部服务","contact":"联系方式"}};
+        var rtl = ["ar","fa"];
+        var locale = location.pathname.split("/")[1].toLowerCase();
+        var copy = Object.prototype.hasOwnProperty.call(strings, locale) ? strings[locale] : null;
+        if (!copy) return;
+        var root = document.documentElement;
+        root.lang = locale;
+        root.dir = rtl.indexOf(locale) === -1 ? "ltr" : "rtl";
+        document.title = copy.title;
+        document.getElementById("heading").textContent = copy.heading;
+        document.getElementById("text").textContent = copy.text;
+        document.querySelector("nav").setAttribute("aria-label", copy.nav);
+        ["services", "contact"].forEach(function (key) {
+          var link = document.getElementById(key);
+          link.textContent = copy[key];
+          link.setAttribute("href", "/" + locale + "/" + key);
         });
       })();
     </script>
