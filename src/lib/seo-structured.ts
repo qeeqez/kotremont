@@ -1,34 +1,34 @@
 import {brand, contact} from "@/config/content";
-import {languageEnglishNames} from "@/config/identifiers";
+import {getServices} from "@/config/services";
 import {m} from "@/paraglide/messages.js";
 import {getLocale, locales} from "@/paraglide/runtime.js";
-import {getSocialImageUrl, localizedAbsoluteUrl, siteUrl} from "@/lib/seo";
+import {localizedAbsoluteUrl, siteUrl} from "@/lib/seo";
 
 const inLanguageByLocale: Record<string, string> = {
-  ru: "ru-RU",
-  tr: "tr-TR",
-  en: "en-US",
-  uk: "uk-UA",
-  kk: "kk-KZ",
-  ky: "ky-KG",
-  hy: "hy-AM",
-  az: "az-AZ",
-  uz: "uz-UZ",
-  tg: "tg-TJ",
-  ar: "ar-AR",
-  fa: "fa-IR",
-  de: "de-DE",
-  be: "be-BY",
-  ka: "ka-GE",
-  tk: "tk-TR",
-  lt: "lt-LT",
-  no: "no-NO",
-  sv: "sv-SE",
-  da: "da-DK",
-  fi: "fi-FI",
-  nl: "nl-NL",
-  pl: "pl-PL",
-  zh: "zh-CN",
+  ru: "ru",
+  tr: "tr",
+  en: "en",
+  uk: "uk",
+  kk: "kk",
+  ky: "ky",
+  hy: "hy",
+  az: "az",
+  uz: "uz",
+  tg: "tg",
+  ar: "ar",
+  fa: "fa",
+  de: "de",
+  be: "be",
+  ka: "ka",
+  tk: "tk",
+  lt: "lt",
+  no: "nb",
+  sv: "sv",
+  da: "da",
+  fi: "fi",
+  nl: "nl",
+  pl: "pl",
+  zh: "zh",
 };
 
 export function getInLanguage(locale: (typeof locales)[number] = getLocale()) {
@@ -38,9 +38,52 @@ export function getInLanguage(locale: (typeof locales)[number] = getLocale()) {
 const businessPhone = contact.telephone.slice(4);
 export const businessId = `${siteUrl}/#business`;
 
-// Derived from the canonical locale list + English names so adding a locale
-// to settings.json can never leave this list behind.
-const availableLanguages = locales.map((locale) => languageEnglishNames[locale] ?? locale);
+const turkeyCountry = {
+  "@type": "Country",
+  name: "Türkiye",
+  alternateName: ["Turkey"],
+};
+
+const antalyaAreas = ["Konyaaltı", "Hurma", "Lara", "Muratpaşa", "Kepez", "Döşemealtı", "Kundu", "Belek", "Kemer"] as const;
+
+function getAntalyaAreaServed() {
+  return [
+    {
+      "@type": "City",
+      name: "Antalya",
+      containedInPlace: {
+        "@type": "AdministrativeArea",
+        name: "Antalya Province",
+        containedInPlace: turkeyCountry,
+      },
+    },
+    ...antalyaAreas.map((name) => ({
+      "@type": "Place",
+      name,
+      containedInPlace: {
+        "@type": "AdministrativeArea",
+        name: "Antalya",
+        containedInPlace: turkeyCountry,
+      },
+    })),
+  ];
+}
+
+function getOfferCatalog(locale: (typeof locales)[number]) {
+  return {
+    "@type": "OfferCatalog",
+    name: m.services_catalog_title(),
+    itemListElement: getServices().map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.shortTitle,
+        description: service.description,
+        url: localizedAbsoluteUrl("/services/" + service.slug, locale),
+      },
+    })),
+  };
+}
 
 type ServiceStructuredDataInput = {
   slug: string;
@@ -51,6 +94,7 @@ type ServiceStructuredDataInput = {
 
 export function getServiceStructuredData(service: ServiceStructuredDataInput, locale: (typeof locales)[number] = getLocale()) {
   const canonical = localizedAbsoluteUrl("/services/" + service.slug, locale);
+  const inLanguage = getInLanguage(locale);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -60,18 +104,15 @@ export function getServiceStructuredData(service: ServiceStructuredDataInput, lo
         serviceType: service.shortTitle,
         description: service.description,
         url: canonical,
-        inLanguage: getInLanguage(locale),
+        inLanguage,
         provider: {"@id": businessId},
-        areaServed: {
-          "@type": "City",
-          name: "Antalya",
-          containedInPlace: {"@type": "Country", name: "Türkiye", alternateName: ["Turkey"]},
-        },
+        areaServed: getAntalyaAreaServed(),
       },
+      // Google retired FAQ rich results in May 2026; retained for AEO/LLM extraction.
       {
         "@type": "FAQPage",
         "@id": `${canonical}#faq`,
-        inLanguage: getInLanguage(locale),
+        inLanguage,
         mainEntity: service.questions.map(({question, answer}) => ({
           "@type": "Question",
           name: question,
@@ -91,40 +132,56 @@ export function getBusinessStructuredData() {
         "@type": "HomeAndConstructionBusiness",
         "@id": businessId,
         name: brand.name,
-        alternateName: "KotRemont",
+        alternateName: ["Kot Remont", "KotRemont"],
         url: siteUrl,
         description: m.seo_home_description(),
-        image: getSocialImageUrl(),
-        logo: [`${siteUrl}/logo.svg`, `${siteUrl}/icon.png`],
-        telephone: businessPhone,
-        areaServed: {
-          "@type": "City",
-          name: brand.city,
-          alternateName: "Antalya",
-          containedInPlace: {"@type": "Country", name: brand.country, alternateName: ["Türkiye", "Turkey"]},
+        image: [
+          `${siteUrl}/services-media/renovation-hero.webp`,
+          `${siteUrl}/services-media/finished-bathroom.webp`,
+          `${siteUrl}/services-media/fitted-kitchen.webp`,
+        ],
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteUrl}/icon.png`,
+          width: 512,
+          height: 512,
         },
+        telephone: businessPhone,
+        areaServed: getAntalyaAreaServed(),
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "customer service",
           telephone: businessPhone,
           url: contact.whatsapp,
-          availableLanguage: availableLanguages,
+          availableLanguage: ["Russian"],
         },
         address: {
           "@type": "PostalAddress",
           addressLocality: "Antalya",
+          addressRegion: "Antalya",
           addressCountry: "TR",
         },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 36.8969,
+          longitude: 30.7133,
+        },
+        hasOfferCatalog: getOfferCatalog(locale),
         sameAs: [contact.instagram, contact.telegram],
       },
-      {
-        "@type": "WebSite",
-        "@id": `${siteUrl}/#website`,
-        url: siteUrl,
-        name: brand.name,
-        inLanguage: getInLanguage(locale),
-        publisher: {"@id": businessId},
-      },
     ],
+  };
+}
+
+export function getWebsiteStructuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    url: `${siteUrl}/`,
+    name: brand.name,
+    alternateName: ["Kot Remont", "KotRemont"],
+    inLanguage: "ru",
+    publisher: {"@id": businessId},
   };
 }

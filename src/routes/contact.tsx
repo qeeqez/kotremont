@@ -32,6 +32,12 @@ function Contact() {
           </h2>
           <ContactOptions />
           <p className="contact-note">{m.contact_note()}</p>
+          <dl className="company-terms mt-5">
+            <div>
+              <dt>{m.service_area_exclusivity_title()}</dt>
+              <dd>{m.service_area_exclusivity_text()}</dd>
+            </div>
+          </dl>
         </section>
         <aside className="dark-panel contact-quote" aria-labelledby="contact-quote-title">
           <h2 id="contact-quote-title">{m.contact_quote_title()}</h2>

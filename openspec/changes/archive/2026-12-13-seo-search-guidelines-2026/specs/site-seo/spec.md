@@ -1,0 +1,105 @@
+# Spec Delta: site-seo
+
+## MODIFIED Requirements
+
+### Requirement: Provide landing-page search and social metadata
+
+Each indexable page SHALL render a distinct title, description (<=160 characters in all locales), canonical URL, complete Open Graph metadata (including all configured `og:locale:alternate` tags), and a localized 1200x630 `og-image-{locale}.png` with matching alt text and dimensions.
+
+#### Scenario: Landing page is shared
+
+- **WHEN** a supported search or social crawler reads the landing page
+- **THEN** it finds the page's title, description, canonical absolute URL, all 23 `og:locale:alternate` meta tags, and a localized 1200x630 social image URL
+
+#### Scenario: An interior page is shared
+
+- **WHEN** a supported search or social crawler reads an indexable company page other than the homepage
+- **THEN** it finds the page's title, description, canonical absolute URL, and absolute localized social image URL
+
+#### Scenario: Search titles distinguish indexable pages
+
+- **WHEN** a crawler compares the titles of the indexable company pages
+- **THEN** each page has one distinct localized title identifying its primary purpose and Antalya, Türkiye location
+- **AND** the matching Open Graph and Twitter titles describe the same page
+
+#### Scenario: Social image metadata is complete and truthful
+
+- **WHEN** a crawler reads the social card metadata of any indexable page
+- **THEN** it finds `og:image:alt` and `twitter:image:alt` describing the preview image
+- **AND** the declared `og:image:width`/`og:image:height` (1200x630) match the actual per-locale localized `og-image-*.png` assets
+
+#### Scenario: Meta descriptions stay within SERP snippet bounds
+
+- **WHEN** all 24 locale catalogs are checked for SEO and service meta descriptions
+- **THEN** no description exceeds 160 characters
+
+### Requirement: Publish truthful business structured data
+
+The site SHALL expose JSON-LD using only verified business facts without inventing a street address, opening hours, or ratings. `WebSite` SHALL appear only on the root homepage with `alternateName`. `HomeAndConstructionBusiness` SHALL declare a single PNG `ImageObject` `logo`, real service photography `image`, `availableLanguage: ["Russian"]`, language-only BCP-47 `inLanguage`, `hasOfferCatalog`, and Antalya Province `areaServed` + `geo`.
+
+#### Scenario: Business data is rendered
+
+- **WHEN** a crawler reads an indexable page
+- **THEN** it finds valid `HomeAndConstructionBusiness` JSON-LD with the business name, Antalya Province service area in Türkiye, `availableLanguage: ["Russian"]`, single PNG `ImageObject` logo, `hasOfferCatalog`, and social profiles
+- **AND** `WebSite` JSON-LD with `name` and `alternateName` is emitted only on the domain root homepage `https://kotremont.com/`
+- **AND** `inLanguage` uses valid language-only BCP-47 tags (e.g. `ru`, `en`, `ar`, `tk`, `nb`)
+
+### Requirement: Publish local service coverage and task-specific content
+
+The site SHALL identify Antalya and nearby Antalya Province areas in Türkiye, state clearly across all 24 locales that on-site work is performed exclusively in Antalya and nearby areas in Türkiye, and publish concrete renovation descriptions and factual buyer Q&As grounded strictly in verified company facts.
+
+#### Scenario: A visitor searches by area
+
+- **WHEN** a visitor reads the homepage or prepares an inquiry on the contact page in any locale
+- **THEN** they can find Hurma, Lara, Konyaaltı, Kepez, and Döşemealtı (Antalya, Türkiye) plus an explicit notice that on-site work is performed exclusively in Antalya and nearby areas in Türkiye
+
+#### Scenario: A visitor searches for a particular repair
+
+- **WHEN** a visitor opens a service detail page
+- **THEN** its search title and visible headings identify specific jobs appropriate to the category
+- **AND** descriptive links connect the visitor to complementary service pages
+- **AND** expanded factual buyer Q&As cover work scope, estimates, wholesale materials, payment, and warranty up to 24 months
+
+### Requirement: Emit locale-aware canonical and hreflang metadata
+
+Each indexable page SHALL render a non-trailing-slash canonical link (or `/` for root) plus `hreflang` alternates for every configured locale and `x-default`, with valid `og:locale` (including `tk_TM` and `nb_NO`) and `og:url`.
+
+#### Scenario: Crawler reads alternates
+
+- **WHEN** a crawler reads any indexable page
+- **THEN** it finds `rel="canonical"` pointing at its non-trailing-slash canonical URL in the same language, one `rel="alternate" hreflang="..."` link per locale, an `x-default` link to the unprefixed Russian URL, and a valid `og:locale` (`tk_TM` for Turkmen, `nb_NO` for Norwegian)
+
+#### Scenario: Document language matches locale
+
+- **WHEN** a page is server-rendered
+- **THEN** `<html lang>` equals the resolved locale (e.g. `ru`)
+
+### Requirement: Expose language alternatives without JavaScript
+
+The footer language switcher SHALL render a static crawlable `<noscript>` fallback and interactive dialog linking to every supported locale using canonical non-trailing-slash paths so no language link triggers a redirect.
+
+#### Scenario: A crawler without JavaScript reads the footer
+
+- **WHEN** a crawler parses any server-rendered page with scripting disabled
+- **THEN** it finds a `<noscript>` list linking to each supported locale with matching `hreflang` and `lang` attributes and canonical non-trailing-slash paths (e.g. `/en`, not `/en/`)
+
+## ADDED Requirements
+
+### Requirement: Redirect retired blog paths in a single hop without 404s
+
+Retired `/blog` and `/{locale}/blog` paths SHALL redirect permanently with HTTP 308 directly to the canonical home URL for that locale (`/` for base locale `ru`, `/{locale}` without trailing slash for all other locales).
+
+#### Scenario: A crawler requests retired blog URLs
+
+- **WHEN** a client requests `/ru/blog` or `/ru/blog/`
+- **THEN** the edge responds with HTTP 308 directly to `/`
+- **AND** requests to `/{locale}/blog` for any non-base locale respond with HTTP 308 directly to `/{locale}` without a trailing-slash hop
+
+### Requirement: Serve a crisp multi-size favicon
+
+The site SHALL serve a multi-size full-color `/favicon.ico` (16x16, 32x32, and 48x48) alongside `/icon.png`.
+
+#### Scenario: Browser or crawler fetches favicon.ico
+
+- **WHEN** a crawler requests `/favicon.ico`
+- **THEN** it receives a valid multi-size full-color ICO containing 16x16, 32x32, and 48x48 images

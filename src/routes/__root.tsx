@@ -1,9 +1,9 @@
 // src/routes/__root.tsx
 import type {ReactNode} from "react";
-import {Outlet, createRootRoute, HeadContent, Scripts} from "@tanstack/react-router";
+import {Outlet, createRootRoute, HeadContent, Scripts, useMatches} from "@tanstack/react-router";
 import {TanStackDevtools} from "@tanstack/react-devtools";
 import {TanStackRouterDevtoolsPanel} from "@tanstack/react-router-devtools";
-import {serializeJsonLd} from "@/lib/seo";
+import {getOgLocaleAlternates, serializeJsonLd} from "@/lib/seo";
 import {getBusinessStructuredData} from "@/lib/seo-structured";
 import {m} from "@/paraglide/messages.js";
 import {getLocale, getTextDirection, localizeHref} from "../paraglide/runtime.js";
@@ -73,10 +73,18 @@ function RootComponent() {
 }
 
 function RootDocument({children}: Readonly<{children: ReactNode}>) {
+  const matches = useMatches();
+  const isNotFound = matches.some((match) => match.status === "notFound" || match.routeId === "/$");
+  const locale = getLocale();
+  const ogAlternates = isNotFound ? [] : getOgLocaleAlternates(locale);
+
   return (
-    <html lang={getLocale()} dir={getTextDirection()}>
+    <html lang={locale} dir={getTextDirection()}>
       <head>
         <HeadContent />
+        {ogAlternates.map((alternate) => (
+          <meta key={alternate} property="og:locale:alternate" content={alternate} />
+        ))}
       </head>
       <body>
         {children}

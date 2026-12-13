@@ -30,6 +30,8 @@ function interiorService(page: ReturnType<typeof getServicePageContent>, groups:
     questions: [
       {question: m.service_interior_q1(), answer: m.service_interior_a1()},
       {question: m.service_interior_q2(), answer: m.service_interior_a2()},
+      {question: m.service_interior_q3(), answer: m.service_interior_a3()},
+      {question: m.service_interior_q4(), answer: m.service_interior_a4()},
     ],
   };
 }
@@ -47,6 +49,8 @@ function exteriorService(page: ReturnType<typeof getServicePageContent>, groups:
     questions: [
       {question: m.service_exterior_q1(), answer: m.service_exterior_a1()},
       {question: m.service_exterior_q2(), answer: m.service_exterior_a2()},
+      {question: m.service_exterior_q3(), answer: m.service_exterior_a3()},
+      {question: m.service_exterior_q4(), answer: m.service_exterior_a4()},
     ],
   };
 }
@@ -64,6 +68,8 @@ function fabricationService(page: ReturnType<typeof getServicePageContent>, grou
     questions: [
       {question: m.service_fabrication_q1(), answer: m.service_fabrication_a1()},
       {question: m.service_fabrication_q2(), answer: m.service_fabrication_a2()},
+      {question: m.service_fabrication_q3(), answer: m.service_fabrication_a3()},
+      {question: m.service_fabrication_q4(), answer: m.service_fabrication_a4()},
     ],
   };
 }
@@ -81,6 +87,8 @@ function handymanService(page: ReturnType<typeof getServicePageContent>, groups:
     questions: [
       {question: m.service_handyman_q1(), answer: m.service_handyman_a1()},
       {question: m.service_handyman_q2(), answer: m.service_handyman_a2()},
+      {question: m.service_handyman_q3(), answer: m.service_handyman_a3()},
+      {question: m.service_handyman_q4(), answer: m.service_handyman_a4()},
     ],
   };
 }
@@ -98,6 +106,8 @@ function odorRemovalService(page: ReturnType<typeof getServicePageContent>, grou
     questions: [
       {question: m.service_odor_q1(), answer: m.service_odor_a1()},
       {question: m.service_odor_q2(), answer: m.service_odor_a2()},
+      {question: m.service_odor_q3(), answer: m.service_odor_a3()},
+      {question: m.service_odor_q4(), answer: m.service_odor_a4()},
     ],
   };
 }

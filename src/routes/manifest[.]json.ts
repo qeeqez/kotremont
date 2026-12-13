@@ -1,13 +1,14 @@
 import {createFileRoute} from "@tanstack/react-router";
+import {normalizeLocalizedHref} from "../lib/seo";
 import {m} from "../paraglide/messages.js";
-import {getLocale, localizeHref} from "../paraglide/runtime.js";
+import {getLocale} from "../paraglide/runtime.js";
 
 export const Route = createFileRoute("/manifest.json")({
   server: {
     handlers: {
       GET: () => {
         const locale = getLocale();
-        const startUrl = localizeHref("/", {locale});
+        const startUrl = normalizeLocalizedHref("/", locale);
         return new Response(
           JSON.stringify({
             short_name: m.manifest_short(),
@@ -26,12 +27,12 @@ export const Route = createFileRoute("/manifest.json")({
               {
                 name: m.manifest_shortcut_services(),
                 short_name: m.manifest_shortcut_services_short(),
-                url: localizeHref("/services", {locale}),
+                url: normalizeLocalizedHref("/services", locale),
               },
               {
                 name: m.manifest_shortcut_contact(),
                 short_name: m.manifest_shortcut_contact_short(),
-                url: localizeHref("/contact", {locale}),
+                url: normalizeLocalizedHref("/contact", locale),
               },
             ],
             display: "standalone",

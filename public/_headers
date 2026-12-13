@@ -33,9 +33,25 @@
 /llms.txt
   Cache-Control: public, max-age=3600, must-revalidate
   Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
+/llms-full.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
 /*/llms.txt
   Cache-Control: public, max-age=3600, must-revalidate
   Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
+/*/llms-full.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
+# Single splat matches across `/` in Cloudflare _headers, covering /index.md,
+# /services/*.md, and /*/services/*.md in one rule without duplicate Cache-Control.
+/*.md
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex, follow
 
 # Safe global security headers for every static response, including
 # prerendered HTML. No Content-Security-Policy: the app ships inline

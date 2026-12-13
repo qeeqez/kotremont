@@ -21,7 +21,7 @@ check("settings has 24 locales with ru base", locales.length === 24 && settings.
 const messageFiles = readdirSync(join(root, "messages")).filter((file) => file.endsWith(".json"));
 check(
   "message files match locales",
-  messageFiles.length === locales.length && locales.every((code) => existsSync(join(root, "messages", `${code}.json`))),
+  messageFiles.length === locales.length && locales.every((code) => existsSync(join(root, "messages", `${code}.json`)))
 );
 const baseKeys = Object.keys(JSON.parse(read("messages/ru.json")));
 for (const code of locales) {
@@ -47,13 +47,25 @@ const footer = read("src/components/layout/Footer.tsx");
 
 const ogKeys = blockKeys(seo, "ogLocaleByLocale");
 check("ogLocaleByLocale covers all locales", ogKeys.length === locales.length && locales.every((code) => ogKeys.includes(code)));
-for (const [, code, value] of seo.matchAll(/^\s*(\w+): "([A-Za-z_]+)",?$/gm)) {
-  if (ogKeys.includes(code) && !/^[a-z]{2,3}_[A-Z]{2}$/.test(value)) check("og:locale format", false, `${code}=${value}`);
+const ogEntries = Object.fromEntries([...seo.matchAll(/^\s*(\w+): "([A-Za-z_]+)",?$/gm)].map(([, code, value]) => [code, value]));
+for (const code of ogKeys) {
+  if (!/^[a-z]{2,3}_[A-Z]{2}$/.test(ogEntries[code] ?? "")) check("og:locale format", false, `${code}=${ogEntries[code]}`);
 }
+check("ogLocaleByLocale uses tk_TM and nb_NO", ogEntries.tk === "tk_TM" && ogEntries.no === "nb_NO");
 console.log("ok: og:locale values are language_TERRITORY");
 
 const inLangKeys = blockKeys(structured, "inLanguageByLocale");
 check("inLanguageByLocale covers all locales", inLangKeys.length === locales.length && locales.every((code) => inLangKeys.includes(code)));
+const inLangEntries = Object.fromEntries(
+  [...structured.matchAll(/^\s*(\w+): "([A-Za-z-]+)",?$/gm)].map(([, code, value]) => [code, value])
+);
+for (const code of inLangKeys) {
+  const expected = code === "no" ? "nb" : code;
+  if (!/^[a-z]{2,3}$/.test(inLangEntries[code] ?? "") || inLangEntries[code] !== expected) {
+    check("inLanguage language-only BCP-47", false, `${code}=${inLangEntries[code]} (expected ${expected})`);
+  }
+}
+console.log("ok: inLanguage values are valid language-only BCP-47 tags");
 
 const namesKeys = blockKeys(identifiers, "languageEnglishNames");
 check("languageEnglishNames covers all locales", namesKeys.length === locales.length && locales.every((code) => namesKeys.includes(code)));
@@ -77,18 +89,19 @@ const sitemapOk =
     // The base locale route intentionally renders via the baseLocale
     // constant so it follows a future base change; the rest use literals.
     return code === settingsBase
-      ? body.includes('renderLocaleSitemap(baseLocale)') || body.includes(`renderLocaleSitemap("${code}")`)
+      ? body.includes("renderLocaleSitemap(baseLocale)") || body.includes(`renderLocaleSitemap("${code}")`)
       : body.includes(`renderLocaleSitemap("${code}")`);
   });
 check("sitemap routes cover all locales with matching arg", sitemapOk);
 
 const redirects = read("public/_redirects");
-const redirectLocales = [...new Set([...redirects.matchAll(/^\/([a-z]{2})\/blog /gm)].map(([, code]) => code))];
-check(
-  "blog redirects cover all locales",
-  redirectLocales.length === locales.length && locales.every((code) => redirectLocales.includes(code)),
-);
-check("root blog redirects present", Boolean(redirects.match(/^\/blog /m)) && Boolean(redirects.match(/^\/blog\/ /m)));
+const expectedRedirectTarget = (code) => (code === settingsBase ? "/" : `/${code}`);
+const missingRedirects = locales.filter((code) => {
+  const target = expectedRedirectTarget(code);
+  return !redirects.includes(`/${code}/blog ${target} 308`) || !redirects.includes(`/${code}/blog/ ${target} 308`);
+});
+check("blog redirects cover all locales without trailing slash", missingRedirects.length === 0, missingRedirects.join(", "));
+check("root blog redirects present", redirects.includes("/blog / 308") && redirects.includes("/blog/ / 308"));
 
 if (failures.length > 0) {
   console.error(`\n${failures.length} locale check(s) failed:`);
