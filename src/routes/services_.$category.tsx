@@ -24,15 +24,21 @@ export const Route = createFileRoute("/services_/$category")({
         description: loaderData.description,
         path: "/services/" + loaderData.slug,
       }),
-      scripts: [
-        {type: "application/ld+json", children: serializeJsonLd(getServiceStructuredData(loaderData))},
-        {
-          type: "application/ld+json",
-          children: serializeJsonLd(
-            getBreadcrumbStructuredData(getBreadcrumbItems({name: loaderData.title, path: "/services/" + loaderData.slug}, "services"))
-          ),
-        },
-      ],
+      ...(import.meta.env.SSR
+        ? {
+            scripts: [
+              {type: "application/ld+json", children: serializeJsonLd(getServiceStructuredData(loaderData))},
+              {
+                type: "application/ld+json",
+                children: serializeJsonLd(
+                  getBreadcrumbStructuredData(
+                    getBreadcrumbItems({name: loaderData.title, path: "/services/" + loaderData.slug}, "services")
+                  )
+                ),
+              },
+            ],
+          }
+        : {}),
     };
   },
   component: ServiceDetails,

@@ -13,12 +13,18 @@ export const Route = createFileRoute("/services")({
       description: m.seo_services_description(),
       path: "/services",
     }),
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: serializeJsonLd(getBreadcrumbStructuredData(getBreadcrumbItems({name: m.services_intro_title(), path: "/services"}))),
-      },
-    ],
+    ...(import.meta.env.SSR
+      ? {
+          scripts: [
+            {
+              type: "application/ld+json",
+              children: serializeJsonLd(
+                getBreadcrumbStructuredData(getBreadcrumbItems({name: m.services_intro_title(), path: "/services"}))
+              ),
+            },
+          ],
+        }
+      : {}),
   }),
   component: Services,
 });

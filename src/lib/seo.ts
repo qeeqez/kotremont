@@ -108,6 +108,12 @@ type SeoMetadataOptions = {
 };
 
 export function createSeoMetadata({title, description, path}: SeoMetadataOptions) {
+  if (!import.meta.env.SSR) {
+    return {
+      meta: [{title}, {name: "description", content: description}],
+      links: [],
+    };
+  }
   const locale = getLocale();
   const localizedUrl = localizedAbsoluteUrl(path, locale);
   const ogLocale = ogLocaleByLocale[locale] ?? locale;
