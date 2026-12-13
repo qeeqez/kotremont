@@ -32,7 +32,7 @@ function Contact() {
           </h2>
           <ContactOptions />
           <p className="contact-note">{m.contact_note()}</p>
-          <dl className="company-terms mt-5">
+          <dl className="company-terms contact-terms">
             <div>
               <dt>{m.service_area_exclusivity_title()}</dt>
               <dd>{m.service_area_exclusivity_text()}</dd>
