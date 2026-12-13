@@ -157,14 +157,12 @@ export function getBusinessStructuredData() {
         },
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Antalya",
-          addressRegion: "Antalya",
-          addressCountry: "TR",
+          ...contact.postalAddress,
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 36.8969,
-          longitude: 30.7133,
+          latitude: 36.8525,
+          longitude: 30.611,
         },
         hasMap: contact.googleMapsCid,
         hasOfferCatalog: getOfferCatalog(locale),

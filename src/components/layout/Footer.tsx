@@ -151,6 +151,7 @@ export function Footer() {
             <p>
               <MapPin size={17} aria-hidden="true" /> {m.footer_location({city: brand.city, country: brand.country})}
             </p>
+            <p>{contact.address}</p>
           </div>
           <nav className="footer-links" aria-label={m.footer_nav_label()}>
             {getNavigation().map(({to, label}) => (
