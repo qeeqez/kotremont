@@ -2,8 +2,8 @@
 
 ## 1. Decouple Service Catalog from Entry Bundle
 
-- [ ] 1.1 Add `illustrationSrc` to `ServiceSummary` in `src/config/services.ts` and switch `src/components/ServiceDirectory.tsx` to `getServiceSummaries()`.
-- [ ] 1.2 Lazy-import `getServiceBySlug` inside `/services/$category` route `loader` in `src/routes/services_.$category.tsx` and verify `service-work-groups.ts` and `service-page-content.ts` no longer appear in `index-*.js.map`.
+- [x] 1.1 Add `illustrationSrc` to `ServiceSummary` in `src/config/services.ts` and switch `src/components/ServiceDirectory.tsx` to `getServiceSummaries()`.
+- [x] 1.2 Lazy-import `getServiceBySlug` inside `/services/$category` route `loader` in `src/routes/services_.$category.tsx` and verify `service-work-groups.ts` and `service-page-content.ts` no longer appear in `index-*.js.map`.
 
 ## 2. Exclude SSR-Only SEO & JSON-LD from Client Bundles
 

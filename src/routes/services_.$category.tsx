@@ -4,13 +4,14 @@ import {NotFound} from "@/components/NotFound";
 import {PageIntro} from "@/components/PageIntro";
 import {WhatsAppLink} from "@/components/ContactActions";
 import {ContentImage} from "@/components/ContentImage";
-import {getServiceBySlug, type Service} from "@/config/services";
+import type {Service} from "@/config/services";
 import {createSeoMetadata, getBreadcrumbItems, getBreadcrumbStructuredData, getNotFoundSeo, serializeJsonLd} from "@/lib/seo";
 import {getServiceStructuredData} from "@/lib/seo-structured";
 import {m} from "@/paraglide/messages.js";
 
 export const Route = createFileRoute("/services_/$category")({
-  loader: ({params}) => {
+  loader: async ({params}) => {
+    const {getServiceBySlug} = await import("@/config/services");
     const service = getServiceBySlug(params.category);
     if (!service) throw notFound();
     return service;

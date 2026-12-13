@@ -1,5 +1,5 @@
 import {brand, contact} from "@/config/content";
-import {getServiceSummaries} from "@/config/services";
+import {getServiceSummaries} from "@/config/service-summaries";
 import {m} from "@/paraglide/messages.js";
 import {getLocale, locales} from "@/paraglide/runtime.js";
 import {localizedAbsoluteUrl, siteUrl} from "@/lib/seo";
