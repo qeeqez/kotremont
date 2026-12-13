@@ -45,6 +45,7 @@ export const Route = createRootRoute({
         href: localizeHref("/manifest.json"),
       },
       {rel: "icon", href: "/favicon.ico"},
+      {rel: "icon", type: "image/svg+xml", href: "/logo.svg"},
     ],
     scripts: import.meta.env.SSR ? [{type: "application/ld+json", children: serializeJsonLd(getBusinessStructuredData())}] : [],
   }),

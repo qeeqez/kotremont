@@ -44,6 +44,7 @@ const html = `<!doctype html>
     <meta name="robots" content="noindex" />
     <title>${messages.fallback404_title}</title>
     <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <style>
       :root {
         background: #fbfaf7;
