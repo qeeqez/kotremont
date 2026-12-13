@@ -174,10 +174,6 @@ main:focus {
   place-items: center;
   width: 46px;
 }
-.brand-mark svg {
-  width: 100%;
-  height: auto;
-}
 
 .primary-nav {
   grid-area: 1 / 2;

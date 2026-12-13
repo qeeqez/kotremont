@@ -1,6 +1,5 @@
 import {Phone} from "lucide-react";
 import {Link} from "@tanstack/react-router";
-import LogoMark from "@/assets/logo.svg?component";
 import {getContactChannels} from "@/components/ContactActions";
 import {brand, contact} from "@/config/content";
 import {getNavigation} from "@/config/navigation";
@@ -10,7 +9,7 @@ export function BrandLink() {
   return (
     <Link className="brand" to="/">
       <span className="brand-mark">
-        <LogoMark width={48} height={36} aria-hidden="true" />
+        <img src="/logo.svg" width="48" height="36" fetchPriority="low" alt="" />
       </span>
       <span>{brand.name}</span>
     </Link>
