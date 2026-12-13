@@ -46,7 +46,7 @@ export const Route = createRootRoute({
       },
       {rel: "icon", href: "/favicon.ico"},
     ],
-    scripts: [{type: "application/ld+json", children: serializeJsonLd(getBusinessStructuredData())}],
+    scripts: import.meta.env.SSR ? [{type: "application/ld+json", children: serializeJsonLd(getBusinessStructuredData())}] : [],
   }),
   component: RootComponent,
   notFoundComponent: NotFound,
@@ -76,15 +76,14 @@ function RootDocument({children}: Readonly<{children: ReactNode}>) {
   const matches = useMatches();
   const isNotFound = matches.some((match) => match.status === "notFound" || match.routeId === "/$");
   const locale = getLocale();
-  const ogAlternates = isNotFound ? [] : getOgLocaleAlternates(locale);
+  const ogAlternates = !import.meta.env.SSR || isNotFound ? [] : getOgLocaleAlternates(locale);
 
   return (
     <html lang={locale} dir={getTextDirection()}>
       <head>
         <HeadContent />
-        {ogAlternates.map((alternate) => (
-          <meta key={alternate} property="og:locale:alternate" content={alternate} />
-        ))}
+        {import.meta.env.SSR &&
+          ogAlternates.map((alternate) => <meta key={alternate} property="og:locale:alternate" content={alternate} />)}
       </head>
       <body>
         {children}

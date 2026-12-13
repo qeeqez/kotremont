@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
       fetchPriority: "high" as const,
     };
     const links = [...seo.links, preloadHero];
-    if (getLocale() !== baseLocale) return {...seo, links};
+    if (!import.meta.env.SSR || getLocale() !== baseLocale) return {...seo, links};
     return {
       ...seo,
       links,

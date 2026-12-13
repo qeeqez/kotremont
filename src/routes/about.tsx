@@ -9,12 +9,16 @@ import {m} from "@/paraglide/messages.js";
 export const Route = createFileRoute("/about")({
   head: () => ({
     ...createSeoMetadata({title: m.seo_about_title(), description: m.seo_about_description(), path: "/about"}),
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: serializeJsonLd(getBreadcrumbStructuredData(getBreadcrumbItems({name: m.about_intro_title(), path: "/about"}))),
-      },
-    ],
+    ...(import.meta.env.SSR
+      ? {
+          scripts: [
+            {
+              type: "application/ld+json",
+              children: serializeJsonLd(getBreadcrumbStructuredData(getBreadcrumbItems({name: m.about_intro_title(), path: "/about"}))),
+            },
+          ],
+        }
+      : {}),
   }),
   component: About,
 });

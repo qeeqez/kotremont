@@ -13,12 +13,16 @@ export const Route = createFileRoute("/contact")({
       description: m.seo_contact_description(),
       path: "/contact",
     }),
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: serializeJsonLd(getBreadcrumbStructuredData(getBreadcrumbItems({name: m.contact_intro_title(), path: "/contact"}))),
-      },
-    ],
+    ...(import.meta.env.SSR
+      ? {
+          scripts: [
+            {
+              type: "application/ld+json",
+              children: serializeJsonLd(getBreadcrumbStructuredData(getBreadcrumbItems({name: m.contact_intro_title(), path: "/contact"}))),
+            },
+          ],
+        }
+      : {}),
   }),
   component: Contact,
 });
