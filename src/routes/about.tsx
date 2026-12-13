@@ -80,6 +80,9 @@ function CompanyTerms() {
           <a className="text-link" href={contact.instagram}>
             {m.about_proof_instagram()} <ArrowUpRight size={18} aria-hidden="true" />
           </a>
+          <a className="text-link" href={contact.googleMaps}>
+            Google Maps <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
           <Link className="text-link" to="/reviews">
             {m.about_proof_reviews()} <ArrowRight size={18} aria-hidden="true" />
           </Link>

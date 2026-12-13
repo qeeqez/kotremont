@@ -23,6 +23,8 @@ export const contact = {
   whatsapp: "https://wa.me/905314577870",
   telegram: "https://t.me/vladimirsosnovsky",
   instagram: "https://www.instagram.com/kotremontantalya/",
+  googleMaps: "https://maps.app.goo.gl/TUCrzG6tNkgDpFiXA",
+  googleMapsCid: "https://www.google.com/maps?cid=13455211009433378057",
 };
 
 export function getCompanyTerms() {
