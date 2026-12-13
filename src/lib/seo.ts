@@ -24,7 +24,7 @@ const ogLocaleByLocale: Record<string, string> = {
   de: "de_DE",
   be: "be_BY",
   ka: "ka_GE",
-  tk: "tk_TR",
+  tk: "tk_TM",
   lt: "lt_LT",
   no: "nb_NO",
   sv: "sv_SE",
@@ -34,6 +34,20 @@ const ogLocaleByLocale: Record<string, string> = {
   pl: "pl_PL",
   zh: "zh_CN",
 };
+
+export function normalizeLocalizedHref(path: string, locale: (typeof locales)[number] = getLocale()) {
+  const localized = localizeHref(path, {locale});
+  if (localized.startsWith("/")) {
+    const url = new URL(localized, siteUrl);
+    url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+    return `${url.pathname}${url.search}${url.hash}`;
+  }
+  return localized;
+}
+
+export function getOgLocaleAlternates(locale: (typeof locales)[number] = getLocale()) {
+  return locales.filter((alternate) => alternate !== locale).map((alternate) => ogLocaleByLocale[alternate] ?? alternate);
+}
 
 export function localizedAbsoluteUrl(path: string, locale: (typeof locales)[number] = getLocale()) {
   const href = locale === baseLocale ? path : localizeHref(path, {locale});
@@ -105,9 +119,6 @@ export function createSeoMetadata({title, description, path}: SeoMetadataOptions
       {property: "og:site_name", content: brand.name},
       {property: "og:type", content: "website"},
       {property: "og:locale", content: ogLocale},
-      ...locales
-        .filter((alternate) => alternate !== locale)
-        .map((alternate) => ({property: "og:locale:alternate", content: ogLocaleByLocale[alternate] ?? alternate})),
       {property: "og:title", content: title},
       {property: "og:description", content: description},
       {property: "og:url", content: localizedUrl},

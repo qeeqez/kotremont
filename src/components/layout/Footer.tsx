@@ -5,8 +5,9 @@ import {BrandLink} from "@/components/layout/Header";
 import {brand, contact} from "@/config/content";
 import {getNavigation} from "@/config/navigation";
 import {languageEnglishNames} from "@/config/identifiers";
+import {normalizeLocalizedHref} from "@/lib/seo";
 import {m} from "@/paraglide/messages.js";
-import {getLocale, getTextDirection, locales, localizeHref} from "@/paraglide/runtime.js";
+import {getLocale, getTextDirection, locales} from "@/paraglide/runtime.js";
 
 function languageName(locale: (typeof locales)[number]) {
   const names = {
@@ -48,7 +49,7 @@ function LanguageNoscriptFallback() {
       <ul className="footer-languages-noscript">
         {sortedLocales.map((locale) => (
           <li key={locale}>
-            <a href={localizeHref("/", {locale})} lang={locale} {...{hreflang: locale}}>
+            <a href={normalizeLocalizedHref("/", locale)} lang={locale} {...{hreflang: locale}}>
               {languageName(locale)}
             </a>
           </li>
@@ -127,7 +128,7 @@ function LanguageList({query, current, href}: {query: string; current: (typeof l
           </li>
         ) : (
           <li key={locale}>
-            <a className="language-option" href={localizeHref(href, {locale})} lang={locale} {...{hreflang: locale}}>
+            <a className="language-option" href={normalizeLocalizedHref(href, locale)} lang={locale} {...{hreflang: locale}}>
               <span className="language-native" dir={getTextDirection()}>
                 {languageName(locale)}
               </span>

@@ -6,58 +6,59 @@
 #   www.kotremont.com is canonicalized to https://kotremont.com by a
 #   Cloudflare dashboard Redirect Rule.
 # - /blog is retired. The rules below are the edge source of truth and
-#   preserve the request locale (e.g. /tr/blog → /tr/ with a 308).
+#   preserve the request locale without trailing slashes (e.g. /ru/blog → /
+#   and /tr/blog → /tr with a 308).
 #   src/routes/blog.tsx mirrors the same redirect for in-app (SPA)
 #   client-side navigation, where edge rules never run.
 # When adding a locale, add its two /blog rules here.
 
 /blog / 308
 /blog/ / 308
-/ru/blog /ru/ 308
-/ru/blog/ /ru/ 308
-/tr/blog /tr/ 308
-/tr/blog/ /tr/ 308
-/en/blog /en/ 308
-/en/blog/ /en/ 308
-/uk/blog /uk/ 308
-/uk/blog/ /uk/ 308
-/kk/blog /kk/ 308
-/kk/blog/ /kk/ 308
-/ky/blog /ky/ 308
-/ky/blog/ /ky/ 308
-/hy/blog /hy/ 308
-/hy/blog/ /hy/ 308
-/az/blog /az/ 308
-/az/blog/ /az/ 308
-/uz/blog /uz/ 308
-/uz/blog/ /uz/ 308
-/tg/blog /tg/ 308
-/tg/blog/ /tg/ 308
-/ar/blog /ar/ 308
-/ar/blog/ /ar/ 308
-/fa/blog /fa/ 308
-/fa/blog/ /fa/ 308
-/de/blog /de/ 308
-/de/blog/ /de/ 308
-/be/blog /be/ 308
-/be/blog/ /be/ 308
-/ka/blog /ka/ 308
-/ka/blog/ /ka/ 308
-/tk/blog /tk/ 308
-/tk/blog/ /tk/ 308
-/lt/blog /lt/ 308
-/lt/blog/ /lt/ 308
-/no/blog /no/ 308
-/no/blog/ /no/ 308
-/sv/blog /sv/ 308
-/sv/blog/ /sv/ 308
-/da/blog /da/ 308
-/da/blog/ /da/ 308
-/fi/blog /fi/ 308
-/fi/blog/ /fi/ 308
-/nl/blog /nl/ 308
-/nl/blog/ /nl/ 308
-/pl/blog /pl/ 308
-/pl/blog/ /pl/ 308
-/zh/blog /zh/ 308
-/zh/blog/ /zh/ 308
+/ru/blog / 308
+/ru/blog/ / 308
+/tr/blog /tr 308
+/tr/blog/ /tr 308
+/en/blog /en 308
+/en/blog/ /en 308
+/uk/blog /uk 308
+/uk/blog/ /uk 308
+/kk/blog /kk 308
+/kk/blog/ /kk 308
+/ky/blog /ky 308
+/ky/blog/ /ky 308
+/hy/blog /hy 308
+/hy/blog/ /hy 308
+/az/blog /az 308
+/az/blog/ /az 308
+/uz/blog /uz 308
+/uz/blog/ /uz 308
+/tg/blog /tg 308
+/tg/blog/ /tg 308
+/ar/blog /ar 308
+/ar/blog/ /ar 308
+/fa/blog /fa 308
+/fa/blog/ /fa 308
+/de/blog /de 308
+/de/blog/ /de 308
+/be/blog /be 308
+/be/blog/ /be 308
+/ka/blog /ka 308
+/ka/blog/ /ka 308
+/tk/blog /tk 308
+/tk/blog/ /tk 308
+/lt/blog /lt 308
+/lt/blog/ /lt 308
+/no/blog /no 308
+/no/blog/ /no 308
+/sv/blog /sv 308
+/sv/blog/ /sv 308
+/da/blog /da 308
+/da/blog/ /da 308
+/fi/blog /fi 308
+/fi/blog/ /fi 308
+/nl/blog /nl 308
+/nl/blog/ /nl 308
+/pl/blog /pl 308
+/pl/blog/ /pl 308
+/zh/blog /zh 308
+/zh/blog/ /zh 308

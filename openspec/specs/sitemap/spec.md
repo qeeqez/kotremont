@@ -8,13 +8,13 @@ The site publishes a machine-readable sitemap so search engines can discover its
 
 ### Requirement: Publish sitemap for prerendered routes
 
-The production site SHALL expose a sitemap at `/sitemap.xml` containing indexable public prerendered pages discovered by TanStack Start link crawling as absolute URLs on the canonical site host. Sitemap entries SHALL include a modification timestamp only when it represents the actual modification date of that page.
+The production site SHALL expose a sitemap at `/sitemap.xml` containing indexable public prerendered pages as absolute URLs on the canonical site host. Sitemap `<lastmod>` entries SHALL use real per-route, per-locale git modification dates computed at build time, and SHALL be omitted if actual modification dates are unavailable.
 
 #### Scenario: Production build generates sitemap
 
 - **WHEN** the production site is built with prerendering enabled
-- **THEN** the build emits `/sitemap.xml` containing discovered prerendered routes with `https://kotremont.com` URLs
-- **AND** entries omit modification timestamps when actual page modification dates are unavailable
+- **THEN** the build emits `/sitemap.xml` and child locale sitemaps with `https://kotremont.com` URLs
+- **AND** each URL uses the real git modification date of that route's source or locale message catalog, omitting `<lastmod>` when git history is unavailable
 
 #### Scenario: A crawler finds links to review screenshots
 

@@ -14,7 +14,13 @@ export const getRouter = () => {
     defaultPreloadStaleTime: 0,
     rewrite: {
       input: ({url}) => deLocalizeUrl(url),
-      output: ({url}) => localizeUrl(url),
+      output: ({url}) => {
+        const localized = localizeUrl(url);
+        if (localized.pathname.length > 1) {
+          localized.pathname = localized.pathname.replace(/\/+$/, "") || "/";
+        }
+        return localized;
+      },
     },
   });
 

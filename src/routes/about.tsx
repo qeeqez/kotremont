@@ -63,6 +63,10 @@ function CompanyTerms() {
             {m.about_terms_title()}
           </h2>
           <dl className="company-terms">
+            <div>
+              <dt>{m.service_area_exclusivity_title()}</dt>
+              <dd>{m.service_area_exclusivity_text()}</dd>
+            </div>
             {getCompanyTerms().map(({title, description}) => (
               <div key={title}>
                 <dt>{title}</dt>

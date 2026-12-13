@@ -190,7 +190,12 @@ function render(node, canonicalUrl) {
     .join("")
     .trim();
   if (!content) return "";
-  if (/^h[1-6]$/.test(node.tag)) return `\n\n${"#".repeat(Number(node.tag[1]))} ${content}\n\n`;
+  // writePage already emits the document's single top-level `#` title, so demote
+  // headings inside <main> by one level (clamped to h6) to avoid duplicate H1s.
+  if (/^h[1-6]$/.test(node.tag)) {
+    const level = Math.min(6, Number(node.tag[1]) + 1);
+    return `\n\n${"#".repeat(level)} ${content}\n\n`;
+  }
   if (node.tag === "a") return renderAnchor(node.attrs.href, content, canonicalUrl);
   if (node.tag === "li") return `\n- ${content}\n`;
   if (

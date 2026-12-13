@@ -6,11 +6,20 @@ import {ContactBanner, WhatsAppLink} from "@/components/ContactActions";
 import {ServiceDirectory} from "@/components/ServiceDirectory";
 import {brand, contact, repairScopeAnchors} from "@/config/content";
 import {getFeaturedReviews, reviewAnchor} from "@/config/reviews";
-import {getHomeSeo} from "@/lib/seo";
+import {getHomeSeo, serializeJsonLd} from "@/lib/seo";
+import {getWebsiteStructuredData} from "@/lib/seo-structured";
 import {m} from "@/paraglide/messages.js";
+import {baseLocale, getLocale} from "@/paraglide/runtime.js";
 
 export const Route = createFileRoute("/")({
-  head: () => getHomeSeo(),
+  head: () => {
+    const seo = getHomeSeo();
+    if (getLocale() !== baseLocale) return seo;
+    return {
+      ...seo,
+      scripts: [{type: "application/ld+json", children: serializeJsonLd(getWebsiteStructuredData())}],
+    };
+  },
   component: Home,
 });
 
