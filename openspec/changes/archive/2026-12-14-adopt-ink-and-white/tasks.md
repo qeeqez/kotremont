@@ -7,4 +7,4 @@
 
 ## 2. Integration
 
-- [ ] 2.1 Verify localized production pages, social cards and interaction states, run the repository checks and validate OpenSpec.
+- [x] 2.1 Verify localized production pages, social cards and interaction states, run the repository checks and validate OpenSpec.
