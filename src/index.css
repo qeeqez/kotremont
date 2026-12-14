@@ -84,23 +84,23 @@
 }
 
 :root {
-  --paper: #fbfaf7;
   --white: #ffffff;
-  --stone: #f1efe8;
-  --line: #deded6;
-  --control-line: #77828a;
-  --ink: #122738;
-  --muted: #52616a;
-  --accent: #28516a;
-  --accent-hover: #0d3047;
-  --accent-soft: #ede9dc;
-  --signal: #ffda44;
-  --signal-hover: #ffe572;
-  --signal-edge: #efc63a;
+  --paper: var(--white);
+  --stone: #f4f5f6;
+  --line: #e1e5e8;
+  --control-line: #727e89;
+  --ink: #0f2236;
+  --muted: #505c68;
+  --accent: var(--ink);
+  --accent-hover: #304d69;
+  --accent-soft: #e9edf0;
+  --signal: #ffd438;
+  --signal-hover: #ffe16e;
+  --signal-edge: #ebbc23;
   --dark: var(--ink);
-  --dark-line: #516574;
-  --dark-paper: #fafaf6;
-  --dark-muted: #c6d2da;
+  --dark-line: #728294;
+  --dark-paper: var(--white);
+  --dark-muted: #ced7e0;
   --dark-accent: var(--signal);
   --radius: 12px;
   --display-tracking: -0.04em;
@@ -465,7 +465,7 @@ h3 {
 }
 @media (hover: hover) {
   .repair-choice:hover {
-    background: #ebe6d9;
+    background: var(--accent-soft);
   }
   .repair-choice:hover > svg:last-child,
   .service-link:hover svg {
@@ -501,7 +501,7 @@ h3 {
   line-height: 1.45;
 }
 .advantages li svg {
-  color: #896705;
+  color: var(--ink);
   flex: none;
   margin-top: 2px;
 }
@@ -519,7 +519,7 @@ html:has(.inquiry-dialog[open]) {
   color: var(--ink);
 }
 .inquiry-dialog::backdrop {
-  background: rgb(12 32 46 / 62%);
+  background: color-mix(in srgb, var(--ink) 62%, transparent);
 }
 .inquiry-dialog form {
   display: flex;
@@ -535,7 +535,7 @@ html:has(.inquiry-dialog[open]) {
   resize: vertical;
   width: 100%;
   min-height: 8em;
-  background: white;
+  background: var(--white);
   border: 1px solid var(--control-line);
   border-radius: var(--radius);
   font: inherit;
@@ -772,7 +772,7 @@ html:has(.inquiry-dialog[open]) {
 }
 
 .contact-banner {
-  background: var(--accent-soft);
+  background: var(--stone);
   border-top: 1px solid var(--line);
 }
 
@@ -805,7 +805,7 @@ html:has(.inquiry-dialog[open]) {
 .site-footer .brand-mark {
   padding: 4px;
   border-radius: 5px;
-  background: var(--accent-soft);
+  background: var(--white);
 }
 .site-footer :focus-visible,
 .dark-panel :focus-visible {
@@ -1392,7 +1392,7 @@ html:has(.review-dialog[open]) {
     border-radius: 999px;
     background: var(--signal);
     color: var(--ink);
-    box-shadow: 0 3px 18px #10243430;
+    box-shadow: 0 3px 18px color-mix(in srgb, var(--ink) 18%, transparent);
     font-size: 0.94rem;
     font-weight: 700;
   }
