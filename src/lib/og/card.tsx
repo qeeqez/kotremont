@@ -1,3 +1,4 @@
+import {palette} from "@/config/brand";
 import type {CSSProperties} from "react";
 import type {OgPageData} from "./pages";
 
@@ -37,7 +38,7 @@ function getInteriorTitleSize(title: string) {
 const brandStyle: CSSProperties = {
   fontSize: 30,
   fontWeight: 800,
-  color: "#0f2236",
+  color: palette.ink,
 };
 
 const middleRowStyle: CSSProperties = {
@@ -66,21 +67,21 @@ const homeLinesStyle: CSSProperties = {
 const eyebrowStyle: CSSProperties = {
   fontSize: 22,
   fontWeight: 700,
-  color: "#505c68",
+  color: palette.muted,
 };
 
 const descriptionStyle: CSSProperties = {
   fontSize: 25,
   fontWeight: 500,
   lineHeight: 1.45,
-  color: "#505c68",
+  color: palette.muted,
 };
 
 const logoCardStyle: CSSProperties = {
   width: 224,
   height: 176,
   borderRadius: 8,
-  backgroundColor: "#f4f5f6",
+  backgroundColor: palette.stone,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -102,7 +103,7 @@ const locationRowStyle: CSSProperties = {
 const locationStyle: CSSProperties = {
   fontSize: 28,
   fontWeight: 800,
-  color: "#505c68",
+  color: palette.muted,
 };
 
 const dividerTrackStyle: CSSProperties = {
@@ -120,13 +121,13 @@ const hairlineStyle: CSSProperties = {
   right: 0,
   top: 1,
   height: 1,
-  backgroundColor: "#e1e5e8",
+  backgroundColor: palette.line,
 };
 
 const accentBarStyle: CSSProperties = {
   width: 82,
   height: 3,
-  backgroundColor: "#ffd438",
+  backgroundColor: palette.signal,
   position: "relative",
 };
 
@@ -138,7 +139,7 @@ function renderPageCopy(page: OgPageData, noTracking: boolean) {
       fontWeight: 700,
       lineHeight: 1.06,
       letterSpacing: noTracking ? "0" : "-0.04em",
-      color: "#0f2236",
+      color: palette.ink,
     };
     return (
       <div style={homeLinesStyle}>
@@ -153,7 +154,7 @@ function renderPageCopy(page: OgPageData, noTracking: boolean) {
     fontWeight: 700,
     lineHeight: 1.15,
     letterSpacing: noTracking ? "0" : "-0.025em",
-    color: "#0f2236",
+    color: palette.ink,
   };
   return (
     <>
@@ -173,8 +174,8 @@ export function OgCard({page, locale, isRtl, logoSrc}: {page: OgPageData; locale
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
-    backgroundColor: "#ffffff",
-    color: "#0f2236",
+    backgroundColor: palette.white,
+    color: palette.ink,
     direction: isRtl ? "rtl" : "ltr",
     fontFamily: getFontFamily(locale),
   };

@@ -1,3 +1,4 @@
+import {iconPath} from "@/config/brand";
 import {brand, contact} from "@/config/content";
 import {getServiceSummaries} from "@/config/service-summaries";
 import {m} from "@/paraglide/messages.js";
@@ -142,7 +143,7 @@ export function getBusinessStructuredData() {
         ],
         logo: {
           "@type": "ImageObject",
-          url: `${siteUrl}/icon.png`,
+          url: `${siteUrl}${iconPath}`,
           width: 512,
           height: 512,
         },

@@ -84,23 +84,10 @@
 }
 
 :root {
-  --white: #ffffff;
   --paper: var(--white);
-  --stone: #f4f5f6;
-  --line: #e1e5e8;
-  --control-line: #727e89;
-  --ink: #0f2236;
-  --muted: #505c68;
   --accent: var(--ink);
-  --accent-hover: #304d69;
-  --accent-soft: #e9edf0;
-  --signal: #ffd438;
-  --signal-hover: #ffe16e;
-  --signal-edge: #ebbc23;
   --dark: var(--ink);
-  --dark-line: #728294;
   --dark-paper: var(--white);
-  --dark-muted: #ced7e0;
   --dark-accent: var(--signal);
   --radius: 12px;
   --display-tracking: -0.04em;
