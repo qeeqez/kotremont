@@ -43,7 +43,7 @@ const blockKeys = (source, name) => {
 const seo = read("src/lib/seo.ts");
 const structured = read("src/lib/seo-structured.ts");
 const identifiers = read("src/config/identifiers.ts");
-const footer = read("src/components/layout/Footer.tsx");
+const switcher = read("src/components/layout/LanguageSwitcher.tsx");
 
 const ogKeys = blockKeys(seo, "ogLocaleByLocale");
 check("ogLocaleByLocale covers all locales", ogKeys.length === locales.length && locales.every((code) => ogKeys.includes(code)));
@@ -70,8 +70,8 @@ console.log("ok: inLanguage values are valid language-only BCP-47 tags");
 const namesKeys = blockKeys(identifiers, "languageEnglishNames");
 check("languageEnglishNames covers all locales", namesKeys.length === locales.length && locales.every((code) => namesKeys.includes(code)));
 
-const footerMissing = locales.filter((code) => !new RegExp(`^\\s*${code}: \\(\\) =>`, "m").test(footer));
-check("Footer languageName covers all locales", footerMissing.length === 0, footerMissing.join(", "));
+const switcherMissing = locales.filter((code) => !new RegExp(`^\\s*${code}: \\(\\) =>`, "m").test(switcher));
+check("Switcher languageName covers all locales", switcherMissing.length === 0, switcherMissing.join(", "));
 const catalog = JSON.parse(read("messages/ru.json"));
 const catalogMissing = locales.filter((code) => !catalog[`language_name_${code}`]);
 check("language_name_* keys exist", catalogMissing.length === 0, catalogMissing.join(", "));
