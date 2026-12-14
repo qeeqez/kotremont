@@ -2,7 +2,7 @@ import {ArrowRight, ArrowUpRight, MapPin, Check, Quote} from "lucide-react";
 import {Link, createFileRoute} from "@tanstack/react-router";
 import {RepairNavigation} from "@/components/RepairNavigation";
 import {ContentImage} from "@/components/ContentImage";
-import {ContactBanner, WhatsAppLink} from "@/components/ContactActions";
+import {ContactBanner, PrimaryInquiry} from "@/components/ContactActions";
 import {ServiceDirectory} from "@/components/ServiceDirectory";
 import {brand, contact} from "@/config/content";
 import {getFeaturedReviews, reviewAnchor} from "@/config/reviews";
@@ -89,7 +89,7 @@ function Hero() {
         <h1>{m.home_hero_heading()}</h1>
         <p className="hero-message">{m.home_hero_message()}</p>
         <div className="hero-actions">
-          <WhatsAppLink message={m.contact_quote_message()} />
+          <PrimaryInquiry message={m.contact_quote_message()} />
           <Link className="text-link" to="/services">
             {m.home_hero_services()} <ArrowRight size={18} aria-hidden="true" />
           </Link>

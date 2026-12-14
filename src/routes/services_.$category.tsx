@@ -2,7 +2,7 @@ import {ArrowDown, ArrowRight, ChevronDown} from "lucide-react";
 import {Link, createFileRoute, notFound} from "@tanstack/react-router";
 import {NotFound} from "@/components/NotFound";
 import {PageIntro} from "@/components/PageIntro";
-import {WhatsAppLink} from "@/components/ContactActions";
+import {PrimaryInquiry, WhatsAppLink} from "@/components/ContactActions";
 import {ContentImage} from "@/components/ContentImage";
 import type {Service} from "@/config/services";
 import {createSeoMetadata, getBreadcrumbItems, getBreadcrumbStructuredData, getNotFoundSeo, serializeJsonLd} from "@/lib/seo";
@@ -57,7 +57,7 @@ function ServiceDetails() {
         visual={<ServiceIllustration image={service.illustration} fullWidth={1080} fullHeight={810} smallWidth={360} />}
       >
         <div className="service-intro-actions">
-          <WhatsAppLink message={message} />
+          <PrimaryInquiry message={message} />
           <a className="text-link" href="#service-works">
             {m.service_detail_works()} <ArrowDown size={18} aria-hidden="true" />
           </a>
@@ -155,9 +155,17 @@ function ServiceScope({groups}: {groups: Service["groups"]}) {
       <h2 className="content-heading" id="service-works-title">
         {m.service_detail_scope_title()}
       </h2>
+      <nav className="work-shortcuts" aria-label={m.service_detail_works()}>
+        {groups.map(({title}, index) => (
+          <a href={`#work-${index + 1}`} key={title}>
+            {title}
+            <ArrowDown size={17} aria-hidden="true" />
+          </a>
+        ))}
+      </nav>
       <div>
-        {groups.map(({title, explanation, items, image}) => (
-          <article className="service-work" key={title}>
+        {groups.map(({title, explanation, items, image}, index) => (
+          <article className="service-work" key={title} id={`work-${index + 1}`} tabIndex={-1}>
             <ServiceIllustration image={image} loading="lazy" />
             <div className="service-work-copy">
               <h3>{title}</h3>
