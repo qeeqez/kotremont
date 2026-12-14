@@ -11,7 +11,7 @@ export function BrandLink() {
   return (
     <Link className="brand" to="/">
       <span className="brand-mark">
-        <img src="/logo.svg" width="48" height="36" fetchPriority="low" alt="" />
+        <img src="/logo.svg?v=ffd438" width="48" height="36" fetchPriority="low" alt="" />
       </span>
       <span>{brand.name}</span>
     </Link>

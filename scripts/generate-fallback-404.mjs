@@ -108,7 +108,7 @@ const html = `<!doctype html>
   </head>
   <body>
     <main>
-      <a class="brand" href="/"><img src="/logo.svg" width="48" height="36" alt="" /> ${messages.brand_name}</a>
+      <a class="brand" href="/"><img src="/logo.svg?v=ffd438" width="48" height="36" alt="" /> ${messages.brand_name}</a>
       <h1 id="heading">${messages.fallback404_heading}</h1>
       <p id="text">${messages.fallback404_text}</p>
       <nav aria-label="${messages.fallback404_nav}">
