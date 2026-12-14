@@ -829,8 +829,8 @@ html:has(.inquiry-dialog[open]) {
 }
 .footer-links {
   display: grid;
-  grid-template-columns: repeat(2, max-content);
-  gap: 7px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 16px;
 }
 .footer-links a {
   display: inline-flex;
@@ -1064,7 +1064,7 @@ a.language-option:hover {
   background: var(--stone);
 }
 .page-intro .site-width {
-  padding-block: clamp(24px, 4.4vw, 56px) clamp(30px, 5.5vw, 65px);
+  padding-block: clamp(18px, 3vw, 40px) clamp(28px, 4vw, 54px);
 }
 .breadcrumbs {
   display: flex;
@@ -1082,7 +1082,7 @@ a.language-option:hover {
   text-underline-offset: 0.18em;
 }
 .page-intro h1 {
-  font-size: clamp(2.25rem, 5.5vw, 5rem);
+  font-size: clamp(2.05rem, 4.5vw, 4rem);
   line-height: 1.04;
   letter-spacing: var(--display-tracking);
   font-weight: 700;
@@ -1092,7 +1092,7 @@ a.language-option:hover {
 }
 .page-intro p {
   max-width: 57ch;
-  margin-top: 19px;
+  margin-top: 14px;
   color: var(--muted);
   font-size: clamp(0.98rem, 1.5vw, 1.17rem);
   line-height: 1.6;
@@ -1101,7 +1101,7 @@ a.language-option:hover {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: start;
-  gap: clamp(24px, 7vw, 106px);
+  gap: clamp(24px, 5vw, 76px);
 }
 .content-heading {
   margin-bottom: 22px;
@@ -1142,6 +1142,17 @@ a.language-option:hover {
   flex: 0 0 auto;
 }
 
+.contact-grid {
+  row-gap: 24px;
+}
+.contact-grid .contact-terms {
+  margin: 0;
+}
+@media (min-width: 821px) {
+  .contact-quote {
+    grid-area: 1/2/3;
+  }
+}
 .contact-options {
   display: grid;
   border-top: 1px solid var(--ink);
@@ -1168,7 +1179,7 @@ a.language-option:hover {
 }
 .contact-row small {
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.84rem;
 }
 .contact-icon {
   width: 46px;
@@ -1355,11 +1366,81 @@ html:has(.review-dialog[open]) {
   align-items: start;
   gap: clamp(36px, 5.4vw, 72px);
 }
+
+.primary-inquiry {
+  max-width: 100%;
+}
+.mobile-inquiry {
+  display: none;
+}
+@media (max-width: 820px) {
+  html:has(.mobile-inquiry) {
+    scroll-padding-block-end: calc(80px + env(safe-area-inset-bottom));
+  }
+  .mobile-inquiry {
+    position: fixed;
+    inset-inline-end: var(--gutter);
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    z-index: 3;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 48px;
+    padding-inline: 16px;
+    border-radius: 999px;
+    background: var(--signal);
+    color: var(--ink);
+    box-shadow: 0 3px 18px #10243430;
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-intro-body {
+    min-width: 0;
+  }
+}
+.work-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 1fr));
+  gap: 10px;
+  margin-bottom: clamp(24px, 4vw, 54px);
+}
+.work-shortcuts a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 54px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-weight: 640;
+  background: var(--stone);
+  color: var(--ink);
+}
+.work-shortcuts a:hover {
+  background: var(--accent-soft);
+}
+.work-shortcuts svg {
+  flex: none;
+  color: var(--accent);
+}
+.service-work:target h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.service-work:focus {
+  outline: none;
+}
 .service-scope {
   padding-top: var(--section-gap);
   scroll-margin-top: 24px;
 }
 .service-work {
+  scroll-margin-top: 12px;
   display: grid;
   align-items: center;
   gap: clamp(20px, 5vw, 70px);
@@ -1511,9 +1592,7 @@ html:has(.review-dialog[open]) {
 .contact-note {
   margin-top: 15px;
 }
-.contact-terms {
-  margin-top: 1.25rem;
-}
+
 .proof-panel .text-link {
   display: flex;
   width: fit-content;
@@ -1695,7 +1774,28 @@ html:has(.review-dialog[open]) {
     grid-template-columns: minmax(0, 1fr);
   }
   .page-intro-visual {
-    width: min(100%, 520px);
+    width: 100%;
+  }
+  .service-illustration img {
+    aspect-ratio: 1.85;
+  }
+  .service-work {
+    gap: 16px;
+  }
+  .service-work h3 {
+    font-size: 1.45rem;
+  }
+  .work-shortcuts a {
+    font-size: 0.94rem;
+  }
+  .page-intro-body:has(.page-intro-visual) h1 {
+    max-width: 25ch;
+  }
+  .page-intro .breadcrumbs {
+    font-size: 0.78rem;
+  }
+  .service-intro-actions {
+    margin-top: 18px;
   }
 
   .home-lead {
@@ -1830,8 +1930,7 @@ html:has(.review-dialog[open]) {
   }
 
   .home-review-grid,
-  .banner-grid,
-  .page-grid {
+  .banner-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .footer-grid {

@@ -31,26 +31,13 @@ function Contact() {
   return (
     <>
       <PageIntro title={m.contact_intro_title()} description={m.contact_intro_description()} />
-      <div className="site-width section-block page-grid">
+      <div className="site-width section-block page-grid contact-grid">
         <section aria-labelledby="contact-channels">
           <h2 className="content-heading" id="contact-channels">
             {m.contact_channels_title()}
           </h2>
           <ContactOptions />
           <p className="contact-note">{m.contact_note()}</p>
-          <dl className="company-terms contact-terms">
-            <div>
-              <dt>{m.service_area_exclusivity_title()}</dt>
-              <dd>
-                {m.service_area_exclusivity_text()}
-                <div className="mt-2">
-                  <a className="text-link" href={contact.googleMaps}>
-                    {contact.address} <ArrowUpRight size={17} aria-hidden="true" />
-                  </a>
-                </div>
-              </dd>
-            </div>
-          </dl>
         </section>
         <aside className="dark-panel contact-quote" aria-labelledby="contact-quote-title">
           <h2 id="contact-quote-title">{m.contact_quote_title()}</h2>
@@ -63,6 +50,19 @@ function Contact() {
           <p>{m.contact_quote_hint()}</p>
           <WhatsAppLink message={m.contact_quote_message()} />
         </aside>
+        <dl className="company-terms contact-terms">
+          <div>
+            <dt>{m.service_area_exclusivity_title()}</dt>
+            <dd>
+              {m.service_area_exclusivity_text()}
+              <div dir="ltr">
+                <a className="text-link" href={contact.googleMaps}>
+                  {contact.address} <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </div>
+            </dd>
+          </div>
+        </dl>
       </div>
     </>
   );

@@ -17,7 +17,7 @@ const serviceSlugs = slugsMatch ? [...slugsMatch[1].matchAll(/"([^"]+)"/g)].map(
 const routeSourceFiles = {
   "/": [
     "src/routes/index.tsx",
-    "src/components/CompanyDetails.tsx",
+    "src/components/RepairNavigation.tsx",
     "src/components/ServiceDirectory.tsx",
     "src/components/ContactActions.tsx",
     "src/config/content.ts",
