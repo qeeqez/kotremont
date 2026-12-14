@@ -3,6 +3,7 @@ import {LanguageButton} from "./LanguageSwitcher";
 import {Menu, Phone, X} from "lucide-react";
 import {Link} from "@tanstack/react-router";
 import {getContactChannels} from "@/components/ContactActions";
+import {brandAssets} from "@/config/brand";
 import {brand, contact} from "@/config/content";
 import {getNavigation} from "@/config/navigation";
 import {m} from "@/paraglide/messages.js";
@@ -11,7 +12,7 @@ export function BrandLink() {
   return (
     <Link className="brand" to="/">
       <span className="brand-mark">
-        <img src="/logo.svg?v=ffd438" width="48" height="36" fetchPriority="low" alt="" />
+        <img src={brandAssets.logo} width="48" height="36" fetchPriority="low" alt="" />
       </span>
       <span>{brand.name}</span>
     </Link>

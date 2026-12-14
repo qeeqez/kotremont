@@ -11,11 +11,12 @@
 // the file is valid without scripting. The page carries `noindex` and is
 // excluded from the sitemap.
 //
-// Run: vpr generate:fallback-404 (re-run after changing fallback404_* copy).
+// Run: vpr generate:fallback-404 (re-run after changing fallback404_* copy or branding).
 import {readFileSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {loadUserConfig} from "vite-plus/config";
 import {format} from "vite-plus/fmt";
+import {brandAssets, logoPath, palette, paletteCss} from "../src/config/brand.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const messages = JSON.parse(readFileSync(join(root, "messages/ru.json"), "utf8"));
@@ -43,15 +44,16 @@ const html = `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="${palette.white}" />
     <meta name="robots" content="noindex" />
     <title>${messages.fallback404_title}</title>
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" href="${brandAssets.favicon}" />
+    <link rel="icon" type="image/svg+xml" href="${logoPath}" />
     <style>
+      ${paletteCss}
       :root {
-        background: #ffffff;
-        color: #0f2236;
+        background: var(--white);
+        color: var(--ink);
         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       }
       body {
@@ -77,7 +79,7 @@ const html = `<!doctype html>
         line-height: 1.05;
       }
       p {
-        color: #505c68;
+        color: var(--muted);
         line-height: 1.65;
       }
       nav {
@@ -88,27 +90,27 @@ const html = `<!doctype html>
       }
       nav a {
         padding: 12px 16px;
-        border: 1px solid #727e89;
+        border: 1px solid var(--control-line);
         border-radius: 6px;
-        background: #ffffff;
+        background: var(--white);
         color: inherit;
         font-weight: 700;
         text-decoration: none;
       }
       nav a:first-child {
-        border-color: #0f2236;
-        background: #0f2236;
-        color: #ffffff;
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--white);
       }
       a:focus-visible {
-        outline: 2px solid #0f2236;
+        outline: 2px solid var(--ink);
         outline-offset: 4px;
       }
     </style>
   </head>
   <body>
     <main>
-      <a class="brand" href="/"><img src="/logo.svg?v=ffd438" width="48" height="36" alt="" /> ${messages.brand_name}</a>
+      <a class="brand" href="/"><img src="${brandAssets.logo}" width="48" height="36" alt="" /> ${messages.brand_name}</a>
       <h1 id="heading">${messages.fallback404_heading}</h1>
       <p id="text">${messages.fallback404_text}</p>
       <nav aria-label="${messages.fallback404_nav}">

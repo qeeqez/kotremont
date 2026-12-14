@@ -1,4 +1,5 @@
 // src/routes/__root.tsx
+import {brandAssets, logoPath, palette, paletteCss} from "@/config/brand";
 import type {ReactNode} from "react";
 import {Outlet, createRootRoute, HeadContent, Scripts, useMatches} from "@tanstack/react-router";
 import {TanStackDevtools} from "@tanstack/react-devtools";
@@ -14,11 +15,12 @@ import {NotFound} from "../components/NotFound";
 
 export const Route = createRootRoute({
   head: () => ({
+    styles: [{children: paletteCss}],
     meta: [
       {
         charSet: "utf-8",
       },
-      {name: "theme-color", content: "#ffffff"},
+      {name: "theme-color", content: palette.white},
       {
         name: "viewport",
         content: "width=device-width, initial-scale=1",
@@ -32,20 +34,20 @@ export const Route = createRootRoute({
       {
         rel: "apple-touch-icon",
         sizes: "180x180",
-        href: "/apple-touch-icon.png?v=ffd438",
+        href: brandAssets.touchIcon,
       },
       {
         rel: "icon",
         type: "image/png",
         sizes: "512x512",
-        href: "/icon.png?v=ffd438",
+        href: brandAssets.icon,
       },
       {
         rel: "manifest",
         href: localizeHref("/manifest.json"),
       },
-      {rel: "icon", href: "/favicon.ico"},
-      {rel: "icon", type: "image/svg+xml", href: "/logo.svg"},
+      {rel: "icon", href: brandAssets.favicon},
+      {rel: "icon", type: "image/svg+xml", href: logoPath},
     ],
     scripts: import.meta.env.SSR ? [{type: "application/ld+json", children: serializeJsonLd(getBusinessStructuredData())}] : [],
   }),

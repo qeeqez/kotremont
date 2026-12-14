@@ -1,3 +1,4 @@
+import {brandAssets, palette} from "@/config/brand";
 import {createFileRoute} from "@tanstack/react-router";
 import {normalizeLocalizedHref} from "../lib/seo";
 import {m} from "../paraglide/messages.js";
@@ -19,9 +20,9 @@ export const Route = createFileRoute("/manifest.json")({
             start_url: startUrl,
             scope: "/",
             icons: [
-              {src: "/icon-192.png?v=ffd438", type: "image/png", sizes: "192x192", purpose: "any"},
-              {src: "/icon.png?v=ffd438", type: "image/png", sizes: "512x512", purpose: "any"},
-              {src: "/icon-maskable.png?v=ffd438", type: "image/png", sizes: "512x512", purpose: "maskable"},
+              {src: brandAssets.smallIcon, type: "image/png", sizes: "192x192", purpose: "any"},
+              {src: brandAssets.icon, type: "image/png", sizes: "512x512", purpose: "any"},
+              {src: brandAssets.maskableIcon, type: "image/png", sizes: "512x512", purpose: "maskable"},
             ],
             shortcuts: [
               {
@@ -36,8 +37,8 @@ export const Route = createFileRoute("/manifest.json")({
               },
             ],
             display: "standalone",
-            theme_color: "#ffffff",
-            background_color: "#ffffff",
+            theme_color: palette.white,
+            background_color: palette.white,
           }),
           {headers: {"content-type": "application/manifest+json; charset=utf-8"}}
         );
