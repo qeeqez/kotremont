@@ -2,7 +2,7 @@
 
 ## 1. Shared experience
 
-- [ ] 1.1 Refresh the palette and responsive navigation. Verify compact menu dismissal, same-page language links, visible contacts and logical focus order.
+- [x] 1.1 Refresh the palette and responsive navigation. Verify compact menu dismissal, same-page language links, visible contacts and logical focus order.
 
 ## 2. Choosing work
 

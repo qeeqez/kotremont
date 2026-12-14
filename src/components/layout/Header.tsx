@@ -1,4 +1,6 @@
-import {Phone} from "lucide-react";
+import type {KeyboardEvent} from "react";
+import {LanguageButton} from "./LanguageSwitcher";
+import {Menu, Phone, X} from "lucide-react";
 import {Link} from "@tanstack/react-router";
 import {getContactChannels} from "@/components/ContactActions";
 import {brand, contact} from "@/config/content";
@@ -21,17 +23,11 @@ export function Header() {
     <header className="site-header">
       <div className="site-width header-grid">
         <BrandLink />
-        <nav className="primary-nav" aria-label={m.header_nav_label()}>
-          {getNavigation().map(({to, label}) => (
-            <Link key={to} to={to} activeOptions={{exact: to === "/"}}>
-              {label}
-            </Link>
-          ))}
-        </nav>
+        <Navigation />
         <div className="header-contact" role="group" aria-label={m.header_contact_group()}>
           <a className="header-phone" href={contact.telephone} aria-label={m.header_call_aria({phone: contact.phone})}>
             <Phone size={18} aria-hidden="true" />
-            <span>{contact.phone}</span>
+            <span dir="ltr">{contact.phone}</span>
           </a>
           <div className="header-messengers">
             {getContactChannels().map(({label, href, icon}) => (
@@ -41,7 +37,44 @@ export function Header() {
             ))}
           </div>
         </div>
+        <LanguageButton compact />
+        <details className="mobile-menu">
+          <summary onKeyDown={dismissMenu} aria-label={m.header_nav_label()}>
+            <Menu size={23} aria-hidden="true" />
+            <X size={23} aria-hidden="true" />
+          </summary>
+          <Navigation />
+        </details>
       </div>
     </header>
+  );
+}
+
+function dismissMenu(event: KeyboardEvent<HTMLElement>) {
+  if (event.key !== "Escape") return;
+  const menu = event.currentTarget.closest("details");
+  if (!menu?.open) return;
+  menu.open = false;
+  menu.querySelector("summary")?.focus();
+}
+
+function Navigation() {
+  return (
+    <nav className="primary-nav" aria-label={m.header_nav_label()}>
+      {getNavigation().map(({to, label}) => (
+        <Link
+          onKeyDown={dismissMenu}
+          onClick={(event) => {
+            const menu = event.currentTarget.closest("details");
+            if (menu) menu.open = false;
+          }}
+          key={to}
+          to={to}
+          activeOptions={{exact: to === "/"}}
+        >
+          {label}
+        </Link>
+      ))}
+    </nav>
   );
 }
