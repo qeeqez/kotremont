@@ -52,6 +52,8 @@ function RepairChoice({icon: Icon, title, hint, destination}: ChoiceProps) {
         onClick={(event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.current?.showModal) return;
           event.preventDefault();
+          // WebKit does not always focus a link on pointer activation.
+          event.currentTarget.focus({preventScroll: true});
           dialog.current.showModal();
         }}
       >

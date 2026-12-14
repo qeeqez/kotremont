@@ -6,9 +6,11 @@ import {m} from "@/paraglide/messages.js";
 import whatsapp from "@/assets/whatsapp.svg";
 import telegram from "@/assets/telegram.svg";
 
+const whatsAppLabel = "WhatsApp";
+
 export function getContactChannels(message?: string) {
   return [
-    {label: "WhatsApp", href: whatsAppHref(contact.whatsapp, message), description: m.contact_messenger_description(), icon: whatsapp},
+    {label: whatsAppLabel, href: whatsAppHref(contact.whatsapp, message), description: m.contact_messenger_description(), icon: whatsapp},
     {label: "Telegram", href: contact.telegram, description: m.contact_messenger_description(), icon: telegram},
   ];
 }
@@ -36,8 +38,8 @@ export function PrimaryInquiry({message}: {message: string}) {
     const observer = new IntersectionObserver(() => {
       const pastIntro = start.getBoundingClientRect().bottom <= 0;
       const contactVisible = Array.from(panels).some((panel) => {
-        const {top, bottom} = panel.getBoundingClientRect();
-        return top <= window.innerHeight && bottom >= 0;
+        const rect = panel.getBoundingClientRect();
+        return rect.y <= window.innerHeight && rect.bottom >= 0;
       });
       setFloating(pastIntro && !contactVisible);
     });
@@ -54,7 +56,7 @@ export function PrimaryInquiry({message}: {message: string}) {
       {floating && (
         <a className="mobile-inquiry" href={whatsAppHref(contact.whatsapp, message)} aria-label={m.contact_whatsapp_cta()}>
           <img src={whatsapp} width="22" height="22" alt="" />
-          {"WhatsApp"}
+          {whatsAppLabel}
         </a>
       )}
     </div>
