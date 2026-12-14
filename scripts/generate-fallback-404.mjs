@@ -19,6 +19,7 @@ import {format} from "vite-plus/fmt";
 import {brandAssets, logoPath, palette, paletteCss} from "../src/config/brand.ts";
 
 const root = new URL("..", import.meta.url).pathname;
+const brandCss = readFileSync(join(root, "src/brand.css"), "utf8");
 const messages = JSON.parse(readFileSync(join(root, "messages/ru.json"), "utf8"));
 const settings = JSON.parse(readFileSync(join(root, "project.inlang/settings.json"), "utf8"));
 const baseLocale = settings.baseLocale ?? "ru";
@@ -51,11 +52,7 @@ const html = `<!doctype html>
     <link rel="icon" type="image/svg+xml" href="${logoPath}" />
     <style>
       ${paletteCss}
-      :root {
-        background: var(--white);
-        color: var(--ink);
-        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      }
+      ${brandCss}
       body {
         margin: 0;
       }
@@ -65,12 +62,7 @@ const html = `<!doctype html>
         padding: 0 22px;
       }
       .brand {
-        display: inline-flex;
-        align-items: center;
         gap: 10px;
-        color: inherit;
-        font-weight: 700;
-        text-decoration: none;
       }
       h1 {
         margin: 28px 0 10px;
@@ -101,10 +93,6 @@ const html = `<!doctype html>
         border-color: var(--ink);
         background: var(--ink);
         color: var(--white);
-      }
-      a:focus-visible {
-        outline: 2px solid var(--ink);
-        outline-offset: 4px;
       }
     </style>
   </head>

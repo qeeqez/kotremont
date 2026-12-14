@@ -28,10 +28,25 @@
         --dark-muted: #ced7e0;
       }
       :root {
-        background: var(--white);
+        --paper: var(--white);
+        --accent: var(--ink);
         color: var(--ink);
+        background: var(--paper);
         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        color: inherit;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
       body {
         margin: 0;
       }
@@ -41,12 +56,7 @@
         padding: 0 22px;
       }
       .brand {
-        display: inline-flex;
-        align-items: center;
         gap: 10px;
-        color: inherit;
-        font-weight: 700;
-        text-decoration: none;
       }
       h1 {
         margin: 28px 0 10px;
@@ -77,10 +87,6 @@
         border-color: var(--ink);
         background: var(--ink);
         color: var(--white);
-      }
-      a:focus-visible {
-        outline: 2px solid var(--ink);
-        outline-offset: 4px;
       }
     </style>
   </head>

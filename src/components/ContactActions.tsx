@@ -15,12 +15,25 @@ export function getContactChannels(message?: string) {
   ];
 }
 
-export function WhatsAppLink({message}: {message?: string}) {
-  const href = whatsAppHref(contact.whatsapp, message);
+export function WhatsAppLink({message, floating = false}: {message?: string; floating?: boolean}) {
+  const label = m.contact_whatsapp_cta();
   return (
-    <a className="action action-accent" href={href}>
-      {m.contact_whatsapp_cta()}
-      <ArrowUpRight size={19} aria-hidden="true" />
+    <a
+      className={`action action-accent${floating ? " mobile-inquiry" : ""}`}
+      href={whatsAppHref(contact.whatsapp, message)}
+      aria-label={floating ? label : undefined}
+    >
+      {floating ? (
+        <>
+          <img src={whatsapp} width="22" height="22" alt="" />
+          {whatsAppLabel}
+        </>
+      ) : (
+        <>
+          {label}
+          <ArrowUpRight size={19} aria-hidden="true" />
+        </>
+      )}
     </a>
   );
 }
@@ -53,12 +66,7 @@ export function PrimaryInquiry({message}: {message: string}) {
   return (
     <div ref={anchor} className="primary-inquiry">
       <WhatsAppLink message={message} />
-      {floating && (
-        <a className="mobile-inquiry" href={whatsAppHref(contact.whatsapp, message)} aria-label={m.contact_whatsapp_cta()}>
-          <img src={whatsapp} width="22" height="22" alt="" />
-          {whatsAppLabel}
-        </a>
-      )}
+      {floating && <WhatsAppLink message={message} floating />}
     </div>
   );
 }
@@ -100,7 +108,7 @@ export function ContactBanner() {
           <h2>{m.contact_banner_title()}</h2>
           <p>{m.contact_banner_text()}</p>
         </div>
-        <div className="banner-actions">
+        <div className="action-row banner-actions">
           <WhatsAppLink message={m.contact_quote_message()} />
           <a className="text-link" href={contact.telephone}>
             <Phone size={17} aria-hidden="true" /> <bdi dir="ltr">{contact.phone}</bdi>

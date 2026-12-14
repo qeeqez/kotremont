@@ -1,4 +1,5 @@
-import {Check, Languages, Search, X} from "lucide-react";
+import {DialogHeader} from "@/components/DialogHeader";
+import {Check, Languages, Search} from "lucide-react";
 import {useRouterState} from "@tanstack/react-router";
 import {useState} from "react";
 import {languageEnglishNames} from "@/config/identifiers";
@@ -65,19 +66,12 @@ export function LanguageDialog() {
       <LanguageNoscriptFallback href={href} />
       <dialog
         id="language-dialog"
-        className="language-dialog"
+        className="dialog language-dialog"
         aria-labelledby="language-dialog-title"
         closedby="any"
         onClose={() => setQuery("")}
       >
-        <div className="language-dialog-header">
-          <h2 id="language-dialog-title">{m.language_dialog_title()}</h2>
-          <form method="dialog">
-            <button type="submit" className="language-dialog-close" aria-label={m.language_dialog_close()}>
-              <X size={20} aria-hidden="true" />
-            </button>
-          </form>
-        </div>
+        <DialogHeader id="language-dialog-title" title={m.language_dialog_title()} closeLabel={m.language_dialog_close()} />
         <div className="language-search">
           <Search size={18} aria-hidden="true" />
           <input
