@@ -5,4 +5,4 @@
 
 ## 2. Verify
 
-- [ ] 2.1 Add consistency checks, verify the production output and run repository checks.
+- [x] 2.1 Add consistency checks, verify the production output and run repository checks.
