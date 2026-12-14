@@ -37,7 +37,7 @@ function getInteriorTitleSize(title: string) {
 const brandStyle: CSSProperties = {
   fontSize: 30,
   fontWeight: 800,
-  color: "#fff9ee",
+  color: "#0f2236",
 };
 
 const middleRowStyle: CSSProperties = {
@@ -66,21 +66,21 @@ const homeLinesStyle: CSSProperties = {
 const eyebrowStyle: CSSProperties = {
   fontSize: 22,
   fontWeight: 700,
-  color: "#ffd24a",
+  color: "#505c68",
 };
 
 const descriptionStyle: CSSProperties = {
   fontSize: 25,
   fontWeight: 500,
   lineHeight: 1.45,
-  color: "#d8cdbb",
+  color: "#505c68",
 };
 
 const logoCardStyle: CSSProperties = {
   width: 224,
   height: 176,
   borderRadius: 8,
-  backgroundColor: "#f0ece4",
+  backgroundColor: "#f4f5f6",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -102,7 +102,7 @@ const locationRowStyle: CSSProperties = {
 const locationStyle: CSSProperties = {
   fontSize: 28,
   fontWeight: 800,
-  color: "#d8cdbb",
+  color: "#505c68",
 };
 
 const dividerTrackStyle: CSSProperties = {
@@ -120,13 +120,13 @@ const hairlineStyle: CSSProperties = {
   right: 0,
   top: 1,
   height: 1,
-  backgroundColor: "rgba(169, 152, 131, 0.55)",
+  backgroundColor: "#e1e5e8",
 };
 
 const accentBarStyle: CSSProperties = {
   width: 82,
   height: 3,
-  backgroundColor: "#ffd24a",
+  backgroundColor: "#ffd438",
   position: "relative",
 };
 
@@ -138,7 +138,7 @@ function renderPageCopy(page: OgPageData, noTracking: boolean) {
       fontWeight: 700,
       lineHeight: 1.06,
       letterSpacing: noTracking ? "0" : "-0.04em",
-      color: "#fff9ee",
+      color: "#0f2236",
     };
     return (
       <div style={homeLinesStyle}>
@@ -153,7 +153,7 @@ function renderPageCopy(page: OgPageData, noTracking: boolean) {
     fontWeight: 700,
     lineHeight: 1.15,
     letterSpacing: noTracking ? "0" : "-0.025em",
-    color: "#fff9ee",
+    color: "#0f2236",
   };
   return (
     <>
@@ -173,8 +173,8 @@ export function OgCard({page, locale, isRtl, logoSrc}: {page: OgPageData; locale
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
-    backgroundImage: "linear-gradient(75deg, #24211e 0%, #44372c 100%)",
-    color: "#fff9ee",
+    backgroundColor: "#ffffff",
+    color: "#0f2236",
     direction: isRtl ? "rtl" : "ltr",
     fontFamily: getFontFamily(locale),
   };

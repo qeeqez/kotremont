@@ -19,9 +19,9 @@ export const Route = createFileRoute("/manifest.json")({
             start_url: startUrl,
             scope: "/",
             icons: [
-              {src: "/icon-192.png", type: "image/png", sizes: "192x192", purpose: "any"},
-              {src: "/icon.png", type: "image/png", sizes: "512x512", purpose: "any"},
-              {src: "/icon-maskable.png", type: "image/png", sizes: "512x512", purpose: "maskable"},
+              {src: "/icon-192.png?v=ffd438", type: "image/png", sizes: "192x192", purpose: "any"},
+              {src: "/icon.png?v=ffd438", type: "image/png", sizes: "512x512", purpose: "any"},
+              {src: "/icon-maskable.png?v=ffd438", type: "image/png", sizes: "512x512", purpose: "maskable"},
             ],
             shortcuts: [
               {
