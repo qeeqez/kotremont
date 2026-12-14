@@ -97,7 +97,8 @@ export function LanguageDialog() {
 export function LanguageButton({compact = false}: {compact?: boolean}) {
   const current = getLocale();
 
-  function open() {
+  function open(trigger: HTMLButtonElement) {
+    trigger.focus({preventScroll: true});
     const dialog = document.querySelector<HTMLDialogElement>("#language-dialog");
     dialog?.showModal();
     dialog?.querySelector(".language-current")?.scrollIntoView({block: "nearest"});
@@ -108,7 +109,7 @@ export function LanguageButton({compact = false}: {compact?: boolean}) {
     <button
       type="button"
       className={compact ? "header-language" : "footer-language-button"}
-      onClick={open}
+      onClick={(event) => open(event.currentTarget)}
       aria-haspopup="dialog"
       aria-label={`${m.language_dialog_title()}: ${languageName(current)}`}
     >

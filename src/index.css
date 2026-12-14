@@ -156,7 +156,7 @@ main:focus {
   display: grid;
   position: relative;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
-  gap: clamp(14px, 1.6vw, 24px);
+  gap: clamp(14px, 1.2vw, 22px);
   align-items: center;
   min-height: 80px;
 }
@@ -181,7 +181,7 @@ main:focus {
   display: flex;
   align-items: stretch;
   justify-content: center;
-  gap: clamp(12px, 1.6vw, 24px);
+  gap: clamp(12px, 8vw - 88px, 24px);
   align-self: stretch;
 }
 .primary-nav a {
@@ -260,15 +260,17 @@ main:focus {
 .mobile-menu summary:hover {
   background: var(--stone);
 }
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
 .mobile-menu,
-.mobile-menu summary::-webkit-details-marker,
 .mobile-menu[open] summary svg:first-child,
 .mobile-menu:not([open]) summary svg:last-child {
   display: none;
 }
 @media (scripting: none) {
   .header-language,
-  .footer-language-button {
+  .site-footer .footer-language-button {
     display: none;
   }
 }
@@ -1678,7 +1680,7 @@ html:has(.review-dialog[open]) {
   box-shadow: inset 0 0 0 2px currentColor;
 }
 
-@media (max-width: 1150px) {
+@media (max-width: 1250px) {
   .header-grid {
     grid-template-columns: minmax(0, 1fr) auto auto 44px;
     gap: 0 12px;
