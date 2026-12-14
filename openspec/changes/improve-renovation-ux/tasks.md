@@ -11,4 +11,4 @@
 
 ## 3. Integration
 
-- [ ] 3.1 Exercise representative pages and responsive layouts across languages, run repository checks, validate the spec and build production assets.
+- [x] 3.1 Exercise representative pages and responsive layouts across languages, run repository checks, validate the spec and build production assets.
