@@ -1,10 +1,10 @@
-import {ArrowRight, ArrowUpRight, MapPin} from "lucide-react";
+import {ArrowRight, ArrowUpRight, MapPin, Check, Quote} from "lucide-react";
 import {Link, createFileRoute} from "@tanstack/react-router";
-import {Advantages} from "@/components/CompanyDetails";
+import {RepairNavigation} from "@/components/RepairNavigation";
 import {ContentImage} from "@/components/ContentImage";
 import {ContactBanner, WhatsAppLink} from "@/components/ContactActions";
 import {ServiceDirectory} from "@/components/ServiceDirectory";
-import {brand, contact, repairScopeAnchors} from "@/config/content";
+import {brand, contact} from "@/config/content";
 import {getFeaturedReviews, reviewAnchor} from "@/config/reviews";
 import {getHomeSeo, serializeJsonLd} from "@/lib/seo";
 import {getWebsiteStructuredData} from "@/lib/seo-structured";
@@ -43,17 +43,16 @@ function Home() {
   return (
     <>
       <Hero />
-      <section className="site-width section-block catalog-layout" aria-labelledby="home-services">
+      <section className="site-width section-block directory-section" aria-labelledby="home-services">
         <div className="catalog-heading">
           <h2 id="home-services">{m.home_services_heading()}</h2>
           <p className="home-services-intro">{m.home_services_intro()}</p>
         </div>
         <ServiceDirectory />
       </section>
-      <ServiceArea />
-      <EstimateGuide />
       <ReviewHighlights />
-      <CompanyPreview />
+      <EstimateGuide />
+      <ServiceArea />
       <ContactBanner />
     </>
   );
@@ -83,66 +82,42 @@ function ServiceArea() {
 function Hero() {
   return (
     <section className="site-width home-lead">
-      <div className="hero">
-        <div className="hero-copy">
-          <p className="hero-location">
-            <MapPin size={18} aria-hidden="true" /> {m.home_hero_location({city: brand.city, country: brand.country})}
-          </p>
-          <h1>
-            {m.home_hero_title_prefix()} <span>{m.home_hero_title_accent()}</span>
-          </h1>
-          <p className="hero-message">{m.home_hero_message()}</p>
-          <div className="hero-actions">
-            <WhatsAppLink />
-            <Link className="text-link" to="/services">
-              {m.home_hero_services()} <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-        <div className="hero-figure">
-          <ContentImage
-            src="/services-media/renovation-hero.webp"
-            avifSrcSet={heroAvifSrcSet}
-            webpSrcSet={heroWebpSrcSet}
-            srcSet={heroWebpSrcSet}
-            sizes={heroSizes}
-            alt={m.home_hero_image_alt()}
-            width="1080"
-            height="810"
-            fetchPriority="high"
-            loading="eager"
-          />
-          <a className="text-link" href={contact.instagram}>
-            {m.home_hero_instagram()} <ArrowUpRight size={17} aria-hidden="true" />
-          </a>
+      <div className="hero-copy">
+        <p className="hero-location">
+          <MapPin size={18} aria-hidden="true" /> {m.home_hero_location({city: brand.city, country: brand.country})}
+        </p>
+        <h1>{m.home_hero_heading()}</h1>
+        <p className="hero-message">{m.home_hero_message()}</p>
+        <div className="hero-actions">
+          <WhatsAppLink message={m.contact_quote_message()} />
+          <Link className="text-link" to="/services">
+            {m.home_hero_services()} <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </div>
       <RepairNavigation />
+      <figure className="hero-figure">
+        <ContentImage
+          src="/services-media/renovation-hero.webp"
+          avifSrcSet={heroAvifSrcSet}
+          webpSrcSet={heroWebpSrcSet}
+          srcSet={heroWebpSrcSet}
+          sizes={heroSizes}
+          alt={m.home_hero_image_alt()}
+          width="1080"
+          height="810"
+          fetchPriority="high"
+          loading="eager"
+        />
+        <figcaption>
+          <span>{m.home_illustration()}</span>
+          <a className="text-link" href={contact.instagram}>
+            {m.home_hero_instagram()} <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        </figcaption>
+      </figure>
+      <Advantages />
     </section>
-  );
-}
-
-function RepairNavigation() {
-  return (
-    <nav className="repair-nav" aria-label={m.home_repair_nav_label()}>
-      <ul className="repair-types">
-        <li>
-          <Link to="/services" hash={repairScopeAnchors.cosmetic}>
-            {m.home_repair_cosmetic()} <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </li>
-        <li>
-          <Link to="/services" hash={repairScopeAnchors.capital}>
-            {m.home_repair_capital()} <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </li>
-        <li>
-          <Link to="/services/$category" params={{category: "handyman"}}>
-            {m.home_repair_handyman()} <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </li>
-      </ul>
-    </nav>
   );
 }
 
@@ -177,7 +152,7 @@ function EstimateGuide() {
 
 function ReviewHighlights() {
   return (
-    <section className="site-width section-block" aria-labelledby="home-reviews">
+    <section className="site-width section-block home-reviews" aria-labelledby="home-reviews">
       <div className="home-reviews-heading">
         <h2 className="content-heading" id="home-reviews">
           {m.home_reviews_title()}
@@ -191,6 +166,7 @@ function ReviewHighlights() {
           <li key={id}>
             <article className="review-entry">
               <div className="review-copy">
+                <Quote size={23} aria-hidden="true" />
                 {subject && <h3>{subject}</h3>}
                 <blockquote>
                   <p>{text}</p>
@@ -212,18 +188,20 @@ function ReviewHighlights() {
   );
 }
 
-function CompanyPreview() {
+function Advantages() {
   return (
-    <section className="tinted-section" aria-labelledby="home-company">
-      <div className="site-width section-block catalog-layout">
-        <div className="catalog-heading">
-          <h2 id="home-company">{m.home_company_title()}</h2>
-          <Link className="text-link" to="/about">
-            {m.home_company_more()} <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
-        <Advantages />
-      </div>
-    </section>
+    <div className="advantages">
+      <ul aria-label={m.home_company_title()}>
+        {[m.company_term_materials_title(), m.company_term_visit_title(), m.company_term_warranty_title()].map((term) => (
+          <li key={term}>
+            <Check size={18} aria-hidden="true" />
+            {term}
+          </li>
+        ))}
+      </ul>
+      <Link className="text-link" to="/about">
+        {m.home_company_more()} <ArrowRight size={17} aria-hidden="true" />
+      </Link>
+    </div>
   );
 }

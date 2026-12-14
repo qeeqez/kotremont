@@ -1,4 +1,3 @@
-import {getCompanyTerms} from "@/config/content";
 import {m} from "@/paraglide/messages.js";
 
 export function PropertyStrip() {
@@ -14,15 +13,5 @@ export function PropertyStrip() {
         </ul>
       </div>
     </section>
-  );
-}
-
-export function Advantages() {
-  return (
-    <ul className="check-list">
-      {getCompanyTerms().map(({title}) => (
-        <li key={title}>{title}</li>
-      ))}
-    </ul>
   );
 }

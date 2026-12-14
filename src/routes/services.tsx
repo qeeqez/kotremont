@@ -33,7 +33,7 @@ function Services() {
   return (
     <>
       <PageIntro title={m.services_intro_title()} description={m.services_intro_description()} />
-      <section className="site-width section-block catalog-layout" aria-labelledby="service-categories">
+      <section className="site-width section-block directory-section" aria-labelledby="service-categories">
         <div className="catalog-heading">
           <h2 id="service-categories">{m.services_catalog_title()}</h2>
         </div>
