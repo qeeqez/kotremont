@@ -56,7 +56,7 @@ function ServiceDetails() {
         parent="services"
         visual={<ServiceIllustration image={service.illustration} fullWidth={1080} fullHeight={810} smallWidth={360} />}
       >
-        <div className="service-intro-actions">
+        <div className="action-row service-intro-actions">
           <PrimaryInquiry message={message} />
           <a className="text-link" href="#service-works">
             {m.service_detail_works()} <ArrowDown size={18} aria-hidden="true" />

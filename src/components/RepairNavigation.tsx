@@ -1,6 +1,7 @@
+import {DialogHeader} from "@/components/DialogHeader";
 import {useRef, useState} from "react";
 import {Link, type LinkOptions} from "@tanstack/react-router";
-import {ArrowRight, House, PaintRoller, Wrench, X, type LucideIcon} from "lucide-react";
+import {ArrowRight, House, PaintRoller, Wrench, type LucideIcon} from "lucide-react";
 import {WhatsAppLink} from "@/components/ContactActions";
 import {repairScopeAnchors} from "@/config/content";
 import {m} from "@/paraglide/messages.js";
@@ -64,13 +65,8 @@ function RepairChoice({icon: Icon, title, hint, destination}: ChoiceProps) {
         </span>
         <ArrowRight size={21} aria-hidden="true" />
       </Link>
-      <dialog ref={dialog} className="inquiry-dialog" aria-label={title} closedby="any">
-        <form method="dialog">
-          <h2>{title}</h2>
-          <button type="submit" className="review-close" aria-label={m.close_dialog()}>
-            <X size={22} aria-hidden="true" />
-          </button>
-        </form>
+      <dialog ref={dialog} className="dialog inquiry-dialog" aria-label={title} closedby="any">
+        <DialogHeader title={title} closeLabel={m.close_dialog()} />
         <Link className="text-link" {...destination} onClick={() => dialog.current?.close()}>
           {m.service_detail_works()} <ArrowRight size={18} aria-hidden="true" />
         </Link>

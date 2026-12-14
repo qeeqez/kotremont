@@ -1,4 +1,5 @@
-import {Expand, X} from "lucide-react";
+import {DialogHeader} from "@/components/DialogHeader";
+import {Expand} from "lucide-react";
 import {useCallback, useEffect, useMemo, useRef, useState, type RefObject} from "react";
 import {ContentImage} from "@/components/ContentImage";
 import {reviewAnchor, type Review, type ReviewImage} from "@/config/reviews";
@@ -134,15 +135,8 @@ function ReviewEntry({review, position, open}: {review: Review; position: number
 
 function ReviewPreview({dialog, image}: {dialog: RefObject<HTMLDialogElement | null>; image?: ReviewImage}) {
   return (
-    <dialog ref={dialog} className="review-dialog" aria-labelledby="review-dialog-title" closedby="any">
-      <div className="review-dialog-header">
-        <h2 id="review-dialog-title">{m.review_dialog_title()}</h2>
-        <form method="dialog">
-          <button type="submit" className="review-close" aria-label={m.review_dialog_close()}>
-            <X size={22} aria-hidden="true" />
-          </button>
-        </form>
-      </div>
+    <dialog ref={dialog} className="dialog review-dialog" aria-labelledby="review-dialog-title" closedby="any">
+      <DialogHeader id="review-dialog-title" title={m.review_dialog_title()} closeLabel={m.review_dialog_close()} />
       {image && <ContentImage src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />}
     </dialog>
   );

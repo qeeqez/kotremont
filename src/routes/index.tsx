@@ -88,7 +88,7 @@ function Hero() {
         </p>
         <h1>{m.home_hero_heading()}</h1>
         <p className="hero-message">{m.home_hero_message()}</p>
-        <div className="hero-actions">
+        <div className="action-row hero-actions">
           <PrimaryInquiry message={m.contact_quote_message()} />
           <Link className="text-link" to="/services">
             {m.home_hero_services()} <ArrowRight size={18} aria-hidden="true" />
@@ -125,7 +125,7 @@ function EstimateGuide() {
   return (
     <section className="tinted-section" aria-labelledby="home-estimate">
       <div className="site-width section-block">
-        <div className="catalog-heading home-estimate-heading">
+        <div className="section-heading">
           <h2 id="home-estimate">{m.home_estimate_title()}</h2>
           <Link to="/contact" className="text-link">
             {m.home_estimate_cta()} <ArrowRight size={18} aria-hidden="true" />
@@ -153,10 +153,8 @@ function EstimateGuide() {
 function ReviewHighlights() {
   return (
     <section className="site-width section-block home-reviews" aria-labelledby="home-reviews">
-      <div className="home-reviews-heading">
-        <h2 className="content-heading" id="home-reviews">
-          {m.home_reviews_title()}
-        </h2>
+      <div className="section-heading">
+        <h2 id="home-reviews">{m.home_reviews_title()}</h2>
         <Link className="text-link" to="/reviews">
           {m.home_reviews_all()} <ArrowRight size={18} aria-hidden="true" />
         </Link>
