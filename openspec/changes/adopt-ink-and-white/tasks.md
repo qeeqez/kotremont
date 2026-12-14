@@ -2,7 +2,7 @@
 
 ## 1. Palette and assets
 
-- [ ] 1.1 Apply the approved page and theme colors, update the static fallback and verify contrast and generated output.
+- [x] 1.1 Apply the approved page and theme colors, update the static fallback and verify contrast and generated output.
 - [ ] 1.2 Match the logo, app icons and sharing previews. Check vector geometry, icon sizes and rendered colors.
 
 ## 2. Integration

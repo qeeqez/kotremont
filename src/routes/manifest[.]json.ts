@@ -36,8 +36,8 @@ export const Route = createFileRoute("/manifest.json")({
               },
             ],
             display: "standalone",
-            theme_color: "#fbfaf7",
-            background_color: "#fbfaf7",
+            theme_color: "#ffffff",
+            background_color: "#ffffff",
           }),
           {headers: {"content-type": "application/manifest+json; charset=utf-8"}}
         );
