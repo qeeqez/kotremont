@@ -1,5 +1,5 @@
 import {iconPath} from "@/config/brand";
-import {brand, contact} from "@/config/content";
+import {brand, contact, getHomeFaqItems} from "@/config/content";
 import {getServiceSummaries} from "@/config/service-summaries";
 import {m} from "@/paraglide/messages.js";
 import {getLocale, locales} from "@/paraglide/runtime.js";
@@ -45,7 +45,24 @@ const turkeyCountry = {
   alternateName: ["Turkey"],
 };
 
-const antalyaAreas = ["Konyaaltı", "Hurma", "Lara", "Muratpaşa", "Kepez", "Döşemealtı", "Kundu", "Belek", "Kemer"] as const;
+const antalyaAreas = [
+  "Konyaaltı",
+  "Liman",
+  "Hurma",
+  "Sarısu",
+  "Gürsu",
+  "Altınkum",
+  "Uncalı",
+  "Lara",
+  "Şirinyalı",
+  "Güzeloba",
+  "Muratpaşa",
+  "Kepez",
+  "Döşemealtı",
+  "Kundu",
+  "Belek",
+  "Kemer",
+] as const;
 
 function getAntalyaAreaServed() {
   return [
@@ -183,5 +200,20 @@ export function getWebsiteStructuredData() {
     alternateName: ["Kot Remont", "KotRemont"],
     inLanguage: "ru",
     publisher: {"@id": businessId},
+  };
+}
+
+export function getHomeFaqStructuredData(locale: (typeof locales)[number] = getLocale()) {
+  const canonical = localizedAbsoluteUrl("/", locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${canonical}#faq`,
+    inLanguage: getInLanguage(locale),
+    mainEntity: getHomeFaqItems().map(({question, answer}) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {"@type": "Answer", text: answer},
+    })),
   };
 }

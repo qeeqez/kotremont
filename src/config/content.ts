@@ -44,3 +44,13 @@ export function getCompanyTerms() {
     {title: m.company_term_warranty_title(), description: m.company_term_warranty_text()},
   ];
 }
+
+export function getHomeFaqItems() {
+  return [
+    {question: m.home_faq_q1(), answer: m.home_faq_a1()},
+    {question: m.home_faq_q2(), answer: m.home_faq_a2()},
+    {question: m.home_faq_q3(), answer: m.home_faq_a3()},
+    {question: m.home_faq_q4(), answer: m.home_faq_a4()},
+    {question: m.home_faq_q5(), answer: m.home_faq_a5()},
+  ];
+}
