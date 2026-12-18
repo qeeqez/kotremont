@@ -24,13 +24,13 @@ function interiorGroups() {
       title: m.service_interior_group3_title(),
       image: {src: "/services-media/bathroom-plumbing.webp", alt: m.service_interior_group3_alt()},
       explanation: m.service_interior_group3_text(),
-      items: [m.service_interior_group3_item1()],
+      items: [m.service_interior_group3_item1(), m.service_interior_group3_item2(), m.service_interior_group3_item3()],
     },
     {
       title: m.service_interior_group4_title(),
       image: {src: "/services-media/utility-fixtures.webp", alt: m.service_interior_group4_alt()},
       explanation: m.service_interior_group4_text(),
-      items: [m.service_interior_group4_item1(), m.service_interior_group4_item2()],
+      items: [m.service_interior_group4_item1(), m.service_interior_group4_item2(), m.service_interior_group4_item3()],
     },
   ];
 }
@@ -41,13 +41,13 @@ function exteriorGroups() {
       title: m.service_exterior_group1_title(),
       image: {src: "/services-media/finished-facade.webp", alt: m.service_exterior_group1_alt()},
       explanation: m.service_exterior_group1_text(),
-      items: [m.service_exterior_group1_item1()],
+      items: [m.service_exterior_group1_item1(), m.service_exterior_group1_item2()],
     },
     {
       title: m.service_exterior_group2_title(),
       image: {src: "/services-media/terracotta-roof-detail.webp", alt: m.service_exterior_group2_alt()},
       explanation: m.service_exterior_group2_text(),
-      items: [m.service_exterior_group2_item1()],
+      items: [m.service_exterior_group2_item1(), m.service_exterior_group2_item2(), m.service_exterior_group2_item3()],
     },
     {
       title: m.service_exterior_group3_title(),
@@ -82,7 +82,7 @@ function fabricationGroups() {
       title: m.service_fabrication_group2_title(),
       image: {src: "/services-media/interior-doorway.webp", alt: m.service_fabrication_group2_alt()},
       explanation: m.service_fabrication_group2_text(),
-      items: [m.service_fabrication_group2_item1()],
+      items: [m.service_fabrication_group2_item1(), m.service_fabrication_group2_item2()],
     },
     {
       title: m.service_fabrication_group3_title(),
@@ -99,13 +99,23 @@ function handymanGroups() {
       title: m.service_handyman_group1_title(),
       image: {src: "/services-media/new-faucet.webp", alt: m.service_handyman_group1_alt()},
       explanation: m.service_handyman_group1_text(),
-      items: [m.service_handyman_group1_item1(), m.service_handyman_group1_item2()],
+      items: [
+        m.service_handyman_group1_item1(),
+        m.service_handyman_group1_item2(),
+        m.service_handyman_group1_item3(),
+        m.service_handyman_group1_item4(),
+      ],
     },
     {
       title: m.service_handyman_group2_title(),
       image: {src: "/services-media/curtain-installation.webp", alt: m.service_handyman_group2_alt()},
       explanation: m.service_handyman_group2_text(),
-      items: [m.service_handyman_group2_item1(), m.service_handyman_group2_item2(), m.service_handyman_group2_item3()],
+      items: [
+        m.service_handyman_group2_item1(),
+        m.service_handyman_group2_item2(),
+        m.service_handyman_group2_item3(),
+        m.service_handyman_group2_item4(),
+      ],
     },
     {
       title: m.service_handyman_group3_title(),
@@ -129,13 +139,13 @@ function odorRemovalGroups() {
       title: m.service_odor_group1_title(),
       image: {src: "/services-media/upholstery-textiles.webp", alt: m.service_odor_group1_alt()},
       explanation: m.service_odor_group1_text(),
-      items: [m.service_odor_group1_item1()],
+      items: [m.service_odor_group1_item1(), m.service_odor_group1_item2()],
     },
     {
       title: m.service_odor_group2_title(),
       image: {src: "/services-media/pet-odor-home.webp", alt: m.service_odor_group2_alt()},
       explanation: m.service_odor_group2_text(),
-      items: [m.service_odor_group2_item1()],
+      items: [m.service_odor_group2_item1(), m.service_odor_group2_item2()],
     },
     {
       title: m.service_odor_group3_title(),

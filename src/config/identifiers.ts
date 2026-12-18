@@ -15,6 +15,7 @@ export const repairScopeAnchors = {
 } as const;
 
 export const serviceSlugs = ["interior", "exterior", "fabrication", "handyman", "odor-removal"] as const;
+export type ServiceSlug = (typeof serviceSlugs)[number];
 
 export const ogPagePaths = [
   "/",

@@ -4,10 +4,12 @@ import {RepairNavigation} from "@/components/RepairNavigation";
 import {ContentImage} from "@/components/ContentImage";
 import {ContactBanner, PrimaryInquiry} from "@/components/ContactActions";
 import {ServiceDirectory} from "@/components/ServiceDirectory";
+import {PopularTasks} from "@/components/PopularTasks";
+import {AntalyaScenarios, HomeFaq} from "@/components/HomeSeoSections";
 import {brand, contact} from "@/config/content";
 import {getFeaturedReviews, reviewAnchor} from "@/config/reviews";
 import {getHomeSeo, serializeJsonLd} from "@/lib/seo";
-import {getWebsiteStructuredData} from "@/lib/seo-structured";
+import {getHomeFaqStructuredData, getWebsiteStructuredData} from "@/lib/seo-structured";
 import {m} from "@/paraglide/messages.js";
 import {baseLocale, getLocale} from "@/paraglide/runtime.js";
 
@@ -29,11 +31,15 @@ export const Route = createFileRoute("/")({
       fetchPriority: "high" as const,
     };
     const links = [...seo.links, preloadHero];
-    if (!import.meta.env.SSR || getLocale() !== baseLocale) return {...seo, links};
+    if (!import.meta.env.SSR) return {...seo, links};
+    const scripts = [
+      ...(getLocale() === baseLocale ? [{type: "application/ld+json", children: serializeJsonLd(getWebsiteStructuredData())}] : []),
+      {type: "application/ld+json", children: serializeJsonLd(getHomeFaqStructuredData())},
+    ];
     return {
       ...seo,
       links,
-      scripts: [{type: "application/ld+json", children: serializeJsonLd(getWebsiteStructuredData())}],
+      scripts,
     };
   },
   component: Home,
@@ -51,8 +57,11 @@ function Home() {
         <ServiceDirectory />
       </section>
       <ReviewHighlights />
+      <PopularTasks />
+      <AntalyaScenarios />
       <EstimateGuide />
       <ServiceArea />
+      <HomeFaq />
       <ContactBanner />
     </>
   );

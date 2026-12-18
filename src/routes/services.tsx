@@ -1,6 +1,7 @@
 import {ArrowRight} from "lucide-react";
 import {Link, createFileRoute} from "@tanstack/react-router";
 import {PageIntro} from "@/components/PageIntro";
+import {PopularTasks} from "@/components/PopularTasks";
 import {ServiceDirectory} from "@/components/ServiceDirectory";
 import {repairScopeAnchors} from "@/config/content";
 import {createSeoMetadata, getBreadcrumbItems, getBreadcrumbStructuredData, serializeJsonLd} from "@/lib/seo";
@@ -39,6 +40,7 @@ function Services() {
         </div>
         <ServiceDirectory />
       </section>
+      <PopularTasks />
       <RepairScopeGuide />
     </>
   );
