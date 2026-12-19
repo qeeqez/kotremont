@@ -5,7 +5,7 @@ import {defineConfig} from "cf/config";
 export default defineConfig({
   worker: {
     name: "kotremont",
-    compatibilityDate: "2026-01-09",
+    compatibilityDate: "2026-12-19",
     assets: {
       htmlHandling: "drop-trailing-slash",
       notFoundHandling: "404-page",

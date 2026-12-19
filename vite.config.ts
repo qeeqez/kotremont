@@ -295,7 +295,7 @@ export default defineConfig({
         viteEnvironment: {name: "ssr"},
         config: {
           name: "kotremont-prerender",
-          compatibilityDate: "2026-01-09",
+          compatibilityDate: "2026-12-19",
           compatibilityFlags: ["nodejs_compat"],
           entrypoint: "src/server.ts",
         },
