@@ -1,10 +1,10 @@
 import {baseLocale, locales} from "@/paraglide/runtime.js";
-import {getServices} from "@/config/services";
+import {serviceSlugs} from "@/config/identifiers";
 import {localizedAbsoluteUrl, siteUrl} from "@/lib/seo";
 import {sitemapDates} from "@/lib/sitemap-dates";
 
 export function getSitemapPaths() {
-  return ["/", "/about", "/services", ...getServices().map(({slug}) => "/services/" + slug), "/reviews", "/contact"];
+  return ["/", "/about", "/services", ...serviceSlugs.map((slug) => "/services/" + slug), "/reviews", "/contact"];
 }
 
 function escapeXml(value: string) {
