@@ -3,7 +3,7 @@
 - [x] 1.1 Bind `www.kotremont.com` as a custom domain in `wrangler.jsonc` without changing existing routes.
 - [x] 1.2 Add a pure `getCanonicalRedirectUrl` helper plus Worker wiring in `src/server.ts`: 301 www→apex and http→https for production hosts only, preserving path and query; stamp safe security headers on Worker responses.
 - [x] 1.3 Unit-check the helper (www, http, query preservation, localhost/workers.dev untouched) with a runnable script.
-- [ ] 1.4 (Manual, dashboard) Create a Cloudflare Redirect Rule `www.kotremont.com/* → https://kotremont.com/:splat 301` — verified that domain-level rules are unsupported in `_redirects` and that this deployment is asset-only, so no in-repo file can do the edge hostname redirect today.
+- [x] 1.4 (Manual, dashboard) Create a Cloudflare Redirect Rule `www.kotremont.com/* → https://kotremont.com/:splat 301` — confirmed existing in Cloudflare (`https://www.kotremont.com/* → https://kotremont.com/${1}`, 301 + preserve query string; proxied `AAAA 100::` placeholder keeps edge routing active).
 
 ## 2. Static headers
 
