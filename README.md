@@ -84,7 +84,7 @@ Defined in [`project.inlang/settings.json`](project.inlang/settings.json):
 
 ### Prerequisites
 
-- **Bun** (`1.5.0` declared in `packageManager`)
+- **Bun** (`1.5.0` declared in `devEngines.packageManager`)
 - **Vite+ CLI (`vp`)** installed globally (or invoked via `bun x vp`)
 
 ### Install & Run Locally
