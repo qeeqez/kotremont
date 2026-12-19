@@ -4,6 +4,7 @@ import {ContactOptions, WhatsAppLink} from "@/components/ContactActions";
 import {PageIntro} from "@/components/PageIntro";
 import {contact} from "@/config/content";
 import {createSeoMetadata, getBreadcrumbItems, getBreadcrumbStructuredData, serializeJsonLd} from "@/lib/seo";
+import {getContactPageStructuredData} from "@/lib/seo-structured";
 import {m} from "@/paraglide/messages.js";
 
 export const Route = createFileRoute("/contact")({
@@ -19,6 +20,10 @@ export const Route = createFileRoute("/contact")({
             {
               type: "application/ld+json",
               children: serializeJsonLd(getBreadcrumbStructuredData(getBreadcrumbItems({name: m.contact_intro_title(), path: "/contact"}))),
+            },
+            {
+              type: "application/ld+json",
+              children: serializeJsonLd(getContactPageStructuredData()),
             },
           ],
         }
@@ -56,7 +61,7 @@ function Contact() {
             <dd>
               {m.service_area_exclusivity_text()}
               <div dir="ltr">
-                <a className="text-link" href={contact.googleMaps}>
+                <a className="text-link" href={contact.googleMapsCid}>
                   {contact.address} <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               </div>

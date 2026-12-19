@@ -4,6 +4,7 @@ import {getServiceSummaries} from "@/config/service-summaries";
 import {m} from "@/paraglide/messages.js";
 import {getLocale, locales} from "@/paraglide/runtime.js";
 import {localizedAbsoluteUrl, siteUrl} from "@/lib/seo";
+import {getAntalyaAreaServed} from "@/lib/seo-areas";
 
 const inLanguageByLocale: Record<string, string> = {
   ru: "ru",
@@ -39,54 +40,6 @@ export function getInLanguage(locale: (typeof locales)[number] = getLocale()) {
 const businessPhone = contact.telephone.slice(4);
 export const businessId = `${siteUrl}/#business`;
 
-const turkeyCountry = {
-  "@type": "Country",
-  name: "Türkiye",
-  alternateName: ["Turkey"],
-};
-
-const antalyaAreas = [
-  "Konyaaltı",
-  "Liman",
-  "Hurma",
-  "Sarısu",
-  "Gürsu",
-  "Altınkum",
-  "Uncalı",
-  "Lara",
-  "Şirinyalı",
-  "Güzeloba",
-  "Muratpaşa",
-  "Kepez",
-  "Döşemealtı",
-  "Kundu",
-  "Belek",
-  "Kemer",
-] as const;
-
-function getAntalyaAreaServed() {
-  return [
-    {
-      "@type": "City",
-      name: "Antalya",
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: "Antalya Province",
-        containedInPlace: turkeyCountry,
-      },
-    },
-    ...antalyaAreas.map((name) => ({
-      "@type": "Place",
-      name,
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: "Antalya",
-        containedInPlace: turkeyCountry,
-      },
-    })),
-  ];
-}
-
 function getOfferCatalog(locale: (typeof locales)[number]) {
   return {
     "@type": "OfferCatalog",
@@ -105,6 +58,7 @@ function getOfferCatalog(locale: (typeof locales)[number]) {
 
 type ServiceStructuredDataInput = {
   slug: string;
+  title?: string;
   shortTitle: string;
   description: string;
   questions: readonly {question: string; answer: string}[];
@@ -113,14 +67,18 @@ type ServiceStructuredDataInput = {
 export function getServiceStructuredData(service: ServiceStructuredDataInput, locale: (typeof locales)[number] = getLocale()) {
   const canonical = localizedAbsoluteUrl("/services/" + service.slug, locale);
   const inLanguage = getInLanguage(locale);
+  const summary = getServiceSummaries().find((item) => item.slug === service.slug);
+  const image = summary ? `${siteUrl}${summary.illustrationSrc}` : undefined;
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Service",
         "@id": `${canonical}#service`,
+        name: service.title ?? service.shortTitle,
         serviceType: service.shortTitle,
         description: service.description,
+        ...(image ? {image} : {}),
         url: canonical,
         inLanguage,
         provider: {"@id": businessId},
@@ -158,12 +116,7 @@ export function getBusinessStructuredData() {
           `${siteUrl}/services-media/finished-bathroom.webp`,
           `${siteUrl}/services-media/fitted-kitchen.webp`,
         ],
-        logo: {
-          "@type": "ImageObject",
-          url: `${siteUrl}${iconPath}`,
-          width: 512,
-          height: 512,
-        },
+        logo: {"@type": "ImageObject", url: `${siteUrl}${iconPath}`, width: 512, height: 512},
         telephone: businessPhone,
         areaServed: getAntalyaAreaServed(),
         contactPoint: {
@@ -171,17 +124,10 @@ export function getBusinessStructuredData() {
           contactType: "customer service",
           telephone: businessPhone,
           url: contact.whatsapp,
-          availableLanguage: ["Russian"],
+          availableLanguage: ["Russian", "English", "Turkish"],
         },
-        address: {
-          "@type": "PostalAddress",
-          ...contact.postalAddress,
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 36.8525,
-          longitude: 30.611,
-        },
+        address: {"@type": "PostalAddress", ...contact.postalAddress},
+        geo: {"@type": "GeoCoordinates", latitude: 36.8525, longitude: 30.611},
         hasMap: contact.googleMapsCid,
         hasOfferCatalog: getOfferCatalog(locale),
         sameAs: [contact.instagram, contact.telegram, contact.googleMapsCid],
@@ -215,5 +161,83 @@ export function getHomeFaqStructuredData(locale: (typeof locales)[number] = getL
       name: question,
       acceptedAnswer: {"@type": "Answer", text: answer},
     })),
+  };
+}
+
+type WebPageStructuredDataInput = {
+  type: "AboutPage" | "ContactPage" | "CollectionPage";
+  path: string;
+  name: string;
+  description: string;
+  locale: (typeof locales)[number];
+};
+
+function createWebPageNode({type, path, name, description, locale}: WebPageStructuredDataInput) {
+  const canonical = localizedAbsoluteUrl(path, locale);
+  return {
+    "@type": type,
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name,
+    description,
+    inLanguage: getInLanguage(locale),
+    mainEntity: {"@id": businessId},
+  };
+}
+
+export function getAboutPageStructuredData(locale: (typeof locales)[number] = getLocale()) {
+  return {
+    "@context": "https://schema.org",
+    ...createWebPageNode({type: "AboutPage", path: "/about", name: m.about_intro_title(), description: m.seo_about_description(), locale}),
+  };
+}
+
+export function getContactPageStructuredData(locale: (typeof locales)[number] = getLocale()) {
+  const node = createWebPageNode({
+    type: "ContactPage",
+    path: "/contact",
+    name: m.contact_intro_title(),
+    description: m.seo_contact_description(),
+    locale,
+  });
+  return {"@context": "https://schema.org", ...node};
+}
+
+export function getReviewsPageStructuredData(locale: (typeof locales)[number] = getLocale()) {
+  const node = createWebPageNode({
+    type: "CollectionPage",
+    path: "/reviews",
+    name: m.reviews_intro_title(),
+    description: m.seo_reviews_description(),
+    locale,
+  });
+  return {"@context": "https://schema.org", ...node};
+}
+
+export function getServicesPageStructuredData(locale: (typeof locales)[number] = getLocale()) {
+  const listId = `${localizedAbsoluteUrl("/services", locale)}#itemlist`;
+  const page = createWebPageNode({
+    type: "CollectionPage",
+    path: "/services",
+    name: m.services_intro_title(),
+    description: m.seo_services_description(),
+    locale,
+  });
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {...page, mainEntity: {"@id": listId}},
+      {
+        "@type": "ItemList",
+        "@id": listId,
+        name: m.services_catalog_title(),
+        itemListElement: getServiceSummaries().map((service, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: service.shortTitle,
+          url: localizedAbsoluteUrl("/services/" + service.slug, locale),
+        })),
+      },
+    ],
   };
 }

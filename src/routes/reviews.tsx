@@ -4,6 +4,7 @@ import {PageIntro} from "@/components/PageIntro";
 import {ReviewGallery} from "@/components/ReviewGallery";
 import {getReviews} from "@/config/reviews";
 import {createSeoMetadata, getBreadcrumbItems, getBreadcrumbStructuredData, serializeJsonLd} from "@/lib/seo";
+import {getReviewsPageStructuredData} from "@/lib/seo-structured";
 import {m} from "@/paraglide/messages.js";
 
 export const Route = createFileRoute("/reviews")({
@@ -15,6 +16,10 @@ export const Route = createFileRoute("/reviews")({
             {
               type: "application/ld+json",
               children: serializeJsonLd(getBreadcrumbStructuredData(getBreadcrumbItems({name: m.reviews_intro_title(), path: "/reviews"}))),
+            },
+            {
+              type: "application/ld+json",
+              children: serializeJsonLd(getReviewsPageStructuredData()),
             },
           ],
         }
