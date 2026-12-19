@@ -333,7 +333,7 @@ The website SHALL use white pages, light neutral gray repair choices, navy text 
 
 ### Requirement: Surface popular repair tasks and Antalya renovation scenarios
 
-The homepage and services catalog SHALL present scannable links for common Antalya repair tasks linking directly to the relevant service work groups, and the homepage SHALL describe common Antalya homeowner scenarios grounded in verified services.
+The homepage and services catalog SHALL present scannable links for common Antalya repair tasks linking directly to the relevant service work groups, and the homepage SHALL describe common Antalya homeowner scenarios linking to their corresponding service categories.
 
 #### Scenario: Visitor looks for a specific trade or task on the homepage or catalog
 
@@ -345,15 +345,16 @@ The homepage and services catalog SHALL present scannable links for common Antal
 
 - **WHEN** a visitor scrolls the homepage
 - **THEN** they see concise scenarios for move-in or rental refresh, humidity and seasonal rain protection, and finishing a developer-delivered apartment without unsupported price or schedule promises
+- **AND** each scenario links directly to the most relevant service category page
 
 ### Requirement: Provide a homepage buyer FAQ
 
-The homepage SHALL include an expandable buyer FAQ section answering common questions about estimates, wholesale materials, urgent handyman visits, Russian-speaking craftsmen, Antalya districts, payment methods, and warranty up to 24 months.
+The homepage SHALL include an expandable buyer FAQ section with concise, standalone 40–60 word answers covering estimates, wholesale materials, urgent handyman visits, Russian/English/Turkish-speaking craftsmen (with CIS comprehension and translator support for European languages), Antalya districts, payment methods, and warranty up to 24 months.
 
 #### Scenario: Visitor opens a homepage FAQ item
 
 - **WHEN** a visitor expands a question in the homepage FAQ accordion
-- **THEN** they read a factual answer grounded strictly in verified company terms
+- **THEN** they read a factual, self-contained answer grounded strictly in verified company terms that can be extracted without surrounding page context
 
 ### Requirement: Detail concrete tasks inside each service work group
 
@@ -363,3 +364,42 @@ Each service category page SHALL break broad trades into specific verified work-
 
 - **WHEN** a visitor reads the work-item lists on a service detail page
 - **THEN** groups such as plumbing, roof repair, and handyman help list specific verified tasks (such as faucet/toilet/boiler work, leak sealing, mold removal, furniture assembly, and balcony glazing)
+
+### Requirement: Disclose gallery entries progressively on scroll
+
+Once the review collection outgrows a single page, the reviews gallery SHALL initially show the first page of entries and auto-reveal further entries as the visitor scrolls, without buttons or additional copy. The full list SHALL remain server-rendered, and collapsing SHALL apply only as a client-side enhancement.
+
+#### Scenario: A visitor scrolls a large gallery
+
+- **WHEN** the gallery holds more entries than the initial page and the visitor scrolls toward the end of the visible entries
+- **THEN** further entries appear automatically without any action or new controls
+
+#### Scenario: A crawler or no-JS visitor reads the gallery
+
+- **WHEN** the reviews page is read without JavaScript
+- **THEN** every review entry, anchor, and thumbnail is present and visible
+
+#### Scenario: A visitor follows a deep link to a collapsed review
+
+- **WHEN** a visitor opens `/reviews#review-XX` where the entry sits beyond the initially visible page
+- **THEN** the gallery expands to include that entry and the page scrolls to it
+
+### Requirement: Expose service hub links and semantic address in the shared footer
+
+The shared footer SHALL link directly to all five service category pages and wrap the verified street address in a semantic `<address>` element linking to the canonical Google Business Profile URL.
+
+#### Scenario: Visitor or crawler inspects the footer
+
+- **WHEN** a visitor or crawler renders any indexable page
+- **THEN** the footer includes descriptive navigation links to `/services/interior`, `/services/exterior`, `/services/fabrication`, `/services/handyman`, and `/services/odor-removal` in the active locale
+- **AND** the verified address (`Liman, 8. Sk. 2A, 07130 Konyaaltı/Antalya, Türkiye`) is wrapped in `<address>` and links to the canonical Google Maps business profile
+
+### Requirement: Present a factual repair scope comparison table on the services page
+
+The `/services` page SHALL present a scannable comparison table contrasting cosmetic renovation, major renovation, and single household handyman jobs using only verified scope, utility, materials, estimate, and warranty facts.
+
+#### Scenario: Visitor or answer engine compares repair scopes
+
+- **WHEN** a visitor opens `/services`
+- **THEN** they can compare cosmetic renovation, major renovation, and single household jobs in a semantic `<table>` with clear column and row headers
+- **AND** the table omits unsupported pricing, duration, or team-size claims
