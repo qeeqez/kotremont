@@ -30,7 +30,7 @@ function reviewImage(id: string, subject?: string): ReviewImage {
   return {
     src: "/reviews/" + id + ".avif",
     thumbBase: "/reviews/" + id + "-thumb",
-    alt: subject || m.review_image_alt(),
+    alt: subject ? m.review_image_alt_with_subject({subject}) : m.review_image_alt(),
     width: 1200,
     height: 1600,
   };
