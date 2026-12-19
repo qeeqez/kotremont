@@ -38,7 +38,7 @@ The project is public and licensed under the [MIT License](LICENSE) — feel fre
   - Localized `manifest.json` per locale, `JSON-LD` (`HomeAndConstructionBusiness`, `WebSite`, `Service`, `BreadcrumbList`), and per-page `1200×630` localized Open Graph PNGs generated at build time via `src/routes/og/$.ts` (`takumi-js` WASM + `@fontsource-variable/*`).
   - Static `.md` alternates for every canonical HTML page (`<link rel="alternate" type="text/markdown">`) plus `/llms.txt` and `/llms-full.txt` per locale (`scripts/generate-llms.mjs`).
   - Static edge `public/404.html` that localizes itself client-side from the URL prefix (`scripts/generate-fallback-404.mjs`).
-- **Vite+ Unified Toolchain (`vp`)**: Powered by [`vite-plus`](package.json) (`vp dev`, `vp build`, `vp preview`, `vp check`, `vp fmt`, `vp lint`, `vp test`) alongside **TypeScript 7**, **React 19** (React Compiler enabled), and **Bun** (`bun@1.5.0`).
+- **Vite+ Unified Toolchain (`vp`)**: Powered by [`vite-plus`](package.json) (`vp dev`, `vp build`, `vp preview`, `vp check`, `vp fmt`, `vp lint`, `vp test`) alongside **TypeScript 7**, **React 19** (React Compiler enabled), **Node.js 26**, and **Bun** (`bun@1.5.0`).
 - **Source Maps & Strict Quality Guardrails**: Client source maps (`sourcemap: true`) ship for production debugging and Lighthouse audits; automated scripts enforce complete translation coverage and forbid hardcoded UI copy.
 
 ## Tech Stack
@@ -46,7 +46,7 @@ The project is public and licensed under the [MIT License](LICENSE) — feel fre
 | Layer                | Technology                                                                                     |
 | -------------------- | ---------------------------------------------------------------------------------------------- |
 | Framework & Routing  | React 19 (React Compiler) · TanStack Start · TanStack Router                                   |
-| Build & Toolchain    | [Vite+](vite.config.ts) (`vp` / `vite-plus`) · TypeScript 7 · Bun (`1.5.0`)                    |
+| Build & Toolchain    | [Vite+](vite.config.ts) (`vp` / `vite-plus`) · TypeScript 7 · Node.js 26 · Bun (`1.5.0`)       |
 | Internationalization | [Inlang Paraglide JS](project.inlang/settings.json) · Inlang CLI                               |
 | Hosting & Edge       | [Cloudflare Workers Static Assets](cloudflare.config.ts) (`@cloudflare/vite-plugin` v2 + `cf`) |
 | Icons & SVG          | `lucide-react` · `vite-plugin-react-rich-svg` (`svgo`)                                         |
@@ -84,7 +84,8 @@ Defined in [`project.inlang/settings.json`](project.inlang/settings.json):
 
 ### Prerequisites
 
-- **Bun** (`1.5.0` declared in `devEngines.packageManager` and top-level `packageManager` for Cloudflare Workers Builds)
+- **Node.js** (`26` pinned in `.node-version`)
+- **Bun** (`1.5.0` declared in `packageManager`)
 - **Vite+ CLI (`vp`)** installed globally (or invoked via `bun x vp`)
 
 ### Install & Run Locally
