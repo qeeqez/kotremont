@@ -9,6 +9,9 @@ pre-commit:
       glob: "*.{json,md,yaml,yml,css}"
       run: vp fmt --write {staged_files} < /dev/null
       stage_fixed: true
+    seo-lint:
+      glob: "messages/*.json"
+      run: vp lint src/lib/seo.ts < /dev/null
 
 pre-push:
   parallel: true

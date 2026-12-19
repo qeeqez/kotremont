@@ -207,6 +207,7 @@ export default defineConfig({
       "eslint/max-classes-per-file": ["error", 1],
       "oxc/branches-sharing-code": "warn",
       "vite-plus/prefer-vite-plus-imports": "error",
+      "seo/catalog-limits": "error",
     },
     plugins: ["react", "react-perf", "typescript", "jsx-a11y"],
     ignorePatterns: ["*.html", "docker", "public", "**tests**", "*.test.ts", "*.config.ts", "routeTree.gen.ts"],
@@ -219,6 +220,7 @@ export default defineConfig({
         name: "vite-plus",
         specifier: "vite-plus/oxlint-plugin",
       },
+      "./lint/seo-messages.js",
     ],
   },
   server: {
