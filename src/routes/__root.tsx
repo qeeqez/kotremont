@@ -27,7 +27,7 @@ export const Route = createRootRoute({
       },
       {title: m.seo_home_title()},
       {name: "description", content: m.seo_home_description()},
-      {name: "robots", content: "index,follow"},
+      {name: "robots", content: "index,follow,max-image-preview:large,max-snippet:-1"},
     ],
     links: [
       {rel: "stylesheet", href: appCss},

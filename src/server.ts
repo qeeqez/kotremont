@@ -12,6 +12,7 @@ const securityHeaders: Array<[string, string]> = [
   ["X-Frame-Options", "SAMEORIGIN"],
   ["Referrer-Policy", "strict-origin-when-cross-origin"],
   ["Strict-Transport-Security", "max-age=63072000"],
+  ["Permissions-Policy", "camera=(), microphone=(), geolocation=()"],
 ];
 
 function withSecurityHeaders(response: Response): Response {

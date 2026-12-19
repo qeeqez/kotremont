@@ -18,12 +18,22 @@ export const Route = createFileRoute("/services_/$category")({
   },
   head: ({loaderData}) => {
     if (!loaderData) return getNotFoundSeo();
+    const seo = createSeoMetadata({
+      title: loaderData.searchTitle,
+      description: loaderData.description,
+      path: "/services/" + loaderData.slug,
+    });
+    const preloadHero = {
+      rel: "preload",
+      as: "image",
+      type: "image/avif",
+      imageSrcSet: getIllustrationSources(loaderData.illustration.src, 360, 1080).avifSrcSet,
+      imageSizes: serviceSizes,
+      fetchPriority: "high" as const,
+    };
     return {
-      ...createSeoMetadata({
-        title: loaderData.searchTitle,
-        description: loaderData.description,
-        path: "/services/" + loaderData.slug,
-      }),
+      ...seo,
+      links: [...seo.links, preloadHero],
       ...(import.meta.env.SSR
         ? {
             scripts: [
@@ -54,7 +64,9 @@ function ServiceDetails() {
         title={service.title}
         description={service.intro}
         parent="services"
-        visual={<ServiceIllustration image={service.illustration} fullWidth={1080} fullHeight={810} smallWidth={360} />}
+        visual={
+          <ServiceIllustration image={service.illustration} fullWidth={1080} fullHeight={810} smallWidth={360} fetchPriority="high" />
+        }
       >
         <div className="action-row service-intro-actions">
           <PrimaryInquiry message={message} />
@@ -100,28 +112,37 @@ function RelatedServices({related}: {related: Service["related"]}) {
 
 const serviceSizes = "(max-width: 820px) 90vw, (max-width: 1380px) 42vw, 560px";
 
+function getIllustrationSources(src: string, smallWidth: number, fullWidth: number) {
+  const base = src.replace(/\.webp$/, "");
+  const small = `${base}-small`;
+  return {
+    avifSrcSet: `${small}.avif ${smallWidth}w, ${base}.avif ${fullWidth}w`,
+    webpSrcSet: `${small}.webp ${smallWidth}w, ${src} ${fullWidth}w`,
+  };
+}
+
 function ServiceIllustration({
   image,
   loading,
+  fetchPriority,
   fullWidth = 960,
   fullHeight = 720,
   smallWidth = 480,
 }: {
   image: {src: string; alt: string};
   loading?: "lazy";
+  fetchPriority?: "high" | "low" | "auto";
   fullWidth?: number;
   fullHeight?: number;
   smallWidth?: number;
 }) {
-  const base = image.src.replace(/\.webp$/, "");
-  const small = `${base}-small`;
-  const webpSrcSet = `${small}.webp ${smallWidth}w, ${image.src} ${fullWidth}w`;
+  const {avifSrcSet, webpSrcSet} = getIllustrationSources(image.src, smallWidth, fullWidth);
   return (
     <ContentImage
       className="service-illustration"
       src={image.src}
       alt={image.alt}
-      avifSrcSet={`${small}.avif ${smallWidth}w, ${base}.avif ${fullWidth}w`}
+      avifSrcSet={avifSrcSet}
       webpSrcSet={webpSrcSet}
       srcSet={webpSrcSet}
       sizes={serviceSizes}
@@ -129,6 +150,7 @@ function ServiceIllustration({
       height={String(fullHeight)}
       decoding="async"
       loading={loading}
+      fetchPriority={fetchPriority}
     />
   );
 }
