@@ -28,7 +28,8 @@ export async function generateLlmMarkdown(clientDir = defaultClientDir) {
     await writeIndexes(directory, localePages, home);
     localized.push(markdownLink(home.title, new URL("llms.txt", home.canonicalUrl.href.replace(/\/$/, "") + "/").href));
   }
-  await writeIndexes(outputDir, byLanguage.get(homepage.lang), {...homepage, localized});
+  const facts = await readBusinessFacts();
+  await writeIndexes(outputDir, byLanguage.get(homepage.lang), {...homepage, localized, facts});
 }
 
 async function writePage(outputDir, canonicalUrl) {
@@ -69,17 +70,37 @@ function markdownLink(label, href) {
   return `[${label.replace(/[\][]/g, "\\$&")}](<${href}>)`;
 }
 
+async function readBusinessFacts() {
+  const source = await readFile(join(projectRoot, "src/config/content.ts"), "utf8");
+  const field = (name) => source.match(new RegExp(`\\b${name}:\\s*"([^"]+)"`))?.[1];
+  const values = {address: field("address"), phone: field("phone"), whatsapp: field("whatsapp"), googleMapsCid: field("googleMapsCid")};
+  if (Object.values(values).some((value) => !value)) throw new Error("Missing contact constants in src/config/content.ts");
+  return [
+    `Address: ${values.address}`,
+    `Phone: ${values.phone}`,
+    `WhatsApp: ${values.whatsapp}`,
+    `Google Maps: ${values.googleMapsCid}`,
+    "Service area: Antalya Province, Türkiye",
+    "Languages: Russian, English, Turkish (CIS languages understood; translator used for European languages)",
+    "Warranty: Up to 24 months (terms confirmed when discussing the work)",
+  ];
+}
+
 async function writeIndexes(outputDir, pages, home) {
   const links = pages.map(({canonicalUrl, markdownPath, title}) => markdownLink(title, new URL(markdownPath, canonicalUrl.origin).href));
+  const summary = home.facts
+    ? [`> ${home.description || home.title}`, ">", ...home.facts.map((line) => `> ${line}`)]
+    : [`> ${home.description || home.title}`];
+  const languages = home.localized?.length ? ["", "## Languages", "", ...home.localized.map((link) => "- " + link)] : [];
   const index = [
     `# ${home.siteName || home.title}`,
     "",
-    `> ${home.description || home.title}`,
+    ...summary,
     "",
     `## ${home.title}`,
     "",
     ...links.map((link) => "- " + link),
-    ...(home.localized ?? []).map((link) => "- " + link),
+    ...languages,
     "",
   ].join("\n");
   await writeFile(join(outputDir, "llms.txt"), index);

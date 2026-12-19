@@ -19,13 +19,21 @@ const routeSourceFiles = {
     "src/routes/index.tsx",
     "src/components/RepairNavigation.tsx",
     "src/components/ServiceDirectory.tsx",
+    "src/components/PopularTasks.tsx",
+    "src/components/HomeSeoSections.tsx",
     "src/components/ContactActions.tsx",
     "src/config/content.ts",
     "src/config/reviews.ts",
     "src/config/services.ts",
   ],
   "/about": ["src/routes/about.tsx", "src/components/CompanyDetails.tsx", "src/config/content.ts"],
-  "/services": ["src/routes/services.tsx", "src/components/ServiceDirectory.tsx", "src/config/services.ts", "src/config/content.ts"],
+  "/services": [
+    "src/routes/services.tsx",
+    "src/components/ServiceDirectory.tsx",
+    "src/components/PopularTasks.tsx",
+    "src/config/services.ts",
+    "src/config/content.ts",
+  ],
   ...Object.fromEntries(
     serviceSlugs.map((slug) => [
       `/services/${slug}`,
