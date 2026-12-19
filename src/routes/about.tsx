@@ -59,7 +59,68 @@ function About() {
         </section>
       </div>
       <CompanyTerms />
+      <WarrantySection />
+      <LanguagesSection />
     </>
+  );
+}
+
+function WarrantySection() {
+  const items = [
+    {title: m.about_warranty_scope_title(), text: m.about_warranty_scope_text()},
+    {title: m.about_warranty_confirm_title(), text: m.about_warranty_confirm_text()},
+    {title: m.about_warranty_materials_title(), text: m.about_warranty_materials_text()},
+    {title: m.about_warranty_payment_title(), text: m.about_warranty_payment_text()},
+  ];
+  return (
+    <section className="site-width section-block about-section" id="warranty" aria-labelledby="about-warranty-title">
+      <h2 className="content-heading" id="about-warranty-title">
+        {m.about_warranty_title()}
+      </h2>
+      <p className="about-section-lead">{m.about_warranty_intro()}</p>
+      <dl className="about-detail-grid about-detail-grid-2">
+        {items.map(({title, text}) => (
+          <div key={title}>
+            <dt>{title}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="action-row about-warranty-actions">
+        <Link className="action action-accent" to="/contact">
+          {m.about_warranty_contact_cta()} <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+        <Link className="text-link" to="/services">
+          {m.about_warranty_services_cta()} <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function LanguagesSection() {
+  const items = [
+    {title: m.about_languages_spoken_title(), text: m.about_languages_spoken_text()},
+    {title: m.about_languages_cis_title(), text: m.about_languages_cis_text()},
+    {title: m.about_languages_eu_title(), text: m.about_languages_eu_text()},
+  ];
+  return (
+    <section className="about-section-divider about-section" id="languages" aria-labelledby="about-languages-title">
+      <div className="site-width section-block">
+        <h2 className="content-heading" id="about-languages-title">
+          {m.about_languages_title()}
+        </h2>
+        <p className="about-section-lead">{m.about_languages_intro()}</p>
+        <dl className="about-detail-grid about-detail-grid-3">
+          {items.map(({title, text}) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   );
 }
 
