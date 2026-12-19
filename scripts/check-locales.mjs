@@ -1,5 +1,5 @@
 // Guards that every locale code stays consistent across the repo.
-// Run: bun run check:locales (or: node scripts/check-locales.mjs)
+// Run: vp run check:locales (or: node scripts/check-locales.mjs)
 // Fails when settings.json, message files, SEO maps, language names,
 // footer switcher, og images, sitemap routes, or blog redirects disagree
 // on the locale set. See openspec/changes/seo-locale-codes.

@@ -18,7 +18,7 @@
     "dev": "vp dev",
     "build": "vpr generate:sitemap-dates && vp build",
     "preview": "vp preview",
-    "deploy": "cf deploy",
+    "deploy": "vp run build && vp exec cf deploy --prebuilt",
     "prepare": "[ -n \"$CI\" ] || lefthook install --reset-hooks-path",
     "check:i18n": "inlang check --project ./project.inlang",
     "check:i18n:coverage": "vpx scripts/check-paraglide-coverage.mjs",
