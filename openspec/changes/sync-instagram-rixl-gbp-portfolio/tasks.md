@@ -10,7 +10,7 @@
 
 ## 2. Ingestion Script & Weekly CI Workflow
 
-- [ ] 2.1 Add `scripts/sync-instagram-projects.mjs` (plus unit tests with mocked API responses) to fetch recent posts from the official Instagram API, skip already-recorded `instagramId` entries, download media before CDN expiry, upload videos to Rixl, convert posters/photos to AVIF/WebP under `public/projects/`, extract clean hashtag-stripped draft Russian text, and update the project manifest.
+- [ ] 2.1 Add `scripts/sync-instagram-projects.mjs` (plus unit tests with mocked API responses) to fetch recent posts from the official Instagram API, skip already-recorded `instagramId` entries, download media before CDN expiry, upload all videos and photos to Rixl (letting Rixl handle AVIF/WebP optimization and poster extraction; no binaries committed to git), extract clean hashtag-stripped draft Russian text, and update the project manifest.
 - [ ] 2.2 Add optional GBP gallery upload step inside the sync script posting new videos via `POST .../v4/accounts/{accountId}/locations/{locationId}/media` (`mediaFormat: "VIDEO"`, `locationAssociation.category: "ADDITIONAL"`, public `sourceUrl`), saving the returned media resource name to prevent duplicates (do not attempt videos on `localPosts`).
 - [ ] 2.3 Add `.github/workflows/sync-instagram-projects.yml` running weekly (`cron: "0 6 * * 1"`) and via `workflow_dispatch`, opening/updating a **review PR** whenever new media/drafts are found (never pushing directly to `main`), with token-expiry warning on auth failure.
 

@@ -9,7 +9,7 @@
 **Goals:**
 
 - Reliable, ToS-compliant weekly ingestion using official APIs only (zero scraping, zero Instagram `<iframe>` embeds).
-- Strong video/image SEO and Core Web Vitals via local AVIF/WebP posters/photos, Rixl adaptive streaming with locked `aspect-ratio`, dedicated `/projects/$slug` watch pages, `VideoObject` JSON-LD, and `<video:video>` sitemap entries.
+- Strong video/image SEO and Core Web Vitals via Rixl-optimized AVIF/WebP posters/photos and adaptive streaming with locked `aspect-ratio`, dedicated `/projects/$slug` watch pages, `VideoObject` JSON-LD, and `<video:video>` sitemap entries—without committing media binaries to git.
 - Idempotent, PR-gated workflow so captions, districts, privacy, and 24-locale translations are reviewed before hitting `main`.
 - Optional single-source push to the Google Business Profile media gallery via `media.create`.
 
@@ -28,12 +28,12 @@
    - Skip posts already present by `instagramId` in the manifest; optionally require an allowlist hashtag (e.g. `#сайт` / `#portfolio`) so off-topic posts/stories aren't imported.
    - Open/update a single draft PR rather than pushing straight to `main`, preserving manual review for accuracy, privacy, district naming, and 24-locale translations.
 
-2. **Rixl.com video hosting (`https://api.rixl.com`)**
-   - Upload downloaded MP4 videos immediately before Instagram CDN URLs expire using `RIXL_API_KEY` (`X-API-Key` header) and `RIXL_PROJECT_ID` (via official Rixl JS SDK or REST API).
-   - Keep video and poster assets **public** (not signed/token-gated) so Googlebot can crawl and index them.
+2. **Rixl.com media hosting & optimization (`https://api.rixl.com`)**
+   - Upload downloaded photos and MP4 videos immediately before Instagram CDN URLs expire using `RIXL_API_KEY` (`X-API-Key` header) and `RIXL_PROJECT_ID` (via official Rixl JS SDK or REST API).
+   - Let **Rixl** handle AVIF/WebP image optimization, responsive image variants, multi-bitrate HLS/DASH transcoding, poster thumbnail extraction, and global edge caching—do not duplicate or commit project media binaries under `public/projects/`.
+   - Keep video, image, and poster assets **public** (not signed/token-gated) so Googlebot can crawl and index them.
    - Prefer a branded custom domain (e.g. `media.kotremont.com`) if enabled on the Rixl plan for link durability.
-   - Store the returned Rixl asset ID, HLS/DASH/MP4 URL(s), duration (ISO 8601), dimensions, and poster URL in the project manifest.
-   - Download/convert poster frames and photo posts into local AVIF/WebP files under `public/projects/` for fast LCP and immutable `_headers` caching.
+   - Store the returned Rixl asset ID, HLS/DASH/MP4 URL(s), optimized AVIF/WebP image/poster URLs, duration (ISO 8601), and dimensions in the project manifest.
 
 3. **Caption & keyword extraction across 24 locales**
    - Strip hashtags/emojis and extract a clean draft Russian title, concise summary, and candidate keywords/service category (`interior`, `exterior`, `fabrication`, `handyman`, `odor-removal`).

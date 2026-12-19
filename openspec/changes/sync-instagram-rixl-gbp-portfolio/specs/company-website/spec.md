@@ -4,7 +4,7 @@
 
 ### Requirement: Publish real renovation project pages with Rixl-hosted videos
 
-The site SHALL publish a `/projects` portfolio index and dedicated `/projects/{slug}` case-study pages sourced from verified project entries (ingested from Instagram via official API or curated manually), using local AVIF/WebP photos/posters and Rixl-delivered public videos without Instagram `<iframe>` embeds.
+The site SHALL publish a `/projects` portfolio index and dedicated `/projects/{slug}` case-study pages sourced from verified project entries (ingested from Instagram via official API or curated manually), serving Rixl-optimized AVIF/WebP photos/posters and Rixl-delivered public videos without Instagram `<iframe>` embeds.
 
 #### Scenario: Visitor browses a project video page
 
@@ -24,7 +24,7 @@ An automated weekly workflow SHALL fetch new approved posts from `@kotremontanta
 #### Scenario: Weekly sync finds a new opted-in Instagram video post
 
 - **WHEN** the scheduled job runs and finds a post not yet recorded in the project manifest
-- **THEN** it uploads the video to Rixl, saves optimized AVIF/WebP poster assets under `public/projects/`, records draft caption metadata (without publishing untranslated copy live), and opens or updates a review PR
+- **THEN** it uploads the video/photos to Rixl (letting Rixl handle AVIF/WebP optimization and poster extraction), records the returned Rixl URLs and draft caption metadata (without publishing untranslated copy live or committing media binaries), and opens or updates a review PR
 
 #### Scenario: Weekly sync runs with no new posts
 
