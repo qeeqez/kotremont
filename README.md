@@ -86,29 +86,27 @@ Defined in [`project.inlang/settings.json`](project.inlang/settings.json):
 
 - **Node.js** (`26` pinned in `.node-version`)
 - **Bun** (`1.5.0` declared in `packageManager`)
-- **Vite+ CLI (`vp`)** installed globally (or invoked via `bun x vp`)
+- **Vite+ CLI (`vp`)** installed globally (Cloudflare Workers Builds includes it; `vite-plus` is also a project dev dependency)
 
 ### Install & Run Locally
 
 ```bash
 git clone https://github.com/qeeqez/kotremont.git
 cd kotremont
-bun install --frozen-lockfile
+vp install --frozen-lockfile
 ```
 
 Start the local dev server with Vite+ (`http://localhost:3000`):
 
 ```bash
 vp dev
-# or
-bun run dev
 ```
 
 Build the full static site (generates sitemap git dates, compiles Paraglide + client/SSR bundles, prerenders all localized routes, generates `.md` / `llms*.txt`, and inlines CSS + locale `modulepreload`):
 
 ```bash
-bun run build
-# or directly via Vite+ (uses existing src/lib/sitemap-dates.ts):
+vp run build
+# or run Vite directly (uses existing src/lib/sitemap-dates.ts):
 vp build
 ```
 
@@ -116,8 +114,6 @@ Preview the built static output locally:
 
 ```bash
 vp preview
-# or
-bun run preview
 ```
 
 ## Commands & Scripts
@@ -140,14 +136,14 @@ This repository uses the unified **Vite+ (`vp`)** toolchain for development, for
 
 ### `package.json` Scripts
 
-Run with `vpr <script>` (or `bun run <script>`):
+Run with `vpr <script>`:
 
 | Script                   | Description                                                                                                                                                                                           |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `dev`                    | Runs `vp dev`                                                                                                                                                                                         |
 | `build`                  | Runs `vpr generate:sitemap-dates && vp build` (updates `src/lib/sitemap-dates.ts` from git history, then builds static assets)                                                                        |
 | `preview`                | Runs `vp preview`                                                                                                                                                                                     |
-| `deploy`                 | Deploys static assets to Cloudflare via `cf deploy`                                                                                                                                                   |
+| `deploy`                 | Builds and deploys static assets to Cloudflare via `vp run build && vp exec cf deploy --prebuilt`                                                                                                     |
 | `check:i18n`             | Validates Inlang project and message catalogs (`inlang check --project ./project.inlang`)                                                                                                             |
 | `check:i18n:coverage`    | Runs `vpx scripts/check-paraglide-coverage.mjs` — verifies zero hardcoded copy/Cyrillic in `src/` or `public/` and 100% key usage matching `messages/ru.json`                                         |
 | `check:locales`          | Runs `vpx scripts/check-locales.mjs` — verifies all 24 locales stay synced across `project.inlang/settings.json`, `messages/*.json`, SEO maps, footer switcher, OG config, sitemaps, and `_redirects` |
@@ -203,25 +199,26 @@ This repository follows a spec-driven workflow using **OpenSpec** (`@fission-ai/
 
 ### Git Hooks & Quality Checks
 
-[`lefthook.yml`](lefthook.yml) configures automatic hooks via `bun install` (`prepare` script):
+[`lefthook.yml`](lefthook.yml) configures automatic hooks via `vp install` (`prepare` script):
 
 - **Pre-commit**: `vp check --fix` on staged JS/TS files and `vp fmt --write` on staged JSON/Markdown/YAML/CSS files.
-- **Pre-push**: `vp test related` and `bun run check:locales`.
+- **Pre-push**: `vp test related` and `vpr check:locales`.
 
 Full validation before opening a PR:
 
 ```bash
 vp check
-bun run check:locales
-bun run check:i18n
-bun run check:i18n:coverage
+vpr check:locales
+vpr check:i18n
+vpr check:i18n:coverage
 openspec validate --specs
-bun run build
+vp run build
 ```
 
 ## Architecture & Deployment
 
-- **Cloudflare Workers Static Assets**: [`cloudflare.config.ts`](cloudflare.config.ts) intentionally omits a runtime `entrypoint`, so `cf deploy` publishes purely static assets from `.cloudflare/output/v1/workers/default/assets` to `kotremont.com`.
+- **Cloudflare Workers Static Assets**: [`cloudflare.config.ts`](cloudflare.config.ts) intentionally omits a runtime `entrypoint`, so `vp exec cf deploy --prebuilt` publishes purely static assets from `.cloudflare/output/v1/workers/default/assets` to `kotremont.com`.
+- **Cloudflare Workers Builds**: set the **Build command** to `vp run build` and the **Deploy command** to `vp exec cf deploy --prebuilt`. Workers Builds includes the global `vp` CLI and installs dependencies with Bun from `packageManager`.
 - **Edge Rules**: Caching headers (immutable 1-year caching for media and `/assets/*`, short revalidating TTL + `X-Robots-Tag: noindex, follow` for `llms*.txt` and `*.md`, and security headers) live in [`public/_headers`](public/_headers); retired `/blog` `308` redirects live in [`public/_redirects`](public/_redirects).
 
 ## Reusing This Project
@@ -231,7 +228,7 @@ Because the codebase is MIT-licensed, you can adapt it as a template for your ow
 1. Replace business identity, phone numbers, social links, and address in [`src/config/content.ts`](src/config/content.ts) and [`src/lib/seo-structured.ts`](src/lib/seo-structured.ts).
 2. Update the production domain in [`cloudflare.config.ts`](cloudflare.config.ts), [`src/lib/seo.ts`](src/lib/seo.ts), [`scripts/generate-llms.mjs`](scripts/generate-llms.mjs), and [`public/robots.txt`](public/robots.txt).
 3. Update service categories, copy, and customer assets in [`src/config/`](src/config/), [`messages/`](messages/), and [`public/`](public/) (`logo.svg`, favicons, reviews, and media).
-4. Adjust supported locales in [`project.inlang/settings.json`](project.inlang/settings.json), then run `bun run check:locales`, `bun run check:i18n:coverage`, and `bun run generate:fallback-404`.
+4. Adjust supported locales in [`project.inlang/settings.json`](project.inlang/settings.json), then run `vpr check:locales`, `vpr check:i18n:coverage`, and `vpr generate:fallback-404`.
 
 ## Author
 

@@ -21,5 +21,5 @@ pre-push:
       run: vp test related {push_files} --run --reporter=verbose --bail=1 < /dev/null
       timeout: 2m
     locales:
-      run: bun run check:locales < /dev/null
+      run: vpr check:locales < /dev/null
       timeout: 2m
