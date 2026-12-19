@@ -24,12 +24,65 @@ check(
   messageFiles.length === locales.length && locales.every((code) => existsSync(join(root, "messages", `${code}.json`)))
 );
 const baseKeys = Object.keys(JSON.parse(read("messages/ru.json")));
+const seoTitleKeys = [
+  "seo_home_title",
+  "seo_services_title",
+  "seo_about_title",
+  "seo_reviews_title",
+  "seo_contact_title",
+  "service_interior_search",
+  "service_exterior_search",
+  "service_fabrication_search",
+  "service_handyman_search",
+  "service_odor_search",
+];
+const seoDescriptionKeys = [
+  "seo_home_description",
+  "seo_services_description",
+  "seo_about_description",
+  "seo_reviews_description",
+  "seo_contact_description",
+  "service_interior_description",
+  "service_exterior_description",
+  "service_fabrication_description",
+  "service_handyman_description",
+  "service_odor_description",
+];
+let titleLengthOk = true;
+let titleUniqueOk = true;
+let descriptionLengthOk = true;
 for (const code of locales) {
-  const keys = Object.keys(JSON.parse(read(`messages/${code}.json`)));
+  const catalogForLocale = JSON.parse(read(`messages/${code}.json`));
+  const keys = Object.keys(catalogForLocale);
   const missing = baseKeys.filter((key) => !keys.includes(key));
-  if (missing.length > 0) check(`messages/${code}.json complete`, false, `missing ${missing.join(", ")}`);
+  if (missing.length > 0) check(`${code}.json complete`, false, `missing ${missing.join(", ")}`);
+
+  const seenTitles = new Map();
+  for (const key of seoTitleKeys) {
+    const value = String(catalogForLocale[key] ?? "");
+    if (value.length > 60) {
+      titleLengthOk = false;
+      check(`${code}.${key} <= 60 chars`, false, `${value.length} chars`);
+    }
+    if (seenTitles.has(value)) {
+      titleUniqueOk = false;
+      check(`${code}.${key} unique title`, false, `duplicates ${seenTitles.get(value)}`);
+    } else {
+      seenTitles.set(value, key);
+    }
+  }
+  for (const key of seoDescriptionKeys) {
+    const value = String(catalogForLocale[key] ?? "");
+    if (value.length > 160) {
+      descriptionLengthOk = false;
+      check(`${code}.${key} <= 160 chars`, false, `${value.length} chars`);
+    }
+  }
 }
 console.log("ok: message catalogs complete");
+if (titleLengthOk) console.log("ok: all SEO titles <= 60 chars");
+if (titleUniqueOk) console.log("ok: all SEO titles unique per locale");
+if (descriptionLengthOk) console.log("ok: all SEO meta descriptions <= 160 chars");
 
 const blockKeys = (source, name) => {
   const match = source.match(new RegExp(`const ${name}[^=]*=\\s*\\{([\\s\\S]*?)\\n\\};`));
