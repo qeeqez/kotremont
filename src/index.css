@@ -813,33 +813,44 @@ html:has(.dialog[open]) {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.75fr) minmax(0, 1fr) auto;
   align-items: start;
   gap: 25px;
   padding-block: 41px 30px;
+}
+.footer-brand p,
+.footer-address {
+  color: var(--dark-muted);
+  font-size: 0.86rem;
+  font-style: normal;
+  margin-top: 12px;
 }
 .footer-brand p {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: var(--dark-muted);
-  font-size: 0.86rem;
-  margin-top: 12px;
 }
 .footer-brand p svg {
+  flex: none;
   color: var(--dark-accent);
 }
-.footer-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px 16px;
+.footer-address a {
+  overflow-wrap: anywhere;
 }
-.footer-links a {
+.footer-links,
+.footer-services {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px 16px;
+}
+.footer-links a,
+.footer-services a {
   display: inline-flex;
   min-height: 38px;
   align-items: center;
   font-size: 0.88rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 .footer-contact {
   display: grid;
@@ -1598,6 +1609,8 @@ a.language-option:hover {
   .review-card:hover span,
   .home-review-link:hover,
   .footer-links a:hover,
+  .footer-services a:hover,
+  .footer-address a:hover,
   .footer-contact a:hover,
   .dark-panel .text-link:hover {
     text-decoration: underline;
@@ -1697,6 +1710,16 @@ a.language-option:hover {
   .header-messengers img {
     width: 23px;
     height: 23px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-brand,
+  .footer-contact {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1802,12 +1825,6 @@ a.language-option:hover {
   }
   .review-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .footer-contact {
-    grid-column: 1 / -1;
   }
 }
 
