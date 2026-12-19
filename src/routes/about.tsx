@@ -4,6 +4,7 @@ import {PropertyStrip} from "@/components/CompanyDetails";
 import {PageIntro} from "@/components/PageIntro";
 import {getCompanyTerms, contact} from "@/config/content";
 import {createSeoMetadata, getBreadcrumbItems, getBreadcrumbStructuredData, serializeJsonLd} from "@/lib/seo";
+import {getAboutPageStructuredData} from "@/lib/seo-structured";
 import {m} from "@/paraglide/messages.js";
 
 export const Route = createFileRoute("/about")({
@@ -15,6 +16,10 @@ export const Route = createFileRoute("/about")({
             {
               type: "application/ld+json",
               children: serializeJsonLd(getBreadcrumbStructuredData(getBreadcrumbItems({name: m.about_intro_title(), path: "/about"}))),
+            },
+            {
+              type: "application/ld+json",
+              children: serializeJsonLd(getAboutPageStructuredData()),
             },
           ],
         }
@@ -84,7 +89,7 @@ function CompanyTerms() {
           <a className="text-link" href={contact.instagram}>
             {m.about_proof_instagram()} <ArrowUpRight size={18} aria-hidden="true" />
           </a>
-          <a className="text-link" href={contact.googleMaps}>
+          <a className="text-link" href={contact.googleMapsCid}>
             Google Maps <ArrowUpRight size={18} aria-hidden="true" />
           </a>
           <Link className="text-link" to="/reviews">
