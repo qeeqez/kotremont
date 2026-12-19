@@ -1,5 +1,5 @@
 import {brand} from "@/config/content";
-import {getServiceBySlug} from "@/config/services";
+import {getServiceSummaries} from "@/config/service-summaries";
 import {m} from "@/paraglide/messages.js";
 
 export type OgPageData =
@@ -65,7 +65,7 @@ export function resolveOgPage(splat: string): OgPageData | undefined {
   if (staticBuilder) return staticBuilder();
   if (!key.startsWith("services/") || !key.endsWith(".png")) return undefined;
   const slug = key.slice("services/".length, -".png".length);
-  const service = getServiceBySlug(slug);
+  const service = getServiceSummaries().find((item) => item.slug === slug);
   if (!service) return undefined;
   return {
     kind: "interior",
