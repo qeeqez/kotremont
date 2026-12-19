@@ -721,7 +721,54 @@ html:has(.dialog[open]) {
   border-top: 1px solid var(--control-line);
 }
 .home-scenarios li {
+  display: flex;
+  flex-direction: column;
   padding-inline-start: 0;
+}
+.home-scenario-link {
+  margin-top: auto;
+  padding-top: 10px;
+}
+.scope-section {
+  display: grid;
+  gap: clamp(24px, 3.6vw, 44px);
+}
+.scope-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.scope-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.scope-table th,
+.scope-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.scope-table thead th {
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+.scope-table tbody th {
+  width: 18%;
+  color: var(--ink);
+  font-weight: 700;
+}
+.scope-table tbody td {
+  color: var(--muted);
+}
+.scope-table tbody tr:last-child th,
+.scope-table tbody tr:last-child td {
+  border-bottom: 0;
 }
 .home-estimate-steps li::marker {
   color: var(--accent);

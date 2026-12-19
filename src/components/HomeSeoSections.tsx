@@ -1,12 +1,21 @@
-import {ChevronDown} from "lucide-react";
+import {ArrowRight, ChevronDown} from "lucide-react";
+import {Link} from "@tanstack/react-router";
 import {getHomeFaqItems} from "@/config/content";
+import type {ServiceSlug} from "@/config/identifiers";
 import {m} from "@/paraglide/messages.js";
 
-function getAntalyaScenarios() {
+type ScenarioItem = {
+  title: string;
+  text: string;
+  cta: string;
+  category: ServiceSlug;
+};
+
+function getAntalyaScenarios(): readonly ScenarioItem[] {
   return [
-    {title: m.home_scenario1_title(), text: m.home_scenario1_text()},
-    {title: m.home_scenario2_title(), text: m.home_scenario2_text()},
-    {title: m.home_scenario3_title(), text: m.home_scenario3_text()},
+    {title: m.home_scenario1_title(), text: m.home_scenario1_text(), cta: m.home_scenario1_cta(), category: "interior"},
+    {title: m.home_scenario2_title(), text: m.home_scenario2_text(), cta: m.home_scenario2_cta(), category: "exterior"},
+    {title: m.home_scenario3_title(), text: m.home_scenario3_text(), cta: m.home_scenario3_cta(), category: "fabrication"},
   ];
 }
 
@@ -18,10 +27,13 @@ export function AntalyaScenarios() {
         <h2 id="home-scenarios-title">{m.home_scenarios_title()}</h2>
       </div>
       <ul className="home-scenarios">
-        {scenarios.map(({title, text}) => (
+        {scenarios.map(({title, text, cta, category}) => (
           <li key={title}>
             <h3>{title}</h3>
             <p>{text}</p>
+            <Link className="text-link home-scenario-link" to="/services/$category" params={{category}}>
+              {cta} <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </li>
         ))}
       </ul>
