@@ -15,5 +15,5 @@
 
 ## 3. Optional Trust & Local Content (Owner-Supplied Material)
 
-- [ ] 3.1 Optionally add factual founder/lead-craftsman bio and written warranty scope/exclusions for the up-to-24-month warranty on `/about` across all 24 locales.
+- [ ] 3.1 Optionally add written brand-level warranty scope/exclusions for the up-to-24-month warranty on `/about` across all 24 locales.
 - [ ] 3.2 Only after real area-specific case studies exist in `publish-real-renovation-projects`, evaluate non-thin district service-area pages (e.g., Konyaaltı/Liman, Lara, Belek, Kemer).

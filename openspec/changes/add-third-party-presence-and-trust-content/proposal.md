@@ -15,7 +15,7 @@ The site's on-site technical SEO, structured data, `llms.txt`, and 24-locale met
 
 - Create and verify external map & directory profiles matching canonical NAP (`Кот Ремонт` / alternate `Kot Remont`, `Liman, 8. Sk. 2A, 07130 Konyaaltı/Antalya, Türkiye`, `+90 (531) 4577870`) — avoiding keyword stuffing in the business name field — then wire verified URLs into `sameAs` and visible contact/footer links.
 - Add analytics/monitoring and indexing push integrations (GA4 with AI-referral tracking, IndexNow for Bing/Yandex).
-- Supply owner-verified trust content for `/about` (optional founder/lead-craftsman bio and written scope/exclusions for the up-to-24-month warranty).
+- Supply optional brand-level trust content for `/about` (written scope/exclusions for the up-to-24-month warranty).
 - Run peer-relative CITE / CORE-EEAT / SERP audits once backlink exports and named Antalya competitors are available.
 - Keep district landing pages deferred until unique real project photos and area-specific facts exist (avoiding thin doorway pages).
 
