@@ -8,9 +8,7 @@ The site currently lacks on-site real renovation case studies and videos, sendin
 
 - **Planned (TODO — do not implement until Instagram, Rixl, and GBP API credentials are available)**:
   - Add a weekly GitHub Actions sync script (`scripts/sync-instagram-projects.mjs`, run via `cron` once a week) that reads new posts from `@kotremontantalya` using the official **Instagram API** (Business/Creator account, filtered by an opt-in hashtag such as `#сайт` or `#portfolio` or explicit allowlist).
-  - Download media before Instagram CDN URLs expire:
-    - Optimize photos and video poster thumbnails into local AVIF/WebP assets under `public/projects/`.
-    - Upload videos via the official **Rixl API** (`https://api.rixl.com`, `X-API-Key: $RIXL_API_KEY`) for adaptive HLS/DASH delivery, poster extraction, and optional custom domain delivery (e.g. `media.kotremont.com`).
+  - Download media before Instagram CDN URLs expire and upload **all project photos, video posters, and videos** via the official **Rixl API** (`https://api.rixl.com`, `X-API-Key: $RIXL_API_KEY`), letting Rixl handle AVIF/WebP image optimization, multi-bitrate HLS/DASH transcoding, poster extraction, and edge delivery (optionally on a custom domain such as `media.kotremont.com`)—without committing bulky media files to `public/projects/`.
   - Record normalized project entries in a versioned manifest (e.g. `src/config/projects.ts` / JSON) with stable Instagram post IDs for idempotency, draft Russian title/description/keywords derived from captions (stripped of hashtag spam), matching service category, district (when approved), media URLs, and upload timestamp.
   - Open a **review Pull Request** (never blind auto-push to `main`) so titles, descriptions, district labels, and translations across all 24 `messages/*.json` locales are verified against `vpr check:locales`, `vpr check:i18n`, and `vpr check:i18n:coverage` before publishing.
   - Publish a `/projects` gallery page and dedicated `/projects/$slug` watch/case-study pages (linked from matching `/services/$category` pages) using lightweight poster-first Rixl video playback, `VideoObject` JSON-LD, and video sitemap metadata.
@@ -24,7 +22,7 @@ None — extends existing `company-website`, `site-seo`, and `sitemap` capabilit
 
 ### Modified Capabilities
 
-- `company-website`: Publish a `/projects` index and dedicated `/projects/$slug` case-study pages hosting self-hosted photos and Rixl-delivered videos, linked from matching service pages (with no Instagram `<iframe>` embeds).
+- `company-website`: Publish a `/projects` index and dedicated `/projects/$slug` case-study pages hosting Rixl-optimized photos/posters and Rixl-delivered videos, linked from matching service pages (with no Instagram `<iframe>` embeds).
 - `site-seo`: Emit `VideoObject` JSON-LD (and `CollectionPage` / `ItemList` on `/projects`) matching visible project video pages, keeping video/poster URLs public and CLS-free.
 - `sitemap`: Include `/projects`, `/projects/{slug}` pages, real git `<lastmod>` dates, and `<video:video>` entries for published project videos.
 
@@ -32,4 +30,4 @@ None — extends existing `company-website`, `site-seo`, and `sitemap` capabilit
 
 - Deferred until credentials exist: Instagram Business/Creator API token, Rixl API key/project ID, and (optional) Google Business Profile API OAuth2 credentials + approved API access.
 - Complements `openspec/changes/publish-real-renovation-projects` (defines the automated ingestion, Rixl hosting, and GBP sync architecture).
-- Future affected files when implemented: `scripts/sync-instagram-projects.mjs`, `.github/workflows/sync-instagram-projects.yml`, `src/config/projects.ts`, `src/routes/projects.tsx`, `src/routes/projects_.$slug.tsx`, `public/projects/`, `src/lib/seo-structured.ts`, `src/lib/sitemap.ts`, `scripts/generate-sitemap-dates.mjs`, `messages/*.json`.
+- Future affected files when implemented: `scripts/sync-instagram-projects.mjs`, `.github/workflows/sync-instagram-projects.yml`, `src/config/projects.ts`, `src/routes/projects.tsx`, `src/routes/projects_.$slug.tsx`, `src/lib/seo-structured.ts`, `src/lib/sitemap.ts`, `scripts/generate-sitemap-dates.mjs`, `messages/*.json`.
