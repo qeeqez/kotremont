@@ -62,7 +62,7 @@ The site SHALL expose truthful JSON-LD without inventing hours, ratings, or `Art
 
 - **WHEN** a crawler reads `/`, `/services`, `/services/{slug}`, `/about`, `/reviews`, or `/contact`
 - **THEN** `/` emits `WebPage` JSON-LD with `inLanguage`, `about`, `publisher` referencing `#business`, and real git `dateModified` when available
-- **AND** `/services/{slug}` emits `WebPage` (with `mainEntity` referencing `#service`, `publisher` referencing `#business`, and `dateModified` when available) plus `Service` JSON-LD with `name`, `serviceType`, `description`, `image`, `url`, `inLanguage`, `provider`, and normalized `areaServed`
+- **AND** `/services/{slug}` emits `WebPage` (with `inLanguage`, `mainEntity` referencing `#service`, `publisher` referencing `#business`, and `dateModified` when available) plus `Service` JSON-LD with `name`, `serviceType`, `description`, `image`, `url`, `provider`, and normalized `areaServed` (omitting invalid `inLanguage` on `Service`)
 - **AND** `/services` emits `CollectionPage` JSON-LD with `publisher`, `dateModified` when available, and an `ItemList` of the five service categories
 - **AND** `/about`, `/contact`, and `/reviews` emit `AboutPage`, `ContactPage`, and `CollectionPage` JSON-LD respectively with `inLanguage`, `mainEntity` and `publisher` referencing `#business`, and `dateModified` when available
 
