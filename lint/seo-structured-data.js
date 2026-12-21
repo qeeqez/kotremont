@@ -188,7 +188,7 @@ export const indexnowKey = defineRule({
 });
 
 export function validateSitemapDateSources(rootDir = defaultRoot) {
-  const scriptPath = join(rootDir, "scripts/generate-sitemap-dates.mjs");
+  const scriptPath = join(rootDir, "scripts/sitemap-dates.mjs");
   if (!existsSync(scriptPath)) return [{messageId: "missingScript"}];
   const source = readFileSync(scriptPath, "utf8");
   const paths = [...new Set([...source.matchAll(/"((?:src|messages|public)\/[^"]+\.[a-z]+)"/g)].map(([, file]) => file))];
@@ -204,15 +204,15 @@ export function validateSitemapDateSources(rootDir = defaultRoot) {
 export const sitemapDateSources = defineRule({
   meta: {
     type: "problem",
-    docs: {description: "Ensure every source path tracked in scripts/generate-sitemap-dates.mjs exists on disk."},
+    docs: {description: "Ensure every source path tracked in scripts/sitemap-dates.mjs exists on disk."},
     messages: {
-      missingScript: "scripts/generate-sitemap-dates.mjs not found.",
+      missingScript: "scripts/sitemap-dates.mjs not found.",
       missingSourceFile: "Tracked sitemap date source file does not exist: {{file}}.",
     },
   },
   create(context) {
     const normalized = context.filename.replaceAll("\\", "/");
-    if (!normalized.endsWith("/scripts/generate-sitemap-dates.mjs")) return {};
+    if (!normalized.endsWith("/scripts/sitemap-dates.mjs")) return {};
     return {
       Program(node) {
         for (const issue of validateSitemapDateSources()) {

@@ -34,7 +34,7 @@ The project is public and licensed under the [MIT License](LICENSE) — feel fre
 - **Per-Locale Client Bundle Splitting**: A custom Vite plugin (`splitClientLocaleMessages` in `vite.config.ts`) replaces Paraglide's barrel with dynamic per-locale imports, `src/client.tsx` loads only the active locale chunk before hydrating, and `scripts/optimize-static-html.mjs` injects `<link rel="modulepreload" fetchPriority="low">` for that locale's chunk.
 - **Pure Custom CSS + Inlined Critical Styles**: No CSS utility runtime (`src/index.css`). At build time, `optimizeStaticHtml` inlines the built stylesheet directly into each prerendered HTML `<head>` to eliminate render-blocking CSS requests.
 - **Automated SEO, Sitemaps, Social Cards & Markdown**:
-  - Per-route `<lastmod>` dates derived from git history (`scripts/generate-sitemap-dates.mjs`), emitted as a root `/sitemap.xml` index and per-locale `/sitemap-{locale}.xml` files.
+  - Content-aware per-route `<lastmod>` dates derived from git history via the SSR-only `virtual:sitemap-dates` Vite plugin (`scripts/sitemap-dates.mjs`), emitted as a root `/sitemap.xml` index and per-locale `/sitemap-{locale}.xml` files.
   - Localized `manifest.json` per locale, `JSON-LD` (`HomeAndConstructionBusiness`, `WebSite`, `Service`, `BreadcrumbList`), and per-page `1200×630` localized Open Graph PNGs generated at build time via `src/routes/og/$.ts` (`takumi-js` WASM + `@fontsource-variable/*`).
   - Static `.md` alternates for every canonical HTML page (`<link rel="alternate" type="text/markdown">`) plus `/llms.txt` and `/llms-full.txt` per locale (`scripts/generate-llms.mjs`).
   - Static edge `public/404.html` that localizes itself client-side from the URL prefix (`scripts/generate-fallback-404.mjs`).
@@ -102,12 +102,10 @@ Start the local dev server with Vite+ (`http://localhost:3000`):
 vp dev
 ```
 
-Build the full static site (generates sitemap git dates, compiles Paraglide + client/SSR bundles, prerenders all localized routes, generates `.md` / `llms*.txt`, and inlines CSS + locale `modulepreload`):
+Build the full static site (computes content-aware sitemap git dates via `virtual:sitemap-dates`, compiles Paraglide + client/SSR bundles, prerenders all localized routes, generates `.md` / `llms*.txt`, and inlines CSS + locale `modulepreload`):
 
 ```bash
 vp run build
-# or run Vite directly (uses existing src/lib/sitemap-dates.ts):
-vp build
 ```
 
 Preview the built static output locally:
@@ -138,17 +136,16 @@ This repository uses the unified **Vite+ (`vp`)** toolchain for development, for
 
 Run with `vpr <script>`:
 
-| Script                   | Description                                                                                                                                                                                           |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dev`                    | Runs `vp dev`                                                                                                                                                                                         |
-| `build`                  | Runs `vpr generate:sitemap-dates && vp build` (updates `src/lib/sitemap-dates.ts` from git history, then builds static assets)                                                                        |
-| `preview`                | Runs `vp preview`                                                                                                                                                                                     |
-| `deploy`                 | Builds and deploys static assets to Cloudflare via `vp run build && vp exec cf deploy --prebuilt`                                                                                                     |
-| `check:i18n`             | Validates Inlang project and message catalogs (`inlang check --project ./project.inlang`)                                                                                                             |
-| `check:i18n:coverage`    | Runs `vpx scripts/check-paraglide-coverage.mjs` — verifies zero hardcoded copy/Cyrillic in `src/` or `public/` and 100% key usage matching `messages/ru.json`                                         |
-| `check:locales`          | Runs `vpx scripts/check-locales.mjs` — verifies all 24 locales stay synced across `project.inlang/settings.json`, `messages/*.json`, SEO maps, footer switcher, OG config, sitemaps, and `_redirects` |
-| `generate:fallback-404`  | Runs `vpx scripts/generate-fallback-404.mjs` — regenerates `public/404.html` from `messages/*.json`                                                                                                   |
-| `generate:sitemap-dates` | Runs `vpx scripts/generate-sitemap-dates.mjs` — updates `src/lib/sitemap-dates.ts` with git commit dates per route and locale                                                                         |
+| Script                  | Description                                                                                                                                                                                           |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dev`                   | Runs `vp dev`                                                                                                                                                                                         |
+| `build`                 | Runs `vp build` (computes content-aware sitemap dates via `virtual:sitemap-dates` and builds static assets)                                                                                           |
+| `preview`               | Runs `vp preview`                                                                                                                                                                                     |
+| `deploy`                | Builds and deploys static assets to Cloudflare via `vp run build && vp exec cf deploy --prebuilt`                                                                                                     |
+| `check:i18n`            | Validates Inlang project and message catalogs (`inlang check --project ./project.inlang`)                                                                                                             |
+| `check:i18n:coverage`   | Runs `vpx scripts/check-paraglide-coverage.mjs` — verifies zero hardcoded copy/Cyrillic in `src/` or `public/` and 100% key usage matching `messages/ru.json`                                         |
+| `check:locales`         | Runs `vpx scripts/check-locales.mjs` — verifies all 24 locales stay synced across `project.inlang/settings.json`, `messages/*.json`, SEO maps, footer switcher, OG config, sitemaps, and `_redirects` |
+| `generate:fallback-404` | Runs `vpx scripts/generate-fallback-404.mjs` — regenerates `public/404.html` from `messages/*.json`                                                                                                   |
 
 ## Project Structure
 
