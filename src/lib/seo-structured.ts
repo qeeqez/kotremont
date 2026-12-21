@@ -90,7 +90,6 @@ export function getServiceStructuredData(service: ServiceStructuredDataInput, lo
         description: service.description,
         ...(image ? {image} : {}),
         url: canonical,
-        inLanguage,
         provider: {"@id": businessId},
         areaServed: getAntalyaAreaServed(),
       },
