@@ -145,4 +145,16 @@ describe("seo/structured-data AST rule", () => {
     visitor["Program:exit"]?.({type: "Program"} as never);
     expect(reports).toEqual([{messageId: "missingHomeWebPage"}]);
   });
+
+  it("forbids invalid inLanguage on schema.org/Service nodes", () => {
+    const {visitor, reports} = runVisitor("/repo/src/lib/seo-structured.ts");
+    visitor.ObjectExpression?.({
+      type: "ObjectExpression",
+      properties: [
+        {type: "Property", computed: false, key: {type: "Literal", value: "@type"}, value: {type: "Literal", value: "Service"}},
+        {type: "Property", computed: false, key: {type: "Identifier", name: "inLanguage"}, value: {type: "Identifier", name: "inLanguage"}},
+      ],
+    } as never);
+    expect(reports).toEqual([{messageId: "forbiddenServiceInLanguage"}]);
+  });
 });

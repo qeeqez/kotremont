@@ -90,6 +90,9 @@ function createStructuredFileVisitor(normalized, context) {
         const types = getStringValues(findProp(node, "@type")?.value);
         const forbidden = types.find((type) => FORBIDDEN_ARTICLE_TYPES.has(type));
         if (forbidden) report({node, messageId: "forbiddenArticleType", data: {type: forbidden}});
+        if (types.includes("Service") && findProp(node, "inLanguage")) {
+          report({node: findProp(node, "inLanguage"), messageId: "forbiddenServiceInLanguage"});
+        }
       }
       if (isStructuredFile && isBusinessEntityNode(node)) {
         sawBusiness = true;
@@ -135,6 +138,7 @@ export const structuredData = defineRule({
       missingPublisher: "createWebPageNode must link publisher to businessId.",
       missingHomeWebPage: "src/routes/index.tsx must emit getHomePageStructuredData() in head().",
       forbiddenArticleType: 'Do not emit fabricated "{{type}}" schema on non-blog commercial pages.',
+      forbiddenServiceInLanguage: "inLanguage is not a valid property on schema.org/Service; keep it on WebPage/FAQPage instead.",
     },
   },
   create(context) {
