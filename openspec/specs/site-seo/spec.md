@@ -118,7 +118,7 @@ The site SHALL identify Antalya and its key districts (including Konyaaltı neig
 - **WHEN** a visitor opens a service detail page
 - **THEN** its search title and visible headings identify specific jobs appropriate to the category
 - **AND** descriptive links connect the visitor to complementary service pages
-- **AND** expanded factual buyer Q&As cover work scope, estimates, wholesale materials, payment, and warranty up to 24 months
+- **AND** expanded factual buyer Q&As cover work scope, estimates, wholesale materials, payment, warranty up to 24 months, and practical Antalya decision topics (mold versus underlying moisture and ventilation, rough-in before finishing sequence, `site yönetimi` coordination, custom fabrication site readiness, and odor-removal preparation versus masking) without fabricating prices, timelines, licenses, ratings, or legal advice
 
 #### Scenario: A visitor or search crawler inspects Antalya neighborhood and trade coverage
 
