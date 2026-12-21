@@ -9,7 +9,7 @@ import {AntalyaScenarios, HomeFaq} from "@/components/HomeSeoSections";
 import {brand, contact} from "@/config/content";
 import {getFeaturedReviews, reviewAnchor} from "@/config/reviews";
 import {getHomeSeo, serializeJsonLd} from "@/lib/seo";
-import {getHomeFaqStructuredData, getWebsiteStructuredData} from "@/lib/seo-structured";
+import {getHomeFaqStructuredData, getHomePageStructuredData, getWebsiteStructuredData} from "@/lib/seo-structured";
 import {m} from "@/paraglide/messages.js";
 import {baseLocale, getLocale} from "@/paraglide/runtime.js";
 
@@ -34,6 +34,7 @@ export const Route = createFileRoute("/")({
     if (!import.meta.env.SSR) return {...seo, links};
     const scripts = [
       ...(getLocale() === baseLocale ? [{type: "application/ld+json", children: serializeJsonLd(getWebsiteStructuredData())}] : []),
+      {type: "application/ld+json", children: serializeJsonLd(getHomePageStructuredData())},
       {type: "application/ld+json", children: serializeJsonLd(getHomeFaqStructuredData())},
     ];
     return {

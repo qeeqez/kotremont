@@ -10,7 +10,7 @@
 ## 2. Analytics, Indexing & Live Audits
 
 - [ ] 2.1 Connect **GA4** (or privacy-friendly analytics) with an AI-assistant referral channel group (`chatgpt.com`, `openai.com`, `perplexity.ai`, `gemini.google`, `claude.ai`, `copilot.microsoft.com`, etc.) and verify tracking.
-- [ ] 2.2 Add an **IndexNow** key file and optional publish-time push command for Bing/Yandex/DuckDuckGo updates.
+- [x] 2.2 Add an **IndexNow** key file and optional publish-time push command for Bing/Yandex/DuckDuckGo updates.
 - [ ] 2.3 Collect GSC/Yandex Webmaster query data, backlink CSV exports, and 3–5 named Antalya competitors; run peer-relative CITE, CORE-EEAT, SERP, and rank-tracking baselines and review deltas at 7/14/28/56 days.
 
 ## 3. Optional Trust & Local Content (Owner-Supplied Material)

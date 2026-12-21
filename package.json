@@ -24,7 +24,8 @@
     "check:i18n:coverage": "vpx scripts/check-paraglide-coverage.mjs",
     "check:locales": "vpx scripts/check-locales.mjs",
     "generate:fallback-404": "vpx scripts/generate-fallback-404.mjs",
-    "generate:sitemap-dates": "vpx scripts/generate-sitemap-dates.mjs"
+    "generate:sitemap-dates": "vpx scripts/generate-sitemap-dates.mjs",
+    "submit:indexnow": "vpx scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "@tanstack/react-router": "1.171.0",
