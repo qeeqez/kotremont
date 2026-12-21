@@ -52,5 +52,7 @@ export function getHomeFaqItems() {
     {question: m.home_faq_q3(), answer: m.home_faq_a3()},
     {question: m.home_faq_q4(), answer: m.home_faq_a4()},
     {question: m.home_faq_q5(), answer: m.home_faq_a5()},
+    {question: m.home_faq_q6(), answer: m.home_faq_a6()},
+    {question: m.home_faq_q7(), answer: m.home_faq_a7()},
   ];
 }
