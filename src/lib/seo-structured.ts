@@ -5,6 +5,7 @@ import {m} from "@/paraglide/messages.js";
 import {getLocale, locales} from "@/paraglide/runtime.js";
 import {localizedAbsoluteUrl, siteUrl} from "@/lib/seo";
 import {getAntalyaAreaServed} from "@/lib/seo-areas";
+import {sitemapDates} from "@/lib/sitemap-dates";
 
 const inLanguageByLocale: Record<string, string> = {
   ru: "ru",
@@ -65,13 +66,22 @@ type ServiceStructuredDataInput = {
 };
 
 export function getServiceStructuredData(service: ServiceStructuredDataInput, locale: (typeof locales)[number] = getLocale()) {
-  const canonical = localizedAbsoluteUrl("/services/" + service.slug, locale);
+  const path = "/services/" + service.slug;
+  const canonical = localizedAbsoluteUrl(path, locale);
   const inLanguage = getInLanguage(locale);
   const summary = getServiceSummaries().find((item) => item.slug === service.slug);
   const image = summary ? `${siteUrl}${summary.illustrationSrc}` : undefined;
+  const page = createWebPageNode({
+    type: "WebPage",
+    path,
+    name: service.title ?? service.shortTitle,
+    description: service.description,
+    locale,
+  });
   return {
     "@context": "https://schema.org",
     "@graph": [
+      {...page, mainEntity: {"@id": `${canonical}#service`}},
       {
         "@type": "Service",
         "@id": `${canonical}#service`,
@@ -105,11 +115,11 @@ export function getBusinessStructuredData() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "HomeAndConstructionBusiness",
+        "@type": ["HomeAndConstructionBusiness", "Organization"],
         "@id": businessId,
         name: brand.name,
         alternateName: ["Kot Remont", "KotRemont"],
-        url: siteUrl,
+        url: `${siteUrl}/`,
         description: m.seo_home_description(),
         image: [
           `${siteUrl}/services-media/renovation-hero.webp`,
@@ -124,6 +134,7 @@ export function getBusinessStructuredData() {
           contactType: "customer service",
           telephone: businessPhone,
           url: contact.whatsapp,
+          areaServed: {"@type": "AdministrativeArea", name: "Antalya Province"},
           availableLanguage: ["Russian", "English", "Turkish"],
         },
         address: {"@type": "PostalAddress", ...contact.postalAddress},
@@ -165,7 +176,7 @@ export function getHomeFaqStructuredData(locale: (typeof locales)[number] = getL
 }
 
 type WebPageStructuredDataInput = {
-  type: "AboutPage" | "ContactPage" | "CollectionPage";
+  type: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
   path: string;
   name: string;
   description: string;
@@ -174,6 +185,7 @@ type WebPageStructuredDataInput = {
 
 function createWebPageNode({type, path, name, description, locale}: WebPageStructuredDataInput) {
   const canonical = localizedAbsoluteUrl(path, locale);
+  const dateModified = sitemapDates[`${locale}:${path}`];
   return {
     "@type": type,
     "@id": `${canonical}#webpage`,
@@ -181,38 +193,49 @@ function createWebPageNode({type, path, name, description, locale}: WebPageStruc
     name,
     description,
     inLanguage: getInLanguage(locale),
+    ...(dateModified ? {dateModified} : {}),
+    publisher: {"@id": businessId},
     mainEntity: {"@id": businessId},
   };
 }
 
-export function getAboutPageStructuredData(locale: (typeof locales)[number] = getLocale()) {
-  return {
-    "@context": "https://schema.org",
-    ...createWebPageNode({type: "AboutPage", path: "/about", name: m.about_intro_title(), description: m.seo_about_description(), locale}),
-  };
+export function getHomePageStructuredData(locale: (typeof locales)[number] = getLocale()) {
+  const {mainEntity: _m, ...node} = createWebPageNode({
+    type: "WebPage",
+    path: "/",
+    name: m.seo_home_title(),
+    description: m.seo_home_description(),
+    locale,
+  });
+  return {"@context": "https://schema.org", ...node, about: {"@id": businessId}};
 }
 
-export function getContactPageStructuredData(locale: (typeof locales)[number] = getLocale()) {
-  const node = createWebPageNode({
+export const getAboutPageStructuredData = (locale: (typeof locales)[number] = getLocale()) => ({
+  "@context": "https://schema.org",
+  ...createWebPageNode({type: "AboutPage", path: "/about", name: m.about_intro_title(), description: m.seo_about_description(), locale}),
+});
+
+export const getContactPageStructuredData = (locale: (typeof locales)[number] = getLocale()) => ({
+  "@context": "https://schema.org",
+  ...createWebPageNode({
     type: "ContactPage",
     path: "/contact",
     name: m.contact_intro_title(),
     description: m.seo_contact_description(),
     locale,
-  });
-  return {"@context": "https://schema.org", ...node};
-}
+  }),
+});
 
-export function getReviewsPageStructuredData(locale: (typeof locales)[number] = getLocale()) {
-  const node = createWebPageNode({
+export const getReviewsPageStructuredData = (locale: (typeof locales)[number] = getLocale()) => ({
+  "@context": "https://schema.org",
+  ...createWebPageNode({
     type: "CollectionPage",
     path: "/reviews",
     name: m.reviews_intro_title(),
     description: m.seo_reviews_description(),
     locale,
-  });
-  return {"@context": "https://schema.org", ...node};
-}
+  }),
+});
 
 export function getServicesPageStructuredData(locale: (typeof locales)[number] = getLocale()) {
   const listId = `${localizedAbsoluteUrl("/services", locale)}#itemlist`;
