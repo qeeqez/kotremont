@@ -18,7 +18,8 @@ function withTempDir(fn: (dir: string) => void) {
 }
 
 function git(dir: string, args: string[], date?: string) {
-  const env = date ? {...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date, TZ: "UTC"} : {...process.env, TZ: "UTC"};
+  const {GIT_DIR: _d, GIT_WORK_TREE: _w, GIT_INDEX_FILE: _i, GIT_COMMON_DIR: _c, ...cleanEnv} = process.env;
+  const env = date ? {...cleanEnv, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date, TZ: "UTC"} : {...cleanEnv, TZ: "UTC"};
   return execFileSync("git", args, {cwd: dir, encoding: "utf8", env, stdio: ["ignore", "pipe", "ignore"]});
 }
 

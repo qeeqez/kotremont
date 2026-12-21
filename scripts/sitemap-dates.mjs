@@ -7,7 +7,8 @@ import {fileURLToPath} from "node:url";
 
 const defaultRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const validDatePattern = /^\d{4}-\d{2}-\d{2}$/;
-const gitEnv = {...process.env, TZ: "UTC"};
+const {GIT_DIR: _gitDir, GIT_WORK_TREE: _gitWorkTree, GIT_INDEX_FILE: _gitIndex, GIT_COMMON_DIR: _gitCommon, ...cleanEnv} = process.env;
+const gitEnv = {...cleanEnv, TZ: "UTC"};
 
 export const routeContentFiles = {
   "/": ["src/config/content.ts"],
@@ -99,6 +100,7 @@ function isGitAvailable(rootDir) {
     const out = execFileSync("git", ["rev-parse", "--is-inside-work-tree"], {
       cwd: rootDir,
       encoding: "utf8",
+      env: gitEnv,
       stdio: ["ignore", "pipe", "ignore"],
     });
     return out.trim() === "true";
@@ -143,6 +145,7 @@ function readGitBlobs(rootDir, specs) {
   if (specs.length === 0) return blobs;
   const output = execFileSync("git", ["cat-file", "--batch"], {
     cwd: rootDir,
+    env: gitEnv,
     input: `${specs.join("\n")}\n`,
     maxBuffer: 64 * 1024 * 1024,
     stdio: ["pipe", "pipe", "ignore"],
