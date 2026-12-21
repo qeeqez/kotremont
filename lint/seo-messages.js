@@ -2,6 +2,7 @@ import {readFileSync} from "node:fs";
 import {dirname, join, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {definePlugin, defineRule} from "vite-plus/lint/plugins";
+import {indexnowKey, sitemapDateSources, structuredData} from "./seo-structured-data.js";
 
 const MAX_TITLE_LENGTH = 60;
 const MAX_DESCRIPTION_LENGTH = 160;
@@ -94,5 +95,10 @@ const catalogLimits = defineRule({
 
 export default definePlugin({
   meta: {name: "seo"},
-  rules: {"catalog-limits": catalogLimits},
+  rules: {
+    "catalog-limits": catalogLimits,
+    "structured-data": structuredData,
+    "indexnow-key": indexnowKey,
+    "sitemap-date-sources": sitemapDateSources,
+  },
 });
