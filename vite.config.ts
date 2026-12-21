@@ -12,6 +12,7 @@ import viteReact from "@vitejs/plugin-react";
 import {featuredReviewIds, ogPagePaths, repairScopeAnchors, reviewAnchor, reviewIds, toOgAssetPath} from "./src/config/identifiers";
 import {generateLlmMarkdown} from "./scripts/generate-llms.mjs";
 import {optimizeStaticHtml} from "./scripts/optimize-static-html.mjs";
+import {buildSitemapDates} from "./scripts/sitemap-dates.mjs";
 
 const {baseLocale, locales} = JSON.parse(readFileSync("project.inlang/settings.json", "utf8")) as {
   baseLocale: string;
@@ -49,6 +50,25 @@ const resolvedClientLoaderVirtualId = "\0" + clientLoaderVirtualId;
 const paraglideIndexPath = resolve("src/paraglide/messages/_index.js");
 const ogAssetsVirtualId = "virtual:og-assets";
 const resolvedOgAssetsVirtualId = "\0" + ogAssetsVirtualId;
+const sitemapDatesVirtualId = "virtual:sitemap-dates";
+const resolvedSitemapDatesVirtualId = "\0" + sitemapDatesVirtualId;
+const seoStructuredPath = resolve("src/lib/seo-structured.ts");
+const ssrOnlySeoStructuredStub = [
+  `const fail = () => { throw new Error("src/lib/seo-structured.ts is SSR-only."); };`,
+  `export const businessId = "";`,
+  ...[
+    "getInLanguage",
+    "getServiceStructuredData",
+    "getBusinessStructuredData",
+    "getWebsiteStructuredData",
+    "getHomeFaqStructuredData",
+    "getHomePageStructuredData",
+    "getAboutPageStructuredData",
+    "getContactPageStructuredData",
+    "getReviewsPageStructuredData",
+    "getServicesPageStructuredData",
+  ].map((name) => `export const ${name} = fail;`),
+].join("\n");
 
 type UnicodeRangeTuple = [number, number];
 
@@ -121,6 +141,35 @@ function ogAssetsPlugin() {
         `export const ogLogoDataUri = ${JSON.stringify(ogLogoDataUri)};`,
         `export const ogFontDescriptors = ${JSON.stringify(ogFontDescriptors)};`,
       ].join("\n");
+    },
+  };
+}
+
+function sitemapDatesPlugin() {
+  let cachedModule: string | undefined;
+  return {
+    name: "sitemap-dates-virtual-module",
+    enforce: "pre" as const,
+    buildStart() {
+      cachedModule = undefined;
+    },
+    resolveId(id: string) {
+      if (id === sitemapDatesVirtualId) return resolvedSitemapDatesVirtualId;
+    },
+    load(this: {environment?: {name?: string}}, id: string) {
+      const cleanId = id.split("?")[0];
+      if (cleanId === seoStructuredPath && this.environment?.name === "client") {
+        return ssrOnlySeoStructuredStub;
+      }
+      if (cleanId !== resolvedSitemapDatesVirtualId) return;
+      if (this.environment?.name === "client") {
+        throw new Error("virtual:sitemap-dates is SSR-only and must not be imported in the client bundle.");
+      }
+      if (!cachedModule) {
+        const sitemapDates = buildSitemapDates();
+        cachedModule = `export const sitemapDates = ${JSON.stringify(sitemapDates)};\n`;
+      }
+      return cachedModule;
     },
   };
 }
@@ -247,6 +296,7 @@ export default defineConfig({
     }),
     splitClientLocaleMessages(),
     ogAssetsPlugin(),
+    sitemapDatesPlugin(),
     devtools(),
     tanstackStart({
       pages: [
