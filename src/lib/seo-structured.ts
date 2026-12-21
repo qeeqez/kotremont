@@ -5,7 +5,7 @@ import {m} from "@/paraglide/messages.js";
 import {getLocale, locales} from "@/paraglide/runtime.js";
 import {localizedAbsoluteUrl, siteUrl} from "@/lib/seo";
 import {getAntalyaAreaServed} from "@/lib/seo-areas";
-import {sitemapDates} from "@/lib/sitemap-dates";
+import {sitemapDates} from "virtual:sitemap-dates";
 
 const inLanguageByLocale: Record<string, string> = {
   ru: "ru",

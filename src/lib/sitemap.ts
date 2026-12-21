@@ -1,7 +1,7 @@
 import {baseLocale, locales} from "@/paraglide/runtime.js";
 import {serviceSlugs} from "@/config/identifiers";
 import {localizedAbsoluteUrl, siteUrl} from "@/lib/seo";
-import {sitemapDates} from "@/lib/sitemap-dates";
+import {sitemapDates} from "virtual:sitemap-dates";
 
 export function getSitemapPaths() {
   return ["/", "/about", "/services", ...serviceSlugs.map((slug) => "/services/" + slug), "/reviews", "/contact"];

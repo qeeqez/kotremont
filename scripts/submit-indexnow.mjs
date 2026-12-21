@@ -1,6 +1,5 @@
 // Submits changed or selected canonical URLs to IndexNow (Bing, Yandex, DuckDuckGo, Yep, Seznam, Naver).
 // Run after building and deploying: vpr submit:indexnow [-- --dry-run] [-- --all] [-- --since YYYY-MM-DD] [-- --urls u1,u2]
-import {execFileSync} from "node:child_process";
 import {readdirSync, readFileSync} from "node:fs";
 import {join} from "node:path";
 
@@ -27,21 +26,25 @@ function readIndexNowKey() {
   return expectedKey;
 }
 
+function parseSitemapXml(xml) {
+  const entries = [];
+  for (const [, block] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim();
+    const lastmod = block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.trim();
+    if (loc && loc.startsWith(siteOrigin)) entries.push({loc, lastmod});
+  }
+  return entries;
+}
+
 function parseSitemapUrls() {
   const files = readdirSync(assetsDir).filter((name) => /^sitemap-.+\.xml$/.test(name));
   if (files.length === 0) {
     throw new Error(`No built locale sitemaps found in ${assetsDir}. Run "vpr build" first.`);
   }
-  const entries = [];
-  for (const file of files) {
-    const xml = readFileSync(join(assetsDir, file), "utf8");
-    for (const [, block] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
-      const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim();
-      const lastmod = block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.trim();
-      if (loc && loc.startsWith(siteOrigin)) entries.push({loc, lastmod});
-    }
-  }
-  return entries;
+  return {
+    files,
+    entries: files.flatMap((file) => parseSitemapXml(readFileSync(join(assetsDir, file), "utf8"))),
+  };
 }
 
 function parseFlags(args) {
@@ -65,57 +68,49 @@ function parseFlags(args) {
   return flags;
 }
 
-function parseSitemapDatesFile(source) {
-  const map = new Map();
-  for (const [, key, date] of source.matchAll(/"([^"]+:\S*)":\s*"(\d{4}-\d{2}-\d{2})"/g)) {
-    map.set(key, date);
-  }
-  return map;
-}
-
-function readPreviousSitemapDates() {
-  try {
-    const prev = execFileSync("git", ["show", "HEAD:src/lib/sitemap-dates.ts"], {
-      cwd: root,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    });
-    return parseSitemapDatesFile(prev);
-  } catch {
-    return new Map();
-  }
-}
-
-function localePathToUrl(key) {
-  const sep = key.indexOf(":");
-  const locale = key.slice(0, sep);
-  const path = key.slice(sep + 1);
-  if (locale === "ru") return `${siteOrigin}${path}`;
-  return path === "/" ? `${siteOrigin}/${locale}` : `${siteOrigin}/${locale}${path}`;
-}
-
-function selectChangedUrls(entries) {
-  const prevDates = readPreviousSitemapDates();
-  const currentSource = readFileSync(join(root, "src/lib/sitemap-dates.ts"), "utf8");
-  const currentDates = parseSitemapDatesFile(currentSource);
-  const entrySet = new Set(entries.map((entry) => entry.loc));
-  const changed = [];
-  for (const [key, date] of currentDates) {
-    if (prevDates.get(key) !== date) {
-      const url = localePathToUrl(key);
-      if (entrySet.has(url)) changed.push(url);
-    }
-  }
-  if (changed.length > 0) return changed;
+function selectLatestEntries(entries) {
   const latest = entries.reduce((max, entry) => (entry.lastmod && entry.lastmod > max ? entry.lastmod : max), "");
   return latest ? entries.filter((entry) => entry.lastmod === latest).map((entry) => entry.loc) : [];
 }
 
-function selectUrls(flags, entries) {
+async function fetchLiveSitemapDates(files) {
+  const liveDates = new Map();
+  let fetchedAny = false;
+  await Promise.all(
+    files.map(async (file) => {
+      try {
+        const response = await fetch(`${siteOrigin}/${file}`, {signal: AbortSignal.timeout(5000)});
+        if (!response.ok) return;
+        fetchedAny = true;
+        for (const {loc, lastmod} of parseSitemapXml(await response.text())) {
+          liveDates.set(loc, lastmod);
+        }
+      } catch {
+        // Offline or unreachable — handled by fallback below.
+      }
+    })
+  );
+  return fetchedAny ? liveDates : undefined;
+}
+
+async function selectChangedUrls(files, entries, dryRun) {
+  if (dryRun) return selectLatestEntries(entries);
+  const liveDates = await fetchLiveSitemapDates(files);
+  if (!liveDates) return selectLatestEntries(entries);
+  const changed = entries.filter(({loc, lastmod}) => {
+    const live = liveDates.get(loc);
+    return !liveDates.has(loc) || (lastmod && (!live || lastmod > live));
+  });
+  return changed.map(({loc}) => loc);
+}
+
+async function selectUrls(flags, sitemap) {
   if (flags.urls) return [...new Set(flags.urls)];
-  if (flags.all) return [...new Set(entries.map((entry) => entry.loc))];
-  if (flags.since) return [...new Set(entries.filter((entry) => entry.lastmod && entry.lastmod >= flags.since).map((entry) => entry.loc))];
-  return [...new Set(selectChangedUrls(entries))];
+  if (flags.all) return [...new Set(sitemap.entries.map((entry) => entry.loc))];
+  if (flags.since) {
+    return [...new Set(sitemap.entries.filter((entry) => entry.lastmod && entry.lastmod >= flags.since).map((entry) => entry.loc))];
+  }
+  return [...new Set(await selectChangedUrls(sitemap.files, sitemap.entries, flags.dryRun))];
 }
 
 async function submitBatch(payload, dryRun) {
@@ -138,8 +133,8 @@ async function submitBatch(payload, dryRun) {
 async function main() {
   const flags = parseFlags(process.argv.slice(2));
   const key = readIndexNowKey();
-  const entries = parseSitemapUrls();
-  const urls = selectUrls(flags, entries);
+  const sitemap = parseSitemapUrls();
+  const urls = await selectUrls(flags, sitemap);
   if (urls.length === 0) {
     console.log("No URLs selected for IndexNow submission.");
     return;

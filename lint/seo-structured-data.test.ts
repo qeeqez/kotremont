@@ -43,9 +43,9 @@ describe("seo/sitemap-date-sources helper", () => {
   it("passes when all referenced source files exist", () => {
     withTempDir((dir) => {
       mkdirSync(join(dir, "scripts"), {recursive: true});
-      mkdirSync(join(dir, "src/routes"), {recursive: true});
-      writeFileSync(join(dir, "src/routes/index.tsx"), "export {};");
-      writeFileSync(join(dir, "scripts/generate-sitemap-dates.mjs"), `const files = ["src/routes/index.tsx"];`);
+      writeFileSync(join(dir, "scripts/sitemap-dates.mjs"), `const files = ["src/config/content.ts"];`);
+      mkdirSync(join(dir, "src/config"), {recursive: true});
+      writeFileSync(join(dir, "src/config/content.ts"), "export {};");
       expect(validateSitemapDateSources(dir)).toEqual([]);
     });
   });
@@ -53,7 +53,7 @@ describe("seo/sitemap-date-sources helper", () => {
   it("reports missing tracked files", () => {
     withTempDir((dir) => {
       mkdirSync(join(dir, "scripts"), {recursive: true});
-      writeFileSync(join(dir, "scripts/generate-sitemap-dates.mjs"), `const files = ["src/routes/missing.tsx"];`);
+      writeFileSync(join(dir, "scripts/sitemap-dates.mjs"), `const files = ["src/routes/missing.tsx"];`);
       expect(validateSitemapDateSources(dir)).toEqual([{messageId: "missingSourceFile", data: {file: "src/routes/missing.tsx"}}]);
     });
   });
