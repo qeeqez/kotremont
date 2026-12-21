@@ -25,6 +25,7 @@ const routeSourceFiles = {
     "src/config/content.ts",
     "src/config/reviews.ts",
     "src/config/services.ts",
+    "src/config/service-summaries.ts",
   ],
   "/about": ["src/routes/about.tsx", "src/components/CompanyDetails.tsx", "src/config/content.ts"],
   "/services": [
@@ -32,6 +33,7 @@ const routeSourceFiles = {
     "src/components/ServiceDirectory.tsx",
     "src/components/PopularTasks.tsx",
     "src/config/services.ts",
+    "src/config/service-summaries.ts",
     "src/config/content.ts",
   ],
   ...Object.fromEntries(
