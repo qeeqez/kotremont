@@ -32,6 +32,8 @@ function interiorService(page: ReturnType<typeof getServicePageContent>, groups:
       {question: m.service_interior_q2(), answer: m.service_interior_a2()},
       {question: m.service_interior_q3(), answer: m.service_interior_a3()},
       {question: m.service_interior_q4(), answer: m.service_interior_a4()},
+      {question: m.service_interior_q5(), answer: m.service_interior_a5()},
+      {question: m.service_interior_q6(), answer: m.service_interior_a6()},
     ],
   };
 }
@@ -51,6 +53,8 @@ function exteriorService(page: ReturnType<typeof getServicePageContent>, groups:
       {question: m.service_exterior_q2(), answer: m.service_exterior_a2()},
       {question: m.service_exterior_q3(), answer: m.service_exterior_a3()},
       {question: m.service_exterior_q4(), answer: m.service_exterior_a4()},
+      {question: m.service_exterior_q5(), answer: m.service_exterior_a5()},
+      {question: m.service_exterior_q6(), answer: m.service_exterior_a6()},
     ],
   };
 }
@@ -70,6 +74,8 @@ function fabricationService(page: ReturnType<typeof getServicePageContent>, grou
       {question: m.service_fabrication_q2(), answer: m.service_fabrication_a2()},
       {question: m.service_fabrication_q3(), answer: m.service_fabrication_a3()},
       {question: m.service_fabrication_q4(), answer: m.service_fabrication_a4()},
+      {question: m.service_fabrication_q5(), answer: m.service_fabrication_a5()},
+      {question: m.service_fabrication_q6(), answer: m.service_fabrication_a6()},
     ],
   };
 }
@@ -89,6 +95,8 @@ function handymanService(page: ReturnType<typeof getServicePageContent>, groups:
       {question: m.service_handyman_q2(), answer: m.service_handyman_a2()},
       {question: m.service_handyman_q3(), answer: m.service_handyman_a3()},
       {question: m.service_handyman_q4(), answer: m.service_handyman_a4()},
+      {question: m.service_handyman_q5(), answer: m.service_handyman_a5()},
+      {question: m.service_handyman_q6(), answer: m.service_handyman_a6()},
     ],
   };
 }
@@ -108,6 +116,8 @@ function odorRemovalService(page: ReturnType<typeof getServicePageContent>, grou
       {question: m.service_odor_q2(), answer: m.service_odor_a2()},
       {question: m.service_odor_q3(), answer: m.service_odor_a3()},
       {question: m.service_odor_q4(), answer: m.service_odor_a4()},
+      {question: m.service_odor_q5(), answer: m.service_odor_a5()},
+      {question: m.service_odor_q6(), answer: m.service_odor_a6()},
     ],
   };
 }
